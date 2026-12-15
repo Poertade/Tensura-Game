@@ -4,7 +4,7 @@
   "resistance_max": 10,
   "units_per_tile": 32,
   "player_respawn_seconds": 2,
-  "start_map": "start_area",
+  "start_map": "overworld",
   "ep": {
     "kill_rate": 0.03,
     "reduction_step": 0.01,
@@ -45,5 +45,9 @@
     "revive_hp_fraction": 0.5,
     "focus_range": 1.2,
     "select_range": 1.6
+  },
+  "world": {
+    "active_radius": 26,
+    "load_chunks_per_frame": 4
   }
 }

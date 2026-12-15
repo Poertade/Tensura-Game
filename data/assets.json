@@ -985,6 +985,258 @@
       },
       "file": "npcs/icon_stance_attack.png",
       "placeholder_color": "#8a6fb5"
+    },
+    {
+      "id": "tile_forest_1",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#2a3a2c"
+    },
+    {
+      "id": "tile_forest_2",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#25352a"
+    },
+    {
+      "id": "tile_gravel_1",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#5d5a55"
+    },
+    {
+      "id": "tile_gravel_2",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#56534e"
+    },
+    {
+      "id": "tile_water_shallow_1",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#2f4a63"
+    },
+    {
+      "id": "tile_water_shallow_2",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#2c4660"
+    },
+    {
+      "id": "tile_water_deep_1",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#1b2a40"
+    },
+    {
+      "id": "tile_water_deep_2",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#18263a"
+    },
+    {
+      "id": "tile_road_1",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#6a6258"
+    },
+    {
+      "id": "tile_road_2",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#645c52"
+    },
+    {
+      "id": "tile_plaza_1",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#7a7468"
+    },
+    {
+      "id": "forest_bush_1",
+      "size": {
+        "w": 32,
+        "h": 40
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92
+      },
+      "placeholder_color": "#1f3a2a"
+    },
+    {
+      "id": "forest_bush_2",
+      "size": {
+        "w": 32,
+        "h": 40
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92
+      },
+      "placeholder_color": "#25402e"
+    },
+    {
+      "id": "prop_lamp",
+      "size": {
+        "w": 32,
+        "h": 64
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      },
+      "placeholder_color": "#c9a24b"
+    },
+    {
+      "id": "prop_barrel",
+      "size": {
+        "w": 28,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "placeholder_color": "#7a5c40"
+    },
+    {
+      "id": "prop_crate",
+      "size": {
+        "w": 30,
+        "h": 30
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "placeholder_color": "#8a6a48"
+    },
+    {
+      "id": "prop_sign",
+      "size": {
+        "w": 32,
+        "h": 40
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      },
+      "placeholder_color": "#7a5c40"
+    },
+    {
+      "id": "npc_merchant",
+      "size": {
+        "w": 64,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9583
+      },
+      "placeholder_color": "#c9a24b"
+    },
+    {
+      "id": "npc_innkeeper",
+      "size": {
+        "w": 64,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9583
+      },
+      "placeholder_color": "#7a1f3a"
+    },
+    {
+      "id": "portrait_merchant",
+      "size": {
+        "w": 96,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#c9a24b"
+    },
+    {
+      "id": "portrait_innkeeper",
+      "size": {
+        "w": 96,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#7a1f3a"
     }
   ]
 }

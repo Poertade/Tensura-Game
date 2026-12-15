@@ -1,0 +1,145 @@
+{
+  "id": "merchant_trade",
+  "start": "greet",
+  "nodes": {
+    "greet": {
+      "text_key": "dlg.merchant.greet",
+      "options": [
+        {
+          "text_key": "dlg.merchant.t_plank",
+          "next": "deal",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "wood",
+              "count": 6
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "wood",
+              "count": 6
+            },
+            {
+              "type": "give_item",
+              "item_id": "plank",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.t_brick",
+          "next": "deal",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "stone",
+              "count": 4
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "stone",
+              "count": 4
+            },
+            {
+              "type": "give_item",
+              "item_id": "stone_brick",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.t_plank_fiber",
+          "next": "deal",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "fiber",
+              "count": 5
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "fiber",
+              "count": 5
+            },
+            {
+              "type": "give_item",
+              "item_id": "plank",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.t_axe",
+          "next": "deal",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "plank",
+              "count": 2
+            },
+            {
+              "type": "has_item",
+              "item_id": "stone_brick",
+              "count": 1
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "plank",
+              "count": 2
+            },
+            {
+              "type": "take_item",
+              "item_id": "stone_brick",
+              "count": 1
+            },
+            {
+              "type": "give_item",
+              "item_id": "axe",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.o_who",
+          "next": "who"
+        },
+        {
+          "text_key": "dlg.merchant.o_bye"
+        }
+      ]
+    },
+    "deal": {
+      "text_key": "dlg.merchant.deal",
+      "options": [
+        {
+          "text_key": "dlg.merchant.o_more",
+          "next": "greet"
+        },
+        {
+          "text_key": "dlg.merchant.o_bye"
+        }
+      ]
+    },
+    "who": {
+      "text_key": "dlg.merchant.who",
+      "options": [
+        {
+          "text_key": "dlg.merchant.o_back",
+          "next": "greet"
+        }
+      ]
+    }
+  }
+}

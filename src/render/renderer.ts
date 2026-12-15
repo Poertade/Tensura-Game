@@ -1,7 +1,7 @@
 import { Application, Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { gameData, t } from "../data/loader.ts";
 import { followerName, unitAssetId, unitDef } from "../sim/followers.ts";
-import type { AssetDef } from "../data/types.ts";
+import type { AssetDef, MapDef } from "../data/types.ts";
 import type { GameState, SimEvent } from "../sim/types.ts";
 import type { Ghost } from "../ui/village.ts";
 import { tileTypeAt } from "../sim/world.ts";
@@ -26,6 +26,7 @@ function screenDir(angle: number): Dir {
 }
 
 interface View { c: Container; sprite: Sprite | null; asset: AssetDef; label?: Text; ring?: { sprite: Sprite | null; id: string }; icon?: { sprite: Sprite | null; id: string }; layers?: { sprite: Sprite | null; asset: AssetDef; node: Container }[] }
+interface ChunkView { floor: Container; items: Container[] }
 interface Floating { text: Text; life: number; vy: number }
 
 export class Renderer {
@@ -41,12 +42,15 @@ export class Renderer {
   private swings: { x: number; y: number; angle: number; range: number; arc: number; life: number; kind: string }[] = [];
   private cam = { x: 0, y: 0 };
   private builtMap = "";
+  private chunks = new Map<string, ChunkView>();
+  private firstFrame = true;
   private ghost: Container | null = null;
 
   async init(): Promise<void> {
     await this.app.init({ resizeTo: window, background: 0x0d0b10, antialias: true });
     document.body.prepend(this.app.canvas);
     this.entities.sortableChildren = true;
+    this.floor.sortableChildren = true;
     this.world.addChild(this.floor, this.fx, this.entities, this.floats);
     this.app.stage.addChild(this.world);
     for (const a of Object.values(gameData.assets)) {
@@ -127,47 +131,77 @@ export class Renderer {
     return g;
   }
 
-  private buildFloor(): void {
-    const map = gameData.maps[gameData.balance.start_map];
-    this.floor.removeChildren();
-    for (const v of [...this.entities.children]) if ((v as any).__tile) v.destroy({ children: true });
-    for (const chunk of map.chunks) {
-      chunk.rows.forEach((row, ry) => [...row].forEach((_, rx) => {
-        const tx = chunk.cx * map.chunk_size + rx, ty = chunk.cy * map.chunk_size + ry;
-        const type = tileTypeAt(map, tx, ty);
-        if (!type) return;
-        const tt = map.tile_types[type];
-        const ids = tt.variant_asset_ids ?? [tt.asset_id];
-        const asset = gameData.assets[ids[(tx * 7 + ty * 13) % ids.length]];
-        const p = toScreen(tx + 0.5, ty + 0.5);
-        const layerH = Math.max(0, asset.size.h - TILE_H);
-        const place = (lift: number, parent: Container, z?: number) => {
-          const sp = this.makeSprite(asset);
-          let node: Container;
-          if (sp) node = sp;
-          else {
-            const g = new Graphics(); const col = color(asset.placeholder_color);
-            g.poly([0, -TILE_H / 2, TILE_W / 2, 0, 0, TILE_H / 2, -TILE_W / 2, 0]).fill(col).stroke({ color: 0, alpha: 0.3, width: 1 });
-            node = g;
-          }
-          node.position.set(p.x, p.y - lift);
-          if (z !== undefined) { node.zIndex = z; (node as any).__tile = true; }
-          parent.addChild(node);
-        };
-        if (tt.walkable || !tt.layers) {
-          place(0, this.floor);
-          for (const d of decorFor(map, type, tx, ty)) {
+  /** Constroi os sprites de um chunk (chao em `floor`, paredes e decoracoes em `entities` com zIndex). */
+  private buildChunk(map: MapDef, cx: number, cy: number): ChunkView | null {
+    const chunk = map.chunks.find((c) => c.cx === cx && c.cy === cy);
+    if (!chunk) return null;
+    const floor = new Container(), items: Container[] = [];
+    floor.zIndex = cx + cy; // chunks mais ao sul/leste por cima (as bordas laterais dos tiles se sobrepoem)
+    this.floor.addChild(floor);
+    chunk.rows.forEach((row, ry) => [...row].forEach((_, rx) => {
+      const tx = cx * map.chunk_size + rx, ty = cy * map.chunk_size + ry;
+      const type = tileTypeAt(map, tx, ty);
+      if (!type) return;
+      const tt = map.tile_types[type];
+      const ids = tt.variant_asset_ids ?? [tt.asset_id];
+      const asset = gameData.assets[ids[(tx * 7 + ty * 13) % ids.length]];
+      const p = toScreen(tx + 0.5, ty + 0.5);
+      const layerH = Math.max(0, asset.size.h - TILE_H);
+      const place = (lift: number, parent: Container, z?: number) => {
+        const sp = this.makeSprite(asset);
+        let node: Container;
+        if (sp) node = sp;
+        else {
+          const g = new Graphics(); const col = color(asset.placeholder_color);
+          g.poly([0, -TILE_H / 2, TILE_W / 2, 0, 0, TILE_H / 2, -TILE_W / 2, 0]).fill(col).stroke({ color: 0, alpha: 0.3, width: 1 });
+          node = g;
+        }
+        node.position.set(p.x, p.y - lift);
+        if (z !== undefined) { node.zIndex = z; items.push(node); }
+        parent.addChild(node);
+      };
+      if (tt.walkable || !tt.layers) {
+        place(0, floor);
+        for (const d of decorFor(map, type, tx, ty)) {
           const da = gameData.assets[d.assetId], dp = toScreen(d.x, d.y);
           const node: Container = this.makeSprite(da) ?? this.tuftPlaceholder(da);
           node.position.set(dp.x, dp.y);
           node.zIndex = d.x + d.y - 0.01; // atras de quem esta no mesmo ponto
-          (node as any).__tile = true;
+          items.push(node);
           this.entities.addChild(node);
-          }
-        } else for (let l = 0; l <= tt.layers; l++) place(l * layerH, this.entities, tx + ty + 0.5 + l * 0.001);
-      }));
+        }
+      } else for (let l = 0; l <= tt.layers; l++) place(l * layerH, this.entities, tx + ty + 0.5 + l * 0.001);
+    }));
+    return { floor, items };
+  }
+
+  /** Carrega os chunks perto da camera e descarta os distantes (mundo grande). */
+  private streamChunks(map: MapDef, px: number, py: number, all: boolean): void {
+    if (this.builtMap !== map.id) {
+      for (const c of this.chunks.values()) { c.floor.destroy({ children: true }); for (const i of c.items) i.destroy({ children: true }); }
+      this.chunks.clear(); this.builtMap = map.id; all = true;
     }
-    this.builtMap = map.id;
+    // chunks que cruzam o retangulo da tela (em coordenadas u = x-y, v = x+y relativas a camera) + margem para sprites altos
+    const margin = 4, hu = this.app.screen.width / TILE_W + margin, hv = this.app.screen.height / TILE_H + margin;
+    const cs = map.chunk_size, pcx = Math.floor(px / cs), pcy = Math.floor(py / cs);
+    const R = Math.ceil((hu + hv) / 2 / cs) + 1;
+    const want: [number, number, number][] = [], keep = new Set<string>();
+    for (let cy = pcy - R; cy <= pcy + R; cy++) for (let cx = pcx - R; cx <= pcx + R; cx++) {
+      const x0 = cx * cs - px, x1 = x0 + cs, y0 = cy * cs - py, y1 = y0 + cs;
+      const umin = x0 - y1, umax = x1 - y0, vmin = x0 + y0, vmax = x1 + y1;
+      if (umax < -hu || umin > hu || vmax < -hv || vmin > hv) continue;
+      want.push([cx, cy, (cx - pcx) ** 2 + (cy - pcy) ** 2]); keep.add(`${cx},${cy}`);
+    }
+    want.sort((a, b) => a[2] - b[2]);
+    for (const [k, c] of this.chunks) if (!keep.has(k)) { c.floor.destroy({ children: true }); for (const i of c.items) i.destroy({ children: true }); this.chunks.delete(k); }
+    let budget = all ? Infinity : gameData.balance.world.load_chunks_per_frame;
+    for (const [cx, cy] of want) {
+      if (budget <= 0) break;
+      const k = `${cx},${cy}`;
+      if (this.chunks.has(k)) continue;
+      const c = this.buildChunk(map, cx, cy);
+      if (c) { this.chunks.set(k, c); budget--; }
+    }
   }
 
   private view(key: string, asset: AssetDef): View {
@@ -275,7 +309,10 @@ export class Renderer {
   }
 
   render(state: GameState, dt: number, fmtKill: (ep: SimEvent & { type: "kill" }) => string, fmtEvent: (e: SimEvent) => string | null, ghost: Ghost | null = null, ui: { selected: Set<number> } = { selected: new Set() }): void {
-    if (this.builtMap !== gameData.balance.start_map) this.buildFloor();
+    const map = gameData.maps[gameData.balance.start_map];
+    this.streamChunks(map, state.player.x, state.player.y, this.firstFrame);
+    this.firstFrame = false;
+    const near = (x: number, y: number) => Math.abs(x - state.player.x) + Math.abs(y - state.player.y) <= 56; // dentro do que cabe na tela
 
     for (const e of state.events) {
       if (e.type === "hit") this.spawnFloat(String(Math.round(e.amount)), e.x, e.y, e.target === "enemy" ? 0xffe27a : 0xff6b6b);
@@ -300,6 +337,7 @@ export class Renderer {
     const alive = new Set<string>(["player"]);
     const g = this.fx; g.clear();
     for (const e of state.enemies) {
+      if (!near(e.x, e.y)) continue;
       const def = gameData.enemies[e.defId];
       const key = `e${e.uid}`; alive.add(key);
       const asset = gameData.assets[def.asset_id];
@@ -320,6 +358,7 @@ export class Renderer {
     }
     this.units(state, g, alive, ui);
     for (const n of state.nodes) {
+      if (!near(n.x, n.y)) continue;
       const key = `n${n.uid}`, def = gameData.resources[n.resourceId];
       const v = this.nodeView(n); alive.add(key);
       const sp = toScreen(n.x, n.y);
@@ -327,7 +366,14 @@ export class Renderer {
       v.c.visible = n.respawn <= 0 || !!def.depleted_asset_id;
       v.c.alpha = n.hp < def.hp && n.respawn <= 0 ? 0.65 + 0.35 * (n.hp / def.hp) : 1;
     }
+    (map.props ?? []).forEach((pr, i) => {
+      if (!near(pr.x, pr.y)) return;
+      const key = `p${i}`; alive.add(key);
+      const v = this.view(key, gameData.assets[pr.asset_id]), sp = toScreen(pr.x, pr.y);
+      v.c.position.set(sp.x, sp.y); v.c.zIndex = pr.x + pr.y;
+    });
     for (const b of state.buildings) {
+      if (!near(b.tx, b.ty)) continue;
       const def = gameData.buildings[b.buildingId], v = this.buildingView(b); alive.add(`b${b.uid}`);
       const cx = b.tx + def.footprint.w / 2, cy = b.ty + def.footprint.h / 2, sp = toScreen(cx, cy);
       v.c.position.set(sp.x, sp.y); v.c.zIndex = cx + cy + (def.footprint.w + def.footprint.h - 2) / 2;

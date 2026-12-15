@@ -17,7 +17,8 @@
     "build_range",
     "gather",
     "naming",
-    "followers"
+    "followers",
+    "world"
   ],
   "properties": {
     "resistance_base": {
@@ -248,6 +249,25 @@
         "select_range": {
           "type": "number",
           "minimum": 0
+        }
+      }
+    },
+    "world": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "active_radius",
+        "load_chunks_per_frame"
+      ],
+      "properties": {
+        "active_radius": {
+          "description": "Inimigos alem desta distancia do jogador (tiles) ficam parados.",
+          "type": "number",
+          "minimum": 1
+        },
+        "load_chunks_per_frame": {
+          "type": "integer",
+          "minimum": 1
         }
       }
     }

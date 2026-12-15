@@ -201,6 +201,58 @@
           }
         }
       }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "x",
+          "y",
+          "blocks"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "x-ref": "assets"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "blocks": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "buildings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "building_id",
+          "tx",
+          "ty"
+        ],
+        "properties": {
+          "building_id": {
+            "type": "string",
+            "x-ref": "buildings"
+          },
+          "tx": {
+            "type": "integer"
+          },
+          "ty": {
+            "type": "integer"
+          }
+        }
+      }
     }
   },
   "definitions": {

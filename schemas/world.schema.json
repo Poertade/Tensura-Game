@@ -1,0 +1,406 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Mundo grande: regioes e pontos-chave em JSON, terreno gerado por semente",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "seed",
+    "chunk_size",
+    "size_chunks",
+    "border_tile",
+    "tile_types",
+    "legend",
+    "player_spawn",
+    "regions"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "chunk_size": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "size_chunks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "w",
+        "h"
+      ],
+      "properties": {
+        "w": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "border_tile": {
+      "description": "Id do tipo de tile que cerca o mundo (3 tiles).",
+      "type": "string"
+    },
+    "tile_types": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "walkable"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "x-ref": "assets"
+          },
+          "walkable": {
+            "type": "boolean"
+          },
+          "variant_asset_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "x-ref": "assets"
+            },
+            "description": "Se presente, escolhe por hash do tile entre estes assets."
+          },
+          "layers": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Blocos empilhados acima do chao (paredes); cada camada sobe (altura do asset - 32) px."
+          },
+          "decorations": {
+            "type": "array",
+            "description": "Sprites decorativos (ex.: tufos de grama) espalhados de forma pseudoaleatoria e estavel acima do chao, ordenados por profundidade.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "asset_ids",
+                "min",
+                "max"
+              ],
+              "properties": {
+                "asset_ids": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "x-ref": "assets"
+                  }
+                },
+                "min": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "legend": {
+      "description": "Caractere -> id em tile_types.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "player_spawn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "warp": {
+      "description": "Deformacao das fronteiras entre regioes.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scale",
+        "amount"
+      ],
+      "properties": {
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "safe_radius": {
+      "description": "Sem inimigos selvagens a esta distancia do ponto inicial (tiles).",
+      "type": "number",
+      "minimum": 0
+    },
+    "clearings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "x",
+          "y",
+          "radius"
+        ],
+        "properties": {
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "radius": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "no_resources": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "roads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tile",
+          "points"
+        ],
+        "properties": {
+          "tile": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "points": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "x",
+                "y"
+              ],
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "stamps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stamp_id",
+          "x",
+          "y"
+        ],
+        "properties": {
+          "stamp_id": {
+            "type": "string",
+            "x-ref": "stamps"
+          },
+          "x": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "npcs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "npc_id",
+          "x",
+          "y"
+        ],
+        "properties": {
+          "npc_id": {
+            "type": "string",
+            "x-ref": "npcs"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name_key",
+          "ground",
+          "centers"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "name_key": {
+            "type": "string",
+            "x-text-key": true
+          },
+          "ground": {
+            "type": "string"
+          },
+          "centers": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "x",
+                "y"
+              ],
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "features": {
+            "description": "Manchas de ruido (lagos, afloramentos), na ordem; a primeira que casar vence.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "tile",
+                "scale",
+                "salt",
+                "min"
+              ],
+              "properties": {
+                "tile": {
+                  "type": "string"
+                },
+                "scale": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "salt": {
+                  "type": "integer"
+                },
+                "min": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "resource_id",
+                "density"
+              ],
+              "properties": {
+                "resource_id": {
+                  "type": "string",
+                  "x-ref": "resources"
+                },
+                "density": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          },
+          "spawns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "enemy_id",
+                "density",
+                "respawn_seconds"
+              ],
+              "properties": {
+                "enemy_id": {
+                  "type": "string",
+                  "x-ref": "enemies"
+                },
+                "density": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "respawn_seconds": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

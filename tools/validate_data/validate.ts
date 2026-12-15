@@ -5,7 +5,7 @@ import Ajv from "ajv";
 type Manifest = {
   shared: string[];
   singles: { file: string; schema: string; registers?: Record<string, string> }[];
-  collections: { name: string; glob: string; schema: string }[];
+  collections: { name: string; glob: string; schema: string; also_registers?: string[] }[];
   text: { dir: string };
 };
 
@@ -90,6 +90,7 @@ export function validateData(root: string): string[] {
       }
     }
     ids.set(c.name, set);
+    for (const extra of c.also_registers ?? []) ids.set(extra, new Set([...(ids.get(extra) ?? []), ...set]));
   }
 
   // textos: objetos planos chave -> string, sem chave repetida entre arquivos

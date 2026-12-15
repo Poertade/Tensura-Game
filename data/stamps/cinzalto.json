@@ -1,0 +1,138 @@
+{
+  "id": "cinzalto",
+  "rows": [
+    "##########################",
+    "#...........==...........#",
+    "#...........==...........#",
+    "#...........==...........#",
+    "#...........==...........#",
+    "#...........==...........#",
+    "#.......pppppppppp.......#",
+    "#.......pppppppppp.......#",
+    "#.......pppppppppp.......#",
+    "========pppppppppp========",
+    "========pppppppppp========",
+    "#.......pppppppppp.......#",
+    "#.......pppppppppp.......#",
+    "#.......pppppppppp.......#",
+    "#...........==...........#",
+    "#...........==...........#",
+    "#...........==...........#",
+    "#...........==...........#",
+    "#...........==...........#",
+    "##########################"
+  ],
+  "props": [
+    {
+      "asset_id": "prop_lamp",
+      "x": 8.5,
+      "y": 8.5,
+      "blocks": true
+    },
+    {
+      "asset_id": "prop_lamp",
+      "x": 17.5,
+      "y": 8.5,
+      "blocks": true
+    },
+    {
+      "asset_id": "prop_lamp",
+      "x": 8.5,
+      "y": 13.5,
+      "blocks": true
+    },
+    {
+      "asset_id": "prop_lamp",
+      "x": 17.5,
+      "y": 13.5,
+      "blocks": true
+    },
+    {
+      "asset_id": "prop_lamp",
+      "x": 3.5,
+      "y": 8.5,
+      "blocks": true
+    },
+    {
+      "asset_id": "prop_lamp",
+      "x": 22.5,
+      "y": 8.5,
+      "blocks": true
+    },
+    {
+      "asset_id": "prop_barrel",
+      "x": 10.5,
+      "y": 6.5,
+      "blocks": true
+    },
+    {
+      "asset_id": "prop_barrel",
+      "x": 11.5,
+      "y": 6.5,
+      "blocks": true
+    },
+    {
+      "asset_id": "prop_crate",
+      "x": 15.5,
+      "y": 6.5,
+      "blocks": true
+    },
+    {
+      "asset_id": "prop_crate",
+      "x": 16.5,
+      "y": 6.5,
+      "blocks": true
+    },
+    {
+      "asset_id": "prop_sign",
+      "x": 11.5,
+      "y": 12.5,
+      "blocks": true
+    },
+    {
+      "asset_id": "prop_sign",
+      "x": 1.5,
+      "y": 9.0,
+      "blocks": true
+    }
+  ],
+  "npcs": [
+    {
+      "npc_id": "merchant_odo",
+      "x": 14.5,
+      "y": 9.5
+    },
+    {
+      "npc_id": "innkeeper_sela",
+      "x": 9.5,
+      "y": 11.5
+    }
+  ],
+  "buildings": [
+    {
+      "building_id": "house",
+      "tx": 3,
+      "ty": 3
+    },
+    {
+      "building_id": "house",
+      "tx": 3,
+      "ty": 14
+    },
+    {
+      "building_id": "house",
+      "tx": 20,
+      "ty": 3
+    },
+    {
+      "building_id": "forge",
+      "tx": 20,
+      "ty": 14
+    },
+    {
+      "building_id": "workbench",
+      "tx": 15,
+      "ty": 4
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { generateWorld } from "../sim/worldgen.ts";
 import type { GameData } from "./types.ts";
 
 /**
@@ -13,7 +14,12 @@ export function buildGameData(files: Record<string, any>): GameData {
   const text: Record<string, string> = {};
   for (const f of inDir("data/text/pt-BR")) Object.assign(text, f);
 
+  const buildings = byId(inDir("data/buildings")), worlds = byId<any>(inDir("data/worlds")), stamps = byId<any>(inDir("data/stamps"));
+  const maps = byId<any>(inDir("data/maps"));
+  for (const w of Object.values(worlds)) maps[w.id] = generateWorld(w, stamps, { buildings });
+
   return {
+    worlds, stamps,
     balance: norm["data/balance.json"],
     player: norm["data/player.json"],
     upgrades: norm["data/upgrades.json"].upgrades,
@@ -25,9 +31,9 @@ export function buildGameData(files: Record<string, any>): GameData {
     races: byId(inDir("data/races")),
     items: byId(inDir("data/items")),
     resources: byId(inDir("data/resources")),
-    buildings: byId(inDir("data/buildings")),
+    buildings,
     recipes: byId(inDir("data/recipes")),
-    maps: byId(inDir("data/maps")),
+    maps,
     input: norm["data/input.json"],
     appearance: norm["data/appearance.json"],
     text,

@@ -87,6 +87,19 @@
       "name": "dialogues",
       "glob": "data/dialogues/*.json",
       "schema": "dialogue.schema.json"
+    },
+    {
+      "name": "stamps",
+      "glob": "data/stamps/*.json",
+      "schema": "stamp.schema.json"
+    },
+    {
+      "name": "worlds",
+      "glob": "data/worlds/*.json",
+      "schema": "world.schema.json",
+      "also_registers": [
+        "maps"
+      ]
     }
   ],
   "text": {

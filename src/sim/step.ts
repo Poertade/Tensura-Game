@@ -109,6 +109,7 @@ export function createState(
     npcs: [], followers: [], permLoss: { mp: 0, ap: 0 },
   };
   spawnEnemies(state, data);
+  for (const b of map.buildings ?? []) state.buildings.push({ uid: state.nextUid++, buildingId: b.building_id, tx: b.tx, ty: b.ty, fixed: true });
   spawnNodes(state, data, map);
   spawnNpcs(state, data, map);
   for (const id of data.races[raceId].starting_skills) grantSkill(state, data, id);
@@ -420,7 +421,8 @@ export function step(state: GameState, input: InputState, dt: number, data: Game
   stepPlayer(state, input, dt, data, map, eff);
   if (p.hp <= 0) return;
   stepFollowers(state, data, dt, map);
-  for (const e of state.enemies) if (e.state !== "dead") stepEnemy(state, e, input, dt, data, map, eff);
+  const act = data.balance.world.active_radius;
+  for (const e of state.enemies) if (e.state !== "dead" && (e.state !== "idle" || Math.abs(e.x - p.x) <= act && Math.abs(e.y - p.y) <= act)) stepEnemy(state, e, input, dt, data, map, eff);
   state.enemies = state.enemies.filter((e) => e.state !== "dead");
   state.respawn.forEach((t, i) => {
     if (t > 0 && (state.respawn[i] = t - dt) <= 0) spawnOne(state, data, i);

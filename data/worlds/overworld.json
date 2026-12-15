@@ -1,0 +1,388 @@
+{
+  "id": "overworld",
+  "seed": 7301,
+  "chunk_size": 8,
+  "size_chunks": {
+    "w": 16,
+    "h": 16
+  },
+  "border_tile": "water_deep",
+  "tile_types": {
+    "grass": {
+      "asset_id": "tile_grass_1",
+      "variant_asset_ids": [
+        "tile_grass_1",
+        "tile_grass_2",
+        "tile_grass_3"
+      ],
+      "walkable": true,
+      "decorations": [
+        {
+          "asset_ids": [
+            "grass_tuft_1",
+            "grass_tuft_2",
+            "grass_tuft_3",
+            "grass_tuft_4"
+          ],
+          "min": 2,
+          "max": 4
+        },
+        {
+          "asset_ids": [
+            "grass_flower_1",
+            "grass_flower_2"
+          ],
+          "min": 0,
+          "max": 1
+        }
+      ]
+    },
+    "forest_floor": {
+      "asset_id": "tile_forest_1",
+      "variant_asset_ids": [
+        "tile_forest_1",
+        "tile_forest_2"
+      ],
+      "walkable": true,
+      "decorations": [
+        {
+          "asset_ids": [
+            "forest_bush_1",
+            "forest_bush_2"
+          ],
+          "min": 0,
+          "max": 1
+        },
+        {
+          "asset_ids": [
+            "grass_tuft_1",
+            "grass_tuft_2"
+          ],
+          "min": 0,
+          "max": 2
+        }
+      ]
+    },
+    "gravel": {
+      "asset_id": "tile_gravel_1",
+      "variant_asset_ids": [
+        "tile_gravel_1",
+        "tile_gravel_2"
+      ],
+      "walkable": true
+    },
+    "rock": {
+      "asset_id": "tile_rock_1",
+      "variant_asset_ids": [
+        "tile_rock_1",
+        "tile_rock_2"
+      ],
+      "walkable": false,
+      "layers": 2
+    },
+    "water_shallow": {
+      "asset_id": "tile_water_shallow_1",
+      "variant_asset_ids": [
+        "tile_water_shallow_1",
+        "tile_water_shallow_2"
+      ],
+      "walkable": true
+    },
+    "water_deep": {
+      "asset_id": "tile_water_deep_1",
+      "variant_asset_ids": [
+        "tile_water_deep_1",
+        "tile_water_deep_2"
+      ],
+      "walkable": false
+    },
+    "road": {
+      "asset_id": "tile_road_1",
+      "variant_asset_ids": [
+        "tile_road_1",
+        "tile_road_2"
+      ],
+      "walkable": true
+    },
+    "plaza": {
+      "asset_id": "tile_plaza_1",
+      "walkable": true
+    }
+  },
+  "legend": {
+    ".": "grass",
+    "f": "forest_floor",
+    "g": "gravel",
+    "#": "rock",
+    "w": "water_shallow",
+    "W": "water_deep",
+    "=": "road",
+    "p": "plaza"
+  },
+  "player_spawn": {
+    "x": 30.5,
+    "y": 96.5
+  },
+  "warp": {
+    "scale": 0.06,
+    "amount": 14
+  },
+  "safe_radius": 20,
+  "clearings": [
+    {
+      "x": 30,
+      "y": 96,
+      "radius": 9
+    },
+    {
+      "x": 75,
+      "y": 91,
+      "radius": 18,
+      "no_resources": true
+    }
+  ],
+  "roads": [
+    {
+      "tile": "road",
+      "width": 2,
+      "points": [
+        {
+          "x": 36,
+          "y": 96
+        },
+        {
+          "x": 48,
+          "y": 94
+        },
+        {
+          "x": 62,
+          "y": 91
+        }
+      ]
+    },
+    {
+      "tile": "road",
+      "width": 2,
+      "points": [
+        {
+          "x": 88,
+          "y": 91
+        },
+        {
+          "x": 96,
+          "y": 80
+        },
+        {
+          "x": 100,
+          "y": 66
+        }
+      ]
+    }
+  ],
+  "stamps": [
+    {
+      "stamp_id": "cinzalto",
+      "x": 62,
+      "y": 82
+    }
+  ],
+  "npcs": [
+    {
+      "npc_id": "traveler_mira",
+      "x": 34.5,
+      "y": 94.5
+    },
+    {
+      "npc_id": "goblin_elder",
+      "x": 24.5,
+      "y": 99.5
+    }
+  ],
+  "regions": [
+    {
+      "id": "clareira_sombria",
+      "name_key": "region.clareira_sombria.name",
+      "ground": "grass",
+      "centers": [
+        {
+          "x": 30,
+          "y": 96
+        },
+        {
+          "x": 62,
+          "y": 100
+        },
+        {
+          "x": 48,
+          "y": 64
+        }
+      ],
+      "features": [
+        {
+          "tile": "water_deep",
+          "scale": 0.07,
+          "salt": 1,
+          "min": 0.74
+        },
+        {
+          "tile": "water_shallow",
+          "scale": 0.07,
+          "salt": 1,
+          "min": 0.68
+        },
+        {
+          "tile": "rock",
+          "scale": 0.13,
+          "salt": 2,
+          "min": 0.78
+        }
+      ],
+      "resources": [
+        {
+          "resource_id": "tree",
+          "density": 0.012
+        },
+        {
+          "resource_id": "boulder",
+          "density": 0.003
+        },
+        {
+          "resource_id": "fallen_branch",
+          "density": 0.012
+        },
+        {
+          "resource_id": "loose_stones",
+          "density": 0.008
+        },
+        {
+          "resource_id": "grass_clump",
+          "density": 0.02
+        }
+      ],
+      "spawns": [
+        {
+          "enemy_id": "goblin_scout",
+          "density": 0.0013,
+          "respawn_seconds": 30
+        }
+      ]
+    },
+    {
+      "id": "floresta_sombria",
+      "name_key": "region.floresta_sombria.name",
+      "ground": "forest_floor",
+      "centers": [
+        {
+          "x": 24,
+          "y": 28
+        },
+        {
+          "x": 64,
+          "y": 22
+        },
+        {
+          "x": 100,
+          "y": 28
+        },
+        {
+          "x": 112,
+          "y": 100
+        }
+      ],
+      "features": [
+        {
+          "tile": "water_deep",
+          "scale": 0.08,
+          "salt": 3,
+          "min": 0.76
+        },
+        {
+          "tile": "water_shallow",
+          "scale": 0.08,
+          "salt": 3,
+          "min": 0.7
+        }
+      ],
+      "resources": [
+        {
+          "resource_id": "tree",
+          "density": 0.07
+        },
+        {
+          "resource_id": "fallen_branch",
+          "density": 0.02
+        },
+        {
+          "resource_id": "grass_clump",
+          "density": 0.03
+        },
+        {
+          "resource_id": "loose_stones",
+          "density": 0.004
+        }
+      ],
+      "spawns": [
+        {
+          "enemy_id": "goblin_scout",
+          "density": 0.007,
+          "respawn_seconds": 25
+        }
+      ]
+    },
+    {
+      "id": "planalto_rochoso",
+      "name_key": "region.planalto_rochoso.name",
+      "ground": "gravel",
+      "centers": [
+        {
+          "x": 100,
+          "y": 62
+        },
+        {
+          "x": 78,
+          "y": 46
+        }
+      ],
+      "features": [
+        {
+          "tile": "rock",
+          "scale": 0.11,
+          "salt": 4,
+          "min": 0.7
+        },
+        {
+          "tile": "water_shallow",
+          "scale": 0.09,
+          "salt": 5,
+          "min": 0.78
+        }
+      ],
+      "resources": [
+        {
+          "resource_id": "boulder",
+          "density": 0.03
+        },
+        {
+          "resource_id": "loose_stones",
+          "density": 0.03
+        },
+        {
+          "resource_id": "tree",
+          "density": 0.004
+        }
+      ],
+      "spawns": [
+        {
+          "enemy_id": "goblin_scout",
+          "density": 0.003,
+          "respawn_seconds": 25
+        },
+        {
+          "enemy_id": "hobgoblin",
+          "density": 0.002,
+          "respawn_seconds": 60
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "innkeeper_talk",
+  "start": "greet",
+  "nodes": {
+    "greet": {
+      "text_key": "dlg.inn.greet",
+      "options": [
+        {
+          "text_key": "dlg.inn.o_forest",
+          "next": "forest"
+        },
+        {
+          "text_key": "dlg.inn.o_plateau",
+          "next": "plateau"
+        },
+        {
+          "text_key": "dlg.inn.o_goblin",
+          "next": "goblin",
+          "requires": [
+            {
+              "type": "race",
+              "race_id": "goblin"
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.inn.o_bye"
+        }
+      ]
+    },
+    "forest": {
+      "text_key": "dlg.inn.forest",
+      "options": [
+        {
+          "text_key": "dlg.inn.o_back",
+          "next": "greet"
+        }
+      ]
+    },
+    "plateau": {
+      "text_key": "dlg.inn.plateau",
+      "options": [
+        {
+          "text_key": "dlg.inn.o_back",
+          "next": "greet"
+        }
+      ]
+    },
+    "goblin": {
+      "text_key": "dlg.inn.goblin",
+      "options": [
+        {
+          "text_key": "dlg.inn.o_back",
+          "next": "greet"
+        }
+      ]
+    }
+  }
+}
