@@ -843,6 +843,42 @@
       },
       "placeholder_color": "#7a9a5a",
       "file": "vila/recursos/grass_clump_cut_b.png"
+    },
+    {
+      "id": "npc_traveler",
+      "size": {
+        "w": 64,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9583
+      },
+      "placeholder_color": "#8a6fb5"
+    },
+    {
+      "id": "portrait_traveler",
+      "size": {
+        "w": 96,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#8a6fb5"
+    },
+    {
+      "id": "portrait_goblin_elder",
+      "size": {
+        "w": 96,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#6aa84f"
     }
   ]
 }

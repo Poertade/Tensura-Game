@@ -1,19 +1,99 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Construcao posicionada na grade de tiles",
-  "type": "object", "additionalProperties": false,
-  "required": ["id", "name_key", "description_key", "asset_id", "footprint", "cost", "blocks_movement"],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name_key",
+    "description_key",
+    "asset_id",
+    "footprint",
+    "cost",
+    "blocks_movement"
+  ],
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-    "name_key": { "type": "string", "x-text-key": true },
-    "description_key": { "type": "string", "x-text-key": true },
-    "asset_id": { "type": "string", "x-ref": "assets" },
-    "footprint": { "type": "object", "additionalProperties": false, "required": ["w", "h"], "properties": { "w": { "type": "integer", "minimum": 1 }, "h": { "type": "integer", "minimum": 1 } } },
-    "cost": { "type": "array", "items": { "$ref": "#/definitions/stack" } },
-    "provides_station": { "description": "Estacao de crafting disponivel perto desta construcao (ex.: workbench).", "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-    "blocks_movement": { "type": "boolean" }
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "name_key": {
+      "type": "string",
+      "x-text-key": true
+    },
+    "description_key": {
+      "type": "string",
+      "x-text-key": true
+    },
+    "asset_id": {
+      "type": "string",
+      "x-ref": "assets"
+    },
+    "footprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "w",
+        "h"
+      ],
+      "properties": {
+        "w": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "cost": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/stack"
+      }
+    },
+    "provides_station": {
+      "description": "Estacao de crafting disponivel perto desta construcao (ex.: workbench).",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "blocks_movement": {
+      "type": "boolean"
+    },
+    "housing": {
+      "description": "Moradia: quantos subordinados moram aqui.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capacity"
+      ],
+      "properties": {
+        "capacity": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
   },
   "definitions": {
-    "stack": { "type": "object", "additionalProperties": false, "required": ["item_id", "count"], "properties": { "item_id": { "type": "string", "x-ref": "items" }, "count": { "type": "integer", "minimum": 1 } } }
+    "stack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "count"
+      ],
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "x-ref": "items"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
   }
 }

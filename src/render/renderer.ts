@@ -1,5 +1,6 @@
 import { Application, Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
-import { gameData } from "../data/loader.ts";
+import { gameData, t } from "../data/loader.ts";
+import { followerName, unitDef } from "../sim/followers.ts";
 import type { AssetDef } from "../data/types.ts";
 import type { GameState, SimEvent } from "../sim/types.ts";
 import type { Ghost } from "../ui/village.ts";
@@ -24,7 +25,7 @@ function screenDir(angle: number): Dir {
   return "w";
 }
 
-interface View { c: Container; sprite: Sprite | null; asset: AssetDef; layers?: { sprite: Sprite | null; asset: AssetDef; node: Container }[] }
+interface View { c: Container; sprite: Sprite | null; asset: AssetDef; label?: Text; layers?: { sprite: Sprite | null; asset: AssetDef; node: Container }[] }
 interface Floating { text: Text; life: number; vy: number }
 
 export class Renderer {
@@ -207,6 +208,49 @@ export class Renderer {
     return v;
   }
 
+  /** Rotulo de nome sob o sprite (criado uma vez por unidade, atualizado se o texto mudar). */
+  private label(v: View & { label?: Text }, text: string, y: number): void {
+    if (!v.label) {
+      v.label = new Text({ text, style: { fill: 0xe8e2f0, fontSize: 12, fontWeight: "bold", stroke: { color: 0x000000, width: 3 } } });
+      v.label.anchor.set(0.5, 1); v.c.addChild(v.label);
+    } else if (v.label.text !== text) v.label.text = text;
+    v.label.position.set(0, y);
+  }
+
+  /** NPCs e subordinados: sprite, rotulo, anel de postura, barra de PV, selecao e ordens. */
+  private units(state: GameState, g: Graphics, alive: Set<string>, ui: { selected: Set<number> }): void {
+    for (const n of state.npcs) {
+      const def = gameData.npcs[n.npcId], asset = gameData.assets[def.asset_id], key = `m${n.uid}`; alive.add(key);
+      const v = this.view(key, asset) as View & { label?: Text };
+      const sp = toScreen(n.x, n.y), h = asset.size.h * asset.anchor.y * (def.scale ?? 1);
+      v.c.position.set(sp.x, sp.y); v.c.zIndex = n.x + n.y; v.c.scale.set(def.scale ?? 1);
+      this.label(v, t(def.name_key), -h - 4);
+      if (!n.agreed || def.named) g.poly([sp.x, sp.y - h - 36, sp.x + 6, sp.y - h - 26, sp.x, sp.y - h - 16, sp.x - 6, sp.y - h - 26]).fill(0xffd35f);
+    }
+    const ringCol = { follow: 0x5fd4ff, hold: 0xffd35f, home: 0x8be28b };
+    for (const f of state.followers) {
+      const def = unitDef(gameData, f.defId), asset = gameData.assets[def.asset_id], key = `f${f.uid}`; alive.add(key);
+      const v = this.view(key, asset) as View & { label?: Text };
+      const sp = toScreen(f.x, f.y), sc = def.scale ?? 1, h = asset.size.h * asset.anchor.y * sc;
+      if (v.sprite && asset.directions) v.sprite.texture = this.texFor(asset, screenDir(f.facing))!;
+      v.c.position.set(sp.x, sp.y); v.c.zIndex = f.x + f.y; v.c.scale.set(sc);
+      v.c.alpha = f.state === "down" ? 0.3 : 1; v.c.tint = f.state === "windup" ? 0xffd0a0 : 0xffffff;
+      this.label(v, followerName(f, t, gameData), -h - 14);
+      const sel = ui.selected.has(f.uid);
+      g.ellipse(sp.x, sp.y, TILE_W * 0.36, TILE_H * 0.36).stroke({ color: sel ? 0xffffff : ringCol[f.stance], width: sel ? 3 : 2, alpha: 0.9 });
+      g.rect(sp.x - 18, sp.y - h - 6, 36, 5).fill(0x000000);
+      g.rect(sp.x - 17, sp.y - h - 5, 34 * Math.max(0, f.hp / def.stats.hp), 3).fill(0x57c7ff);
+      if (sel && f.stance === "hold") {
+        const a = toScreen(f.anchorX, f.anchorY);
+        g.poly([a.x, a.y - 8, a.x + 14, a.y, a.x, a.y + 8, a.x - 14, a.y]).stroke({ color: 0xffd35f, width: 2, alpha: 0.9 });
+      }
+      if (sel && f.focus !== null) {
+        const e = state.enemies.find((x) => x.uid === f.focus);
+        if (e) { const q = toScreen(e.x, e.y); g.ellipse(q.x, q.y, TILE_W * 0.5, TILE_H * 0.5).stroke({ color: 0xff4040, width: 3, alpha: 0.9 }); }
+      }
+    }
+  }
+
   private spawnFloat(text: string, x: number, y: number, fill: number, vy = -40): void {
     const t = new Text({ text, style: { fill, fontSize: 18, fontWeight: "bold", stroke: { color: 0x000000, width: 3 } } });
     t.anchor.set(0.5, 1);
@@ -216,14 +260,14 @@ export class Renderer {
     this.floating.push({ text: t, life: 0.9, vy });
   }
 
-  render(state: GameState, dt: number, fmtKill: (ep: SimEvent & { type: "kill" }) => string, fmtEvent: (e: SimEvent) => string | null, ghost: Ghost | null = null): void {
+  render(state: GameState, dt: number, fmtKill: (ep: SimEvent & { type: "kill" }) => string, fmtEvent: (e: SimEvent) => string | null, ghost: Ghost | null = null, ui: { selected: Set<number> } = { selected: new Set() }): void {
     if (this.builtMap !== gameData.balance.start_map) this.buildFloor();
 
     for (const e of state.events) {
       if (e.type === "hit") this.spawnFloat(String(Math.round(e.amount)), e.x, e.y, e.target === "enemy" ? 0xffe27a : 0xff6b6b);
       else if (e.type === "kill") this.spawnFloat(fmtKill(e), e.x, e.y, 0x9be7ff, -55);
       else if (e.type === "swing") this.swings.push({ ...e, life: 0.15 });
-      else { const txt = fmtEvent(e); if (txt && "x" in e) this.spawnFloat(txt, e.x, e.y, e.type === "gather" ? 0xb8f0a0 : 0xffb347, -45); }
+      else { const txt = fmtEvent(e); if (txt && "x" in e) this.spawnFloat(txt, e.x, e.y, e.type === "gather" || e.type === "follower_back" ? 0xb8f0a0 : 0xffb347, -45); }
     }
 
     const p = state.player;
@@ -250,6 +294,7 @@ export class Renderer {
       const sp = toScreen(e.x, e.y);
       v.c.position.set(sp.x, sp.y); v.c.zIndex = e.x + e.y;
       v.c.tint = e.state === "windup" ? 0xff8080 : 0xffffff;
+      v.c.scale.set(def.scale ?? 1);
       const h = asset.size.h * asset.anchor.y;
       g.rect(sp.x - 18, sp.y - h - 10, 36, 5).fill(0x000000);
       g.rect(sp.x - 17, sp.y - h - 9, 34 * Math.max(0, e.hp / def.stats.hp), 3).fill(0xd94a4a);
@@ -259,6 +304,7 @@ export class Renderer {
         g.poly([sp.x, sp.y - h - 34, sp.x + 8, sp.y - h - 18, sp.x - 8, sp.y - h - 18]).fill(0xff3b3b);
       }
     }
+    this.units(state, g, alive, ui);
     for (const n of state.nodes) {
       const key = `n${n.uid}`, def = gameData.resources[n.resourceId];
       const v = this.nodeView(n); alive.add(key);

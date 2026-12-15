@@ -22,5 +22,10 @@
     "physical": 0,
     "fire": 1
   },
-  "ep_value": 100
+  "ep_value": 100,
+  "tamable": {
+    "hp_threshold": 0.4
+  },
+  "evolves_to": "hobgoblin",
+  "evolve_ep_cost": 60
 }

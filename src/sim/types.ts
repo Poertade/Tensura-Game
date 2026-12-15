@@ -23,6 +23,9 @@ export type SimEvent =
   | { type: "gather"; x: number; y: number; itemId: string; count: number }
   | { type: "need_tool"; x: number; y: number; tool: "axe" | "pickaxe" }
   | { type: "tool_broke"; x: number; y: number; itemId: string }
+  | { type: "follower_down"; x: number; y: number }
+  | { type: "follower_back"; x: number; y: number }
+  | { type: "perm_loss"; x: number; y: number; stat: "mp" | "ap"; fraction: number }
   | { type: "player_died" };
 
 export interface PendingAttack { kind: "light" | "heavy"; timer: number; angle: number }
@@ -41,7 +44,22 @@ export interface Enemy {
   x: number; y: number; hp: number;
   state: "idle" | "chase" | "windup" | "dead";
   timer: number; cooldown: number; facing: number;
+  /** Alvo atual: 0 = jogador, outro valor = uid de subordinado. */
+  target: number;
 }
+
+export type Stance = "follow" | "hold" | "home";
+export interface Follower {
+  uid: number; defId: string; name: string | null; nameKey: string | null;
+  x: number; y: number; hp: number; facing: number;
+  stance: Stance; anchorX: number; anchorY: number;
+  /** Inimigo marcado como alvo prioritario (ordem de foco). */
+  focus: number | null; homeUid: number | null;
+  state: "idle" | "chase" | "windup" | "down";
+  /** uid do inimigo atacado. */
+  target: number; timer: number; cooldown: number;
+}
+export interface Npc { uid: number; npcId: string; x: number; y: number; facing: number; agreed: boolean }
 
 export interface ResourceNode { uid: number; resourceId: string; x: number; y: number; hp: number; respawn: number; cycle: number }
 export interface Building { uid: number; buildingId: string; tx: number; ty: number }
@@ -59,6 +77,9 @@ export interface GameState {
   /** Inventario sem limite: item -> quantidade. toolWear: usos restantes da ferramenta em uso (por item). */
   inventory: Record<string, number>; toolWear: Record<string, number>;
   nodes: ResourceNode[]; buildings: Building[];
+  npcs: Npc[]; followers: Follower[];
+  /** Perda permanente de magicula/aura maxima (fracao acumulada), causada por nomeacoes. */
+  permLoss: { mp: number; ap: number };
   /** Tiles bloqueados por construcoes e nos solidos (chave "tx,ty"). */
   blocked: Set<string>;
   events: SimEvent[];

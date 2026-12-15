@@ -1,0 +1,30 @@
+{
+  "id": "hobgoblin",
+  "name_key": "enemy.hobgoblin.name",
+  "asset_id": "goblin_scout",
+  "scale": 1.25,
+  "stats": {
+    "hp": 90,
+    "speed": 88,
+    "aggro_radius": 7,
+    "radius": 0.35
+  },
+  "attacks": [
+    {
+      "id": "heavy_club",
+      "damage": 11,
+      "type": "physical",
+      "range": 1.3,
+      "windup": 0.4,
+      "cooldown": 1.1
+    }
+  ],
+  "resistance_points": {
+    "physical": 1,
+    "fire": 1
+  },
+  "ep_value": 400,
+  "tamable": {
+    "hp_threshold": 0.25
+  }
+}

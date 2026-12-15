@@ -19,6 +19,8 @@ export function buildGameData(files: Record<string, any>): GameData {
     upgrades: norm["data/upgrades.json"].upgrades,
     assets: byId(norm["data/assets.json"].assets),
     enemies: byId(inDir("data/enemies")),
+    npcs: byId(inDir("data/npcs")),
+    dialogues: byId(inDir("data/dialogues")),
     skills: byId(inDir("data/skills")),
     races: byId(inDir("data/races")),
     items: byId(inDir("data/items")),

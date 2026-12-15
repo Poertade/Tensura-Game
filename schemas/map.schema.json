@@ -177,6 +177,30 @@
           }
         }
       }
+    },
+    "npcs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "npc_id",
+          "x",
+          "y"
+        ],
+        "properties": {
+          "npc_id": {
+            "type": "string",
+            "x-ref": "npcs"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        }
+      }
     }
   },
   "definitions": {

@@ -1,0 +1,70 @@
+{
+  "id": "traveler_intro",
+  "start": "greet",
+  "nodes": {
+    "greet": {
+      "text_key": "dlg.traveler.greet",
+      "options": [
+        {
+          "text_key": "dlg.traveler.o_who",
+          "next": "who"
+        },
+        {
+          "text_key": "dlg.traveler.o_goblin",
+          "next": "goblin_kin",
+          "requires": [
+            {
+              "type": "race",
+              "race_id": "goblin"
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.traveler.o_stay",
+          "next": "accept",
+          "requires": [
+            {
+              "type": "free_housing",
+              "count": 1
+            }
+          ],
+          "hint_key": "dlg.traveler.h_need_house",
+          "effects": [
+            {
+              "type": "join_village"
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.traveler.o_bye"
+        }
+      ]
+    },
+    "who": {
+      "text_key": "dlg.traveler.who",
+      "options": [
+        {
+          "text_key": "dlg.traveler.o_back",
+          "next": "greet"
+        }
+      ]
+    },
+    "goblin_kin": {
+      "text_key": "dlg.traveler.goblin_kin",
+      "options": [
+        {
+          "text_key": "dlg.traveler.o_back",
+          "next": "greet"
+        }
+      ]
+    },
+    "accept": {
+      "text_key": "dlg.traveler.accept",
+      "options": [
+        {
+          "text_key": "dlg.traveler.o_thanks"
+        }
+      ]
+    }
+  }
+}
