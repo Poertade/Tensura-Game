@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Item (inventario sem limite: lista de quantidades)",
+  "type": "object", "additionalProperties": false,
+  "required": ["id", "name_key", "kind", "icon_asset_id"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "name_key": { "type": "string", "x-text-key": true },
+    "kind": { "enum": ["resource", "material", "tool"] },
+    "icon_asset_id": { "type": "string", "x-ref": "assets" },
+    "tool": {
+      "description": "Ferramenta usada automaticamente do inventario ao golpear nos de recurso.",
+      "type": "object", "additionalProperties": false, "required": ["kind", "power", "durability"],
+      "properties": {
+        "kind": { "enum": ["axe", "pickaxe"] },
+        "power": { "description": "Dano ao no por golpe leve.", "type": "number", "exclusiveMinimum": 0 },
+        "durability": { "description": "Golpes ate quebrar.", "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

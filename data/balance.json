@@ -11,5 +11,11 @@
     "max_reduction": 0.9
   },
   "hotbar_slots": 9,
-  "default_race": "human"
+  "default_race": "human",
+  "station_radius": 4,
+  "build_range": 8,
+  "gather": {
+    "bare_hand_power": 1,
+    "heavy_multiplier": 2
+  }
 }

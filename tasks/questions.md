@@ -13,3 +13,10 @@ Formato: `- [ ] Qx (quem perguntou) pergunta — recomendação`
 - [x] Q18 (pesquisador) Aura (AP) regenera sozinha ou só pela conversão Battlewill (1% MP/1,5 s)? — recomendo regeneração própria lenta + conversão como skill.
 
 _Respondidas em 2026-12-15 (usuário): Q11/Q12 (EP da wiki, total + carteira), Q15 (conteúdo original p/ Lendárias e Divinas), Q16 (escala própria), Q18 (aura regenera + skill de conversão). Pendentes: Q13 (teto de resistência: jogo usa -3..+10, mod sugere 4), Q14 (nomeação), Q17 (custo das espirituais)._
+- [ ] Q19 (pesquisador) Construção: posicionamento em grade isométrica com `footprint` (não livre como DST) e estações com tiers por raio? — recomendo sim.
+- [ ] Q20 (pesquisador) Inventário: N slots com pilhas, separado da barra 1–9; ferramentas com durabilidade e sem reparo na v1? — recomendo sim.
+- [ ] Q21 (pesquisador) Recursos: renováveis reaparecem por tempo (`respawn_s`), minério finito por chunk? — recomendo sim.
+- [ ] Q22 (pesquisador) Vila: o jogador constrói a própria vila (o mod só gera vilas prontas); moradores chegam por reputação + vagas em casas? — recomendo sim.
+- [ ] Q23 (pesquisador) Reputação por facção com marcos ±50/±100 da wiki (desconto 0,5%/ponto)? — recomendo sim, números em `balance.json`.
+- [ ] Q24 (pesquisador) NPC domado/nomeado perde comércio (como o anão) e passa a trabalhar na vila? — recomendo sim.
+- [ ] Q25 (pesquisador) Primeiro minijogo da pesquisa: Ritmo de forja (ver `docs/research/pesquisa_minijogos.md`)? — recomendo sim.

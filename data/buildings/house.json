@@ -1,0 +1,21 @@
+{
+  "id": "house",
+  "name_key": "building.house.name",
+  "description_key": "building.house.desc",
+  "asset_id": "house",
+  "footprint": {
+    "w": 2,
+    "h": 2
+  },
+  "cost": [
+    {
+      "item_id": "plank",
+      "count": 6
+    },
+    {
+      "item_id": "fiber",
+      "count": 4
+    }
+  ],
+  "blocks_movement": true
+}

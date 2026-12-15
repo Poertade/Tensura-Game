@@ -10,7 +10,8 @@
     "legend",
     "chunks",
     "player_spawn",
-    "spawns"
+    "spawns",
+    "resource_nodes"
   ],
   "properties": {
     "id": {
@@ -149,6 +150,30 @@
           "respawn_seconds": {
             "type": "number",
             "minimum": 0
+          }
+        }
+      }
+    },
+    "resource_nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "resource_id",
+          "x",
+          "y"
+        ],
+        "properties": {
+          "resource_id": {
+            "type": "string",
+            "x-ref": "resources"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
           }
         }
       }

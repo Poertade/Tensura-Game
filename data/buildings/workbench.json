@@ -1,0 +1,22 @@
+{
+  "id": "workbench",
+  "name_key": "building.workbench.name",
+  "description_key": "building.workbench.desc",
+  "asset_id": "workbench",
+  "footprint": {
+    "w": 1,
+    "h": 1
+  },
+  "cost": [
+    {
+      "item_id": "wood",
+      "count": 4
+    },
+    {
+      "item_id": "stone",
+      "count": 2
+    }
+  ],
+  "blocks_movement": true,
+  "provides_station": "workbench"
+}

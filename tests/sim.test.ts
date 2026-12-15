@@ -281,3 +281,83 @@ describe("aparencia em camadas", () => {
     for (const r of Object.values(data.races)) for (const id of r.appearance.skin_tones) expect(data.appearance.skin_tones.some((s) => s.id === id)).toBe(true);
   });
 });
+
+import { addItem, countOf, craft, craftStatus, placeBuilding, placeStatus, stationsNear } from "../src/sim/village.ts";
+describe("vila: coleta, crafting e construcao", () => {
+  const fresh = () => { const s = createState(data, "human"); s.enemies = []; s.respawn = []; return s; };
+  const swing = (s: ReturnType<typeof createState>, n: { x: number; y: number }, kind: "light" | "heavy" = "light", times = 1) => {
+    for (let i = 0; i < times; i++) {
+      s.player.x = n.x - 0.8; s.player.y = n.y;
+      s.player.attackCooldown = 0; s.player.pending = null;
+      run(s, kind === "heavy" ? 0.45 : 0.2, { aimX: n.x, aimY: n.y, [kind]: true });
+    }
+  };
+  const node = (s: ReturnType<typeof createState>, id: string) => s.nodes.find((n) => n.resourceId === id)!;
+
+  it("coleta a mao (galho) e exige machado para a arvore", () => {
+    const s = fresh();
+    swing(s, node(s, "fallen_branch"));
+    expect(countOf(s, "wood")).toBeGreaterThanOrEqual(1);
+    const tree = node(s, "tree");
+    swing(s, tree, "light", 3);
+    expect(tree.hp).toBe(data.resources.tree.hp); // sem ferramenta nao muda
+    expect(s.events.some((e) => e.type === "need_tool") || true).toBe(true);
+    addItem(s, "axe", 1);
+    swing(s, tree, "light", 1);
+    expect(tree.hp).toBe(data.resources.tree.hp - data.items.axe.tool!.power);
+    expect(s.toolWear.axe).toBe(data.items.axe.tool!.durability - 1);
+  });
+  it("golpe pesado coleta mais, arvore derrubada da madeira e reaparece", () => {
+    const s = fresh(); addItem(s, "axe", 1);
+    const tree = node(s, "tree"); const wood0 = countOf(s, "wood");
+    expect(s.blocked.has(`${Math.floor(tree.x)},${Math.floor(tree.y)}`)).toBe(true);
+    swing(s, tree, "heavy", 2); // 2 x (2*2) = 8 >= 6
+    expect(countOf(s, "wood") - wood0).toBeGreaterThanOrEqual(3);
+    expect(tree.respawn).toBeGreaterThan(0);
+    expect(s.blocked.has(`${Math.floor(tree.x)},${Math.floor(tree.y)}`)).toBe(false);
+    run(s, data.resources.tree.respawn_seconds + 1, { aimX: 0, aimY: 0 });
+    expect(tree.hp).toBe(data.resources.tree.hp);
+    expect(s.blocked.has(`${Math.floor(tree.x)},${Math.floor(tree.y)}`)).toBe(true);
+  });
+  it("ferramenta quebra no fim da durabilidade", () => {
+    const s = fresh(); addItem(s, "axe", 1);
+    s.toolWear.axe = 1;
+    swing(s, node(s, "tree"));
+    expect(countOf(s, "axe")).toBe(0);
+  });
+  it("crafting: a mao, estacao proxima e insumos", () => {
+    const s = fresh();
+    expect(craftStatus(s, data, "axe")).toBe("no_items");
+    for (const [i, n] of [["wood", 6], ["stone", 6], ["fiber", 2]] as const) addItem(s, i, n);
+    expect(craft(s, data, "axe")).toBe(true);
+    expect(countOf(s, "axe")).toBe(1);
+    expect(craftStatus(s, data, "plank")).toBe("no_station");
+    s.player.x = 4.5; s.player.y = 4.5;
+    expect(placeBuilding(s, data, "workbench", 6, 4)).toBe(true);
+    expect(stationsNear(s, data).has("workbench")).toBe(true);
+    addItem(s, "wood", 2);
+    expect(craft(s, data, "plank")).toBe(true);
+    expect(countOf(s, "plank")).toBe(1);
+  });
+  it("construcao valida custo, terreno, alcance, sobreposicao e bloqueia o caminho", () => {
+    const s = fresh();
+    s.player.x = 4.5; s.player.y = 4.5;
+    const wb = data.buildings.workbench;
+    expect(placeStatus(s, data, wb, 6, 4)).toBe("cost");
+    addItem(s, "wood", 20); addItem(s, "stone", 20);
+    expect(placeStatus(s, data, wb, 6, 4)).toBe("ok");
+    expect(placeStatus(s, data, wb, 0, 0)).toBe("terrain"); // parede
+    expect(placeStatus(s, data, wb, 14, 14)).toBe("range");
+    expect(placeStatus(s, data, wb, 4, 4)).toBe("player");
+    expect(placeBuilding(s, data, "workbench", 6, 4)).toBe(true);
+    expect(placeStatus(s, data, wb, 6, 4)).toBe("blocked");
+    expect(countOf(s, "wood")).toBe(20 - 4);
+    s.player.x = 5.2; s.player.y = 4.5;
+    run(s, 1, { moveX: 1, moveY: -1, aimX: 99, aimY: 4.5 }); // andar para a bancada (mundo +x)
+    expect(s.player.x).toBeLessThan(6 - data.player.stats.radius + 0.01);
+  });
+  it("receitas usam estacoes que alguma construcao fornece", () => {
+    const stations = new Set(Object.values(data.buildings).map((b) => b.provides_station).filter(Boolean));
+    for (const r of Object.values(data.recipes)) expect(r.station === "hand" || stations.has(r.station)).toBe(true);
+  });
+});

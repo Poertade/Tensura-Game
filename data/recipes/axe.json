@@ -1,0 +1,22 @@
+{
+  "id": "axe",
+  "station": "hand",
+  "inputs": [
+    {
+      "item_id": "wood",
+      "count": 2
+    },
+    {
+      "item_id": "stone",
+      "count": 1
+    },
+    {
+      "item_id": "fiber",
+      "count": 1
+    }
+  ],
+  "output": {
+    "item_id": "axe",
+    "count": 1
+  }
+}

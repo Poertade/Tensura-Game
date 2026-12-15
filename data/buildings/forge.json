@@ -1,0 +1,22 @@
+{
+  "id": "forge",
+  "name_key": "building.forge.name",
+  "description_key": "building.forge.desc",
+  "asset_id": "forge",
+  "footprint": {
+    "w": 2,
+    "h": 2
+  },
+  "cost": [
+    {
+      "item_id": "stone",
+      "count": 8
+    },
+    {
+      "item_id": "plank",
+      "count": 2
+    }
+  ],
+  "blocks_movement": true,
+  "provides_station": "forge"
+}

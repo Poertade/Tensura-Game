@@ -1,0 +1,16 @@
+{
+  "id": "fallen_branch",
+  "name_key": "resource.fallen_branch.name",
+  "asset_id": "fallen_branch",
+  "tool": "none",
+  "hp": 1,
+  "drops": [
+    {
+      "item_id": "wood",
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "respawn_seconds": 40,
+  "blocks_movement": false
+}

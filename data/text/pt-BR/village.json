@@ -1,0 +1,22 @@
+{
+  "item.wood.name": "Madeira",
+  "item.stone.name": "Pedra",
+  "item.fiber.name": "Fibra",
+  "item.plank.name": "Tábua",
+  "item.stone_brick.name": "Tijolo de pedra",
+  "item.axe.name": "Machado",
+  "item.pickaxe.name": "Picareta",
+  "resource.fallen_branch.name": "Galho caído",
+  "resource.loose_stones.name": "Pedras soltas",
+  "resource.grass_clump.name": "Touceira",
+  "resource.tree.name": "Árvore",
+  "resource.boulder.name": "Rochedo",
+  "building.workbench.name": "Bancada",
+  "building.workbench.desc": "Estação de criação: transforma madeira em tábuas.",
+  "building.house.name": "Casa",
+  "building.house.desc": "Abrigo para futuros moradores da vila.",
+  "building.forge.name": "Forja",
+  "building.forge.desc": "Estação de refino: transforma pedra em tijolos.",
+  "building.palisade_wall.name": "Paliçada",
+  "building.palisade_wall.desc": "Trecho de muro que bloqueia o caminho."
+}
