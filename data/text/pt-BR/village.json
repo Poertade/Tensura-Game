@@ -26,5 +26,13 @@
   "faction.goblins.desc": "Os goblins da clareira e da floresta. Matar os seus irrita o clã; com a sua amizade, os selvagens deixam você em paz.",
   "faction.travelers.name": "Viajantes",
   "faction.travelers.desc": "Andarilhos independentes. Gostam de vilas seguras e generosas, e podem querer morar nela.",
-  "event.traveler_arrival.announce": "Um viajante chegou perto da vila."
+  "event.traveler_arrival.announce": "Um viajante chegou perto da vila.",
+  "item.reed.name": "Junco",
+  "item.peat.name": "Turfa",
+  "item.ore.name": "Minério",
+  "item.crystal.name": "Cristal",
+  "resource.reeds.name": "Juncos",
+  "resource.peat_mound.name": "Monte de turfa",
+  "resource.ore_vein.name": "Veio de minério",
+  "resource.crystal_cluster.name": "Aglomerado de cristal"
 }

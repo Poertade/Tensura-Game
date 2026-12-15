@@ -510,6 +510,102 @@
           ]
         },
         {
+          "text_key": "dlg.merchant.s_reed",
+          "next": "sell",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "reed",
+              "count": 6
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "reed",
+              "count": 6
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.s_peat",
+          "next": "sell",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "peat",
+              "count": 4
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "peat",
+              "count": 4
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.s_ore",
+          "next": "sell",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ore",
+              "count": 2
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ore",
+              "count": 2
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.s_crystal",
+          "next": "sell",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "crystal",
+              "count": 1
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "crystal",
+              "count": 1
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 3
+            }
+          ]
+        },
+        {
           "text_key": "dlg.merchant.o_back",
           "next": "greet"
         }
@@ -635,6 +731,102 @@
               "type": "give_item",
               "item_id": "ash_mark",
               "count": 3
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.sf_reed",
+          "next": "sell_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "reed",
+              "count": 4
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "reed",
+              "count": 4
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.sf_peat",
+          "next": "sell_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "peat",
+              "count": 3
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "peat",
+              "count": 3
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.sf_ore",
+          "next": "sell_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ore",
+              "count": 2
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ore",
+              "count": 2
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.sf_crystal",
+          "next": "sell_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "crystal",
+              "count": 1
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "crystal",
+              "count": 1
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 4
             }
           ]
         },

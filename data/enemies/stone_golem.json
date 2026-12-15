@@ -1,0 +1,26 @@
+{
+  "id": "stone_golem",
+  "name_key": "enemy.stone_golem.name",
+  "asset_id": "stone_golem",
+  "stats": {
+    "hp": 220,
+    "speed": 50,
+    "aggro_radius": 5,
+    "radius": 0.45
+  },
+  "attacks": [
+    {
+      "id": "slam",
+      "damage": 18,
+      "type": "physical",
+      "range": 1.4,
+      "windup": 0.8,
+      "cooldown": 2.0
+    }
+  ],
+  "resistance_points": {
+    "physical": 2,
+    "fire": 1
+  },
+  "ep_value": 600
+}

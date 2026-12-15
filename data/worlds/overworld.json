@@ -3,8 +3,8 @@
   "seed": 7301,
   "chunk_size": 8,
   "size_chunks": {
-    "w": 16,
-    "h": 16
+    "w": 24,
+    "h": 24
   },
   "border_tile": "water_deep",
   "tile_types": {
@@ -144,6 +144,59 @@
       "walkable": false,
       "tall": true,
       "map_color": "#8a8a96"
+    },
+    "swamp_floor": {
+      "asset_id": "tile_swamp_floor_1",
+      "variant_asset_ids": [
+        "tile_swamp_floor_1",
+        "tile_swamp_floor_2",
+        "tile_swamp_floor_3",
+        "tile_swamp_floor_4"
+      ],
+      "walkable": true,
+      "map_color": "#4a5a3a"
+    },
+    "mud": {
+      "asset_id": "tile_mud_1",
+      "variant_asset_ids": [
+        "tile_mud_1",
+        "tile_mud_2",
+        "tile_mud_3"
+      ],
+      "walkable": true,
+      "map_color": "#5a4632"
+    },
+    "bog_water": {
+      "asset_id": "tile_bog_water_1",
+      "variant_asset_ids": [
+        "tile_bog_water_1",
+        "tile_bog_water_2",
+        "tile_bog_water_3"
+      ],
+      "walkable": true,
+      "map_color": "#3a5a52"
+    },
+    "cave_floor": {
+      "asset_id": "tile_cave_floor_1",
+      "variant_asset_ids": [
+        "tile_cave_floor_1",
+        "tile_cave_floor_2",
+        "tile_cave_floor_3",
+        "tile_cave_floor_4"
+      ],
+      "walkable": true,
+      "map_color": "#4a4552"
+    },
+    "cave_block": {
+      "asset_id": "tile_cave_block_1",
+      "variant_asset_ids": [
+        "tile_cave_block_1",
+        "tile_cave_block_2",
+        "tile_cave_block_3"
+      ],
+      "walkable": false,
+      "map_color": "#2a2630",
+      "tall": true
     }
   },
   "legend": {
@@ -155,7 +208,12 @@
     "W": "water_deep",
     "=": "road",
     "p": "plaza",
-    "R": "rock_block"
+    "R": "rock_block",
+    "s": "swamp_floor",
+    "m": "mud",
+    "b": "bog_water",
+    "c": "cave_floor",
+    "C": "cave_block"
   },
   "player_spawn": {
     "x": 30.5,
@@ -419,6 +477,114 @@
           "enemy_id": "hobgoblin",
           "density": 0.002,
           "respawn_seconds": 60
+        }
+      ]
+    },
+    {
+      "id": "pantano_sombrio",
+      "name_key": "region.pantano_sombrio.name",
+      "ground": "swamp_floor",
+      "centers": [
+        {
+          "x": 36,
+          "y": 160
+        },
+        {
+          "x": 96,
+          "y": 166
+        },
+        {
+          "x": 150,
+          "y": 158
+        }
+      ],
+      "features": [
+        {
+          "tile": "bog_water",
+          "scale": 0.08,
+          "salt": 11,
+          "min": 0.68
+        },
+        {
+          "tile": "mud",
+          "scale": 0.1,
+          "salt": 12,
+          "min": 0.58
+        }
+      ],
+      "resources": [
+        {
+          "resource_id": "reeds",
+          "density": 0.05
+        },
+        {
+          "resource_id": "peat_mound",
+          "density": 0.03
+        },
+        {
+          "resource_id": "tree",
+          "density": 0.004
+        }
+      ],
+      "spawns": [
+        {
+          "enemy_id": "bog_slime",
+          "density": 0.003,
+          "respawn_seconds": 30
+        },
+        {
+          "enemy_id": "giant_frog",
+          "density": 0.003,
+          "respawn_seconds": 45
+        }
+      ]
+    },
+    {
+      "id": "cavernas_profundas",
+      "name_key": "region.cavernas_profundas.name",
+      "ground": "cave_floor",
+      "centers": [
+        {
+          "x": 166,
+          "y": 64
+        },
+        {
+          "x": 162,
+          "y": 108
+        },
+        {
+          "x": 148,
+          "y": 28
+        }
+      ],
+      "features": [
+        {
+          "tile": "cave_block",
+          "scale": 0.09,
+          "salt": 13,
+          "min": 0.58
+        }
+      ],
+      "resources": [
+        {
+          "resource_id": "ore_vein",
+          "density": 0.03
+        },
+        {
+          "resource_id": "crystal_cluster",
+          "density": 0.012
+        }
+      ],
+      "spawns": [
+        {
+          "enemy_id": "cave_bat",
+          "density": 0.005,
+          "respawn_seconds": 30
+        },
+        {
+          "enemy_id": "stone_golem",
+          "density": 0.0025,
+          "respawn_seconds": 90
         }
       ]
     }

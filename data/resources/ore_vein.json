@@ -1,0 +1,17 @@
+{
+  "id": "ore_vein",
+  "name_key": "resource.ore_vein.name",
+  "asset_id": "ore_vein",
+  "tool": "pickaxe",
+  "hp": 12,
+  "drops": [
+    {
+      "item_id": "ore",
+      "min": 2,
+      "max": 4
+    }
+  ],
+  "respawn_seconds": 200,
+  "blocks_movement": true,
+  "depleted_asset_id": "ore_vein_depleted"
+}

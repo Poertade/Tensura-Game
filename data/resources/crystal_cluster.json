@@ -1,0 +1,17 @@
+{
+  "id": "crystal_cluster",
+  "name_key": "resource.crystal_cluster.name",
+  "asset_id": "crystal_cluster",
+  "tool": "pickaxe",
+  "hp": 6,
+  "drops": [
+    {
+      "item_id": "crystal",
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "respawn_seconds": 300,
+  "blocks_movement": true,
+  "depleted_asset_id": "crystal_broken"
+}

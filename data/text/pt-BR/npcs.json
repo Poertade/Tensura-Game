@@ -89,5 +89,15 @@
   "dlg.inn.refuse": "A estalajadeira nem ergue os olhos das canecas. «A casa não serve quem bate nos nossos. Vá embora.»",
   "dlg.elder.o_offer": "Faço uma oferenda: 3 fibras ao clã (+4 reputação com os goblins).",
   "dlg.elder.offered": "O ancião toca as fibras com o cajado e assente. «O clã lembra de quem oferece em vez de tomar.»",
-  "dlg.elder.refuse": "O ancião sequer se levanta. «Você tem sangue do meu povo nas mãos. Saia da minha vista.»"
+  "dlg.elder.refuse": "O ancião sequer se levanta. «Você tem sangue do meu povo nas mãos. Saia da minha vista.»",
+  "region.pantano_sombrio.name": "Pântano Sombrio",
+  "region.cavernas_profundas.name": "Cavernas Profundas",
+  "dlg.merchant.s_reed": "Vender 6 junco por 1 marcos",
+  "dlg.merchant.s_peat": "Vender 4 turfa por 1 marcos",
+  "dlg.merchant.s_ore": "Vender 2 minério por 2 marcos",
+  "dlg.merchant.s_crystal": "Vender 1 cristal por 3 marcos",
+  "dlg.merchant.sf_reed": "Vender 4 junco por 1 marcos",
+  "dlg.merchant.sf_peat": "Vender 3 turfa por 1 marcos",
+  "dlg.merchant.sf_ore": "Vender 2 minério por 3 marcos",
+  "dlg.merchant.sf_crystal": "Vender 1 cristal por 4 marcos"
 }

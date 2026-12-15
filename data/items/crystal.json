@@ -1,0 +1,6 @@
+{
+  "id": "crystal",
+  "name_key": "item.crystal.name",
+  "kind": "resource",
+  "icon_asset_id": "icon_crystal"
+}

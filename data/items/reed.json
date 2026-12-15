@@ -1,0 +1,6 @@
+{
+  "id": "reed",
+  "name_key": "item.reed.name",
+  "kind": "resource",
+  "icon_asset_id": "icon_reed"
+}

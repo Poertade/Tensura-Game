@@ -1,0 +1,28 @@
+{
+  "id": "bog_slime",
+  "name_key": "enemy.bog_slime.name",
+  "asset_id": "bog_slime",
+  "stats": {
+    "hp": 55,
+    "speed": 55,
+    "aggro_radius": 5,
+    "radius": 0.35
+  },
+  "attacks": [
+    {
+      "id": "acid_splash",
+      "damage": 5,
+      "type": "physical",
+      "range": 1.0,
+      "windup": 0.5,
+      "cooldown": 1.4
+    }
+  ],
+  "resistance_points": {
+    "physical": 1
+  },
+  "ep_value": 80,
+  "tamable": {
+    "hp_threshold": 0.4
+  }
+}

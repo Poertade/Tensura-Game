@@ -1622,6 +1622,402 @@
       },
       "placeholder_color": "#b8a98a",
       "file": "vila/icones/icon_ash_mark.png"
+    },
+    {
+      "id": "tile_swamp_floor_1",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#3d4a30"
+    },
+    {
+      "id": "tile_swamp_floor_2",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#3d4a30"
+    },
+    {
+      "id": "tile_swamp_floor_3",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#3d4a30"
+    },
+    {
+      "id": "tile_swamp_floor_4",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#3d4a30"
+    },
+    {
+      "id": "tile_mud_1",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#4a3a2a"
+    },
+    {
+      "id": "tile_mud_2",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#4a3a2a"
+    },
+    {
+      "id": "tile_mud_3",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#4a3a2a"
+    },
+    {
+      "id": "tile_bog_water_1",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#2f4a47"
+    },
+    {
+      "id": "tile_bog_water_2",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#2f4a47"
+    },
+    {
+      "id": "tile_bog_water_3",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#2f4a47"
+    },
+    {
+      "id": "tile_cave_floor_1",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#3a3640"
+    },
+    {
+      "id": "tile_cave_floor_2",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#3a3640"
+    },
+    {
+      "id": "tile_cave_floor_3",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#3a3640"
+    },
+    {
+      "id": "tile_cave_floor_4",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#3a3640"
+    },
+    {
+      "id": "tile_cave_block_1",
+      "size": {
+        "w": 64,
+        "h": 62
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.58
+      },
+      "placeholder_color": "#2a2630"
+    },
+    {
+      "id": "tile_cave_block_2",
+      "size": {
+        "w": 64,
+        "h": 62
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.58
+      },
+      "placeholder_color": "#2a2630"
+    },
+    {
+      "id": "tile_cave_block_3",
+      "size": {
+        "w": 64,
+        "h": 62
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.58
+      },
+      "placeholder_color": "#2a2630"
+    },
+    {
+      "id": "reeds",
+      "size": {
+        "w": 32,
+        "h": 40
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "placeholder_color": "#7a9a5a"
+    },
+    {
+      "id": "reeds_stub",
+      "size": {
+        "w": 32,
+        "h": 40
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "placeholder_color": "#5a6a44"
+    },
+    {
+      "id": "peat_mound",
+      "size": {
+        "w": 32,
+        "h": 24
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "placeholder_color": "#4a3524"
+    },
+    {
+      "id": "peat_dug",
+      "size": {
+        "w": 32,
+        "h": 24
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "placeholder_color": "#33261a"
+    },
+    {
+      "id": "ore_vein",
+      "size": {
+        "w": 64,
+        "h": 48
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "placeholder_color": "#7a6a8a"
+    },
+    {
+      "id": "ore_vein_depleted",
+      "size": {
+        "w": 64,
+        "h": 48
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "placeholder_color": "#4a4452"
+    },
+    {
+      "id": "crystal_cluster",
+      "size": {
+        "w": 48,
+        "h": 48
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.85
+      },
+      "placeholder_color": "#7ac8d8"
+    },
+    {
+      "id": "crystal_broken",
+      "size": {
+        "w": 48,
+        "h": 48
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.85
+      },
+      "placeholder_color": "#4a7078"
+    },
+    {
+      "id": "bog_slime",
+      "size": {
+        "w": 64,
+        "h": 64
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "placeholder_color": "#6a9a5a"
+    },
+    {
+      "id": "giant_frog",
+      "size": {
+        "w": 64,
+        "h": 64
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "placeholder_color": "#5a8a4a"
+    },
+    {
+      "id": "cave_bat",
+      "size": {
+        "w": 64,
+        "h": 64
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "placeholder_color": "#5a4a6a"
+    },
+    {
+      "id": "stone_golem",
+      "size": {
+        "w": 64,
+        "h": 80
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      },
+      "placeholder_color": "#7a7a86"
+    },
+    {
+      "id": "icon_reed",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#7a9a5a"
+    },
+    {
+      "id": "icon_peat",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#4a3524"
+    },
+    {
+      "id": "icon_ore",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#7a6a8a"
+    },
+    {
+      "id": "icon_crystal",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#7ac8d8"
     }
   ]
 }

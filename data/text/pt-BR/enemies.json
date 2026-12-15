@@ -1,1 +1,7 @@
-{ "enemy.goblin_scout.name": "Goblin Batedor" }
+{
+  "enemy.goblin_scout.name": "Goblin Batedor",
+  "enemy.bog_slime.name": "Lodo do pântano",
+  "enemy.giant_frog.name": "Sapo gigante",
+  "enemy.cave_bat.name": "Morcego das cavernas",
+  "enemy.stone_golem.name": "Golem de pedra"
+}

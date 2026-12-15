@@ -69,3 +69,10 @@
 3. **Loja dinâmica:** preços que mudam por reputação de forma contínua, estoque limitado que se renova.
 4. **Aliado do clã goblin:** reputação máxima libera goblins selvagens como moradores sem nomeação e uma skill de clã.
 5. **Mais facções da série** (ex.: Floresta de Jura) com diplomacia entre elas e eventos de guerra.
+
+## Marco: pântano e cavernas (Fase 11)
+1. **Lama que atrasa** e água de brejo com perigo (veneno) para dar identidade ao pântano.
+2. **Ferro e cristal no ofício:** receitas de forja (lingote, ferramentas melhores, lanterna de cristal) e armas de minério.
+3. **Luz local nas cavernas:** tochas e cristais que iluminam, enquanto o resto fica escuro.
+4. **Chefe de cada bioma** (ex.: rã-rainha, golem ancestral) com recompensa de skill.
+5. **Eventos de bioma:** enxame de morcegos, névoa do pântano, desabamento nas cavernas.
