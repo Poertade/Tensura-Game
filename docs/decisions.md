@@ -27,3 +27,8 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - **Skills de exemplo (uma por categoria):** Pele de Dragão (intrínseca), Autorregeneração (comum), Sentido de Perigo (extra), Predador (única), Devorador Abissal (lendária, **original do jogo**, requer Predador).
 - **Barra 1-9:** skills ativas entram no primeiro slot livre ao aprender. Reordenar/arrastar fica para depois. Magicula e aura regeneram devagar (`player.json`).
 - **Pontos ainda abertos:** perda de EP ao morrer (`epDeathPenalty` do mod) não implementada; conversão magicula→aura (Battlewill) ainda não existe como skill.
+
+## 2026-12-15 (tiles V2)
+- **Aprovado:** tiles V2 (contorno fino e tonal, grama base lisa com "sobras") + tufos e flores como decoração em camada superior (`decor/`), espalhados por hash determinista de (x, y), 2-4 tufos e 0-1 flor por tile de grama (`data/maps/*.json > decorations`). Substitui os tiles da mistura B.
+- **EP pequeno (pedido do usuário):** goblin vale 100 (3 EP por kill), PV começa em 5 EP, skills de 6 a 150 EP. Todos provisórios, em `data/`.
+- **Validador:** agora também confere que todo `file`/`directions` de `data/assets.json` existe em `assets/approved/`.

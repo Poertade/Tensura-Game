@@ -10,7 +10,7 @@
     "passive"
   ],
   "activation": "passive",
-  "learn_cost_ep": 60,
+  "learn_cost_ep": 18,
   "blocks": [
     {
       "type": "sense",

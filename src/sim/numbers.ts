@@ -19,7 +19,7 @@ export function resistanceMultiplier(
 /** Notacao curta para exibicao: 1.234 -> "1.234", 12345 -> "12.3K", muito grande -> "1.23e45". */
 export function formatNumber(d: Decimal): string {
   const n = d.toNumber();
-  if (d.lt(1000)) return Number.isInteger(n) ? String(n) : n.toFixed(1);
+  if (d.lt(1000)) return String(Math.round(n * 100) / 100);
   const units = ["K", "M", "B", "T"];
   for (let i = 0; i < units.length; i++) {
     const v = d.div(Decimal.pow(1000, i + 1));

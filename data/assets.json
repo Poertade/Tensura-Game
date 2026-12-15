@@ -108,6 +108,84 @@
       },
       "file": "tile/tile_grass_rock_edge.png",
       "placeholder_color": "#5b5b66"
+    },
+    {
+      "id": "grass_tuft_1",
+      "size": {
+        "w": 24,
+        "h": 24
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9167
+      },
+      "placeholder_color": "#5f7f4b",
+      "file": "decor/grass_tuft_1.png"
+    },
+    {
+      "id": "grass_tuft_2",
+      "size": {
+        "w": 24,
+        "h": 24
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9167
+      },
+      "placeholder_color": "#5f7f4b",
+      "file": "decor/grass_tuft_2.png"
+    },
+    {
+      "id": "grass_tuft_3",
+      "size": {
+        "w": 24,
+        "h": 24
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9167
+      },
+      "placeholder_color": "#5f7f4b",
+      "file": "decor/grass_tuft_3.png"
+    },
+    {
+      "id": "grass_tuft_4",
+      "size": {
+        "w": 24,
+        "h": 24
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9167
+      },
+      "placeholder_color": "#5f7f4b",
+      "file": "decor/grass_tuft_4.png"
+    },
+    {
+      "id": "grass_flower_1",
+      "size": {
+        "w": 24,
+        "h": 24
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9167
+      },
+      "placeholder_color": "#5f7f4b",
+      "file": "decor/grass_flower_1.png"
+    },
+    {
+      "id": "grass_flower_2",
+      "size": {
+        "w": 24,
+        "h": 24
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9167
+      },
+      "placeholder_color": "#5f7f4b",
+      "file": "decor/grass_flower_2.png"
     }
   ]
 }

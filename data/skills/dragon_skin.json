@@ -10,7 +10,7 @@
     "armor"
   ],
   "activation": "passive",
-  "learn_cost_ep": 30,
+  "learn_cost_ep": 9,
   "blocks": [
     {
       "type": "buff",

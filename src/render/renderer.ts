@@ -3,6 +3,7 @@ import { gameData } from "../data/loader.ts";
 import type { AssetDef } from "../data/types.ts";
 import type { GameState, SimEvent } from "../sim/types.ts";
 import { tileTypeAt } from "../sim/world.ts";
+import { decorFor } from "./decor.ts";
 import { TILE_H, TILE_W, toScreen, toWorld } from "./iso.ts";
 
 /** URLs dos arquivos aprovados; a arte so e carregada pelo manifesto data/assets.json. */
@@ -81,6 +82,12 @@ export class Renderer {
     return g;
   }
 
+  private tuftPlaceholder(a: AssetDef): Graphics {
+    const w = a.size.w * 0.5, h = a.size.h * 0.6, g = new Graphics();
+    for (const dx of [-0.35, 0, 0.35]) g.poly([dx * w - 2, 0, dx * w + 2, 0, dx * w * 1.4, -h * (dx === 0 ? 1 : 0.7)]).fill(color(a.placeholder_color));
+    return g;
+  }
+
   private buildFloor(): void {
     const map = gameData.maps[gameData.balance.start_map];
     this.floor.removeChildren();
@@ -108,8 +115,17 @@ export class Renderer {
           if (z !== undefined) { node.zIndex = z; (node as any).__tile = true; }
           parent.addChild(node);
         };
-        if (tt.walkable || !tt.layers) place(0, this.floor);
-        else for (let l = 0; l <= tt.layers; l++) place(l * layerH, this.entities, tx + ty + 0.5 + l * 0.001);
+        if (tt.walkable || !tt.layers) {
+          place(0, this.floor);
+          for (const d of decorFor(map, type, tx, ty)) {
+          const da = gameData.assets[d.assetId], dp = toScreen(d.x, d.y);
+          const node: Container = this.makeSprite(da) ?? this.tuftPlaceholder(da);
+          node.position.set(dp.x, dp.y);
+          node.zIndex = d.x + d.y - 0.01; // atras de quem esta no mesmo ponto
+          (node as any).__tile = true;
+          this.entities.addChild(node);
+          }
+        } else for (let l = 0; l <= tt.layers; l++) place(l * layerH, this.entities, tx + ty + 0.5 + l * 0.001);
       }));
     }
     this.builtMap = map.id;

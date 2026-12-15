@@ -16,6 +16,8 @@ Estilo: anime + horror gótico vitoriano. Sprites 2D sobre mundo com profundidad
 | Pele | Pele pálida | `#ecd0ba` |
 | Realces, névoa, cabelo claro | Névoa | `#c4d0e4` |
 
+Tons propostos na V2 do tile (`assets/sketches/tile_v2/`, aguardam aprovação): Musgo médio `#3f5e42` (base lisa da grama do tile) e Folha `#7a9a5a` (lâminas e realces da decoração). Contorno tonal dos tiles: `#121c16` (grama) e `#16141f` (pedra), ~0,5 px lógico a 60% de opacidade, sem linha no topo do losango. Grama = tile base liso + decoração (tufos/flores 24x24, âncora (12,22)) numa layer superior espalhada por script.
+
 Regra: fundos e chão dessaturados e escuros; personagens e inimigos podem usar os acentos (vinho, ouro, névoa) para destacar do cenário. Cores de pele de monstros (goblin) são variações do musgo, fora da paleta base, e ficam registradas em cada esboço.
 
 ## Contorno, sombra e luz

@@ -10,7 +10,7 @@
     "melee"
   ],
   "activation": "active",
-  "learn_cost_ep": 150,
+  "learn_cost_ep": 45,
   "blocks": [
     {
       "type": "area",

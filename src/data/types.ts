@@ -30,7 +30,7 @@ export interface AssetDef {
 }
 export interface MapDef {
   id: string; chunk_size: number;
-  tile_types: Record<string, { asset_id: string; variant_asset_ids?: string[]; walkable: boolean; layers?: number }>;
+  tile_types: Record<string, { asset_id: string; variant_asset_ids?: string[]; walkable: boolean; layers?: number; decorations?: { asset_ids: string[]; min: number; max: number }[] }>;
   legend: Record<string, string>;
   chunks: { cx: number; cy: number; rows: string[] }[];
   player_spawn: { x: number; y: number };
