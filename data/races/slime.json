@@ -30,5 +30,15 @@
   },
   "starting_skills": [
     "self_regeneration"
-  ]
+  ],
+  "appearance": {
+    "skin_tones": [
+      "jelly",
+      "water",
+      "deep",
+      "crystal"
+    ],
+    "gloss_asset_id": "layer_gloss",
+    "skin_alpha": 0.82
+  }
 }

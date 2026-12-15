@@ -14,8 +14,8 @@ const APPROVED = join(ROOT, 'assets', 'approved', 'personagem');
 
 const C = { ink: '#14121c', plum: '#2a2238', slate: '#3d4a6b', wine: '#7a1f3a', gold: '#c9a24b', skin: '#ecd0ba', mist: '#c4d0e4', stone: '#6b6a7c' };
 const HERO = { headR: 10, headY: 22, sh: 36, hem: 74, tw: 9, bw: 13, coat: C.slate, cape: C.plum, acc: C.wine, eye: C.gold, sw: 1.6, boots: C.ink };
-// Sombra neutra das camadas tingiveis: multiplicador de cinza (pele 0.83, cabelo 0.74 = media dos 2 tons aprovados)
-const SHADE_OP = { pele: 0.17, cabelo: 0.26 };
+// Sombra neutra das camadas tingiveis: multiplicador de cinza (pele 0.83, cabelo 0.62: sombra mais funda para cabelos escuros manterem os 2 tons)
+const SHADE_OP = { pele: 0.17, cabelo: 0.38 };
 
 let uid = 0;
 const nid = (p) => `${p}${++uid}`;
@@ -42,11 +42,13 @@ function mirrorD(d) {
   });
 }
 const mirrored = (d) => mirrorD(d);
+// desloca um path absoluto (M L Q C Z) em dx
+const shiftD = (d, dx) => d.replace(/([MLQC])([^MLQCZ]*)/g, (_, c, nums) => c + nums.trim().split(/[\s,]+/).map(Number).map((n, i) => (i % 2 === 0 ? +(n + dx).toFixed(2) : n)).join(' '));
 
 // ---------------------------------------------------------------- ESTILOS DE CABELO
 // Cada estilo devolve, por direcao, formas EXTRAS: tras (atras do corpo, acima da capa) e frente (acima de tudo).
 // A "base" (calota atras da cabeca + franja; em N, a cabeca toda) e comum a todos e e o cabelo aprovado.
-const STYLES = [
+export const STYLES = [
   { id: 'short', nome: 'curto' },
   { id: 'long', nome: 'comprido' },
   { id: 'ponytail', nome: 'rabo de cavalo' },
@@ -75,16 +77,18 @@ function extras(style, dir, hx) {
     else if (dir === 'E') tras.push(hair(path('M27 14 C17 12 11 24 14 36 C15 43 18 48 19 51 C20 43 20 35 23 29 C25 25 28 23 30 21Z'), 22));
     else frente.push(hair(path('M28 12 Q25 28 24 44 Q27 57 32 59 Q37 57 40 44 Q39 28 36 12Z'), 33));
   } else if (style === 'braid') {
+    // trança: contas sobrepostas afinando para a ponta + laço de tinta; sempre fora do rosto e do braço
     const chain = (cx0, cy0, dx, dy, n, rx, ry) => {
       const out = [];
       for (let i = 0; i < n; i++) {
         const t = i / (n - 1);
-        out.push(hair(ell(cx0 + dx * i + (i % 2 ? 0.8 : -0.8), cy0 + dy * i, rx * (1 - 0.3 * t), ry * (1 - 0.2 * t)), cx0 + dx * i + 0.5));
+        out.push(hair(ell(cx0 + dx * i + (i % 2 ? 0.7 : -0.7), cy0 + dy * i, rx * (1 - 0.3 * t), ry * (1 - 0.15 * t)), cx0 + dx * i + 0.5));
       }
+      out.push(ell(cx0 + dx * (n - 1), cy0 + dy * (n - 1) + ry * 0.9, rx * 0.55, 1.2)(`fill="${C.ink}"`));
       return out;
     };
-    if (dir === 'S') frente.push(...chain(24, 32, -0.2, 5.3, 6, 3.4, 3.6));
-    else if (dir === 'E') tras.push(...chain(24, 30, -0.9, 5, 6, 3.3, 3.5));
+    if (dir === 'S') { frente.push(...chain(20.2, 32, -0.5, 4.5, 6, 3.4, 3.9)); }
+    else if (dir === 'E') tras.push(...chain(23, 29, -1.1, 4.8, 6, 3.3, 3.8));
     else frente.push(...chain(32, 31, 0, 5.6, 6, 3.6, 3.8));
   } else if (style === 'bun') {
     if (dir === 'S') { tras.push(hair(ell(32, 8, 6.2, 5.2), 34)); const lock = 'M22.5 26 Q16 32 19 40 Q22 45 25 40 Q22 34 25 28Z'; frente.push(hair(path(lock), 24), hair(path(mirrored(lock)), 41)); }
@@ -92,9 +96,9 @@ function extras(style, dir, hx) {
     else antes.push(hair(ell(32, 9, 6.4, 5.4), 34));
   } else if (style === 'pigtails') {
     const t = 'M23 15 C14 13 9 24 11 35 C12 42 15 46 17 48 C18 41 17 35 19 30 C21 25 24 22 26 20Z';
-    if (dir === 'S') tras.push(hair(path(t), 18), hair(path(mirrored(t)), 46));
+    if (dir === 'S') tras.push(hair(path(shiftD(t, -2.5)), 15.5), hair(path(mirrored(shiftD(t, -2.5))), 48.5));
     else if (dir === 'E') tras.push(hair(path('M28 16 C18 15 12 26 14 38 C15 44 18 48 19 49 C20 42 20 36 22 31 C24 27 27 24 30 22Z'), 22));
-    else antes.push(hair(path(t), 18), hair(path(mirrored(t)), 46));
+    else antes.push(hair(path(shiftD(t, -1.5)), 16.5), hair(path(mirrored(shiftD(t, -1.5))), 47.5));
   }
   return { tras, frente, antes };
 }
@@ -211,7 +215,7 @@ function strip(style, opts, scaleW = 1) {
   }).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 96" width="${256 * scaleW}" height="${96 * scaleW}"><defs>${[...defs].join('')}</defs>${g}</svg>`;
 }
-function single(dir, style, opts) {
+export function single(dir, style, opts) {
   const defs = new Set();
   const inner = figure(dir === 'W' ? 'E' : dir, style, opts, defs);
   const t = dir === 'W' ? 'translate(64 0) scale(-1 1)' : '';
@@ -219,17 +223,18 @@ function single(dir, style, opts) {
 }
 
 // ---------------------------------------------------------------- PALETAS
-const HAIR_COLORS = [
+export const HAIR_COLORS = [
   ['névoa (aprovado)', '#c4d0e4'], ['preto azulado', '#3b3752'], ['castanho', '#7a5440'], ['ruivo', '#b4532f'],
   ['loiro', '#dbbd6a'], ['vinho', '#8e2a4a'], ['ardósia', '#5a6fa8'], ['rosa pálido', '#dd9fb2'],
 ];
-const SKINS = {
+export const SKINS = {
   humano: [['porcelana', '#f4e0d2'], ['pálida (aprovado)', '#ecd0ba'], ['bege', '#deb592'], ['oliva', '#c8976b'], ['bronze', '#a8704c'], ['ébano', '#6e4632']],
   goblin: [['musgo claro', '#94ad62'], ['musgo', '#74914c'], ['musgo escuro', '#567a42'], ['pântano', '#3f5e3a']],
   slime: [['água', '#a8dcee'], ['gelatina', '#6cb2e0'], ['profundo', '#4a7fc4'], ['cristal', '#8fe3e0']],
 };
 
-// ---------------------------------------------------------------- SAIDA
+// ---------------------------------------------------------------- SAIDA (so quando executado direto; importado por export_layers.mjs sem efeitos)
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 mkdirSync(OUT, { recursive: true });
 const APPROVED_LOOK = { skin: '#ecd0ba', hairColor: '#c4d0e4' };
 writeFileSync(join(OUT, 'camadas.svg'), strip('short', { ...APPROVED_LOOK }));
@@ -373,3 +378,4 @@ await page.setContent(html);
 await page.locator('#root').screenshot({ path: join(OUT, 'folha.png') });
 await browser.close();
 console.log('ok', OUT);
+}

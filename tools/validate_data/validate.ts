@@ -4,7 +4,7 @@ import Ajv from "ajv";
 
 type Manifest = {
   shared: string[];
-  singles: { file: string; schema: string }[];
+  singles: { file: string; schema: string; registers?: Record<string, string> }[];
   collections: { name: string; glob: string; schema: string }[];
   text: { dir: string };
 };
@@ -64,13 +64,15 @@ export function validateData(root: string): string[] {
     if (!existsSync(p)) { errors.push(`${s.file}: arquivo ausente`); continue; }
     const data = readJson(p);
     check(compile(s.schema), s.file, data);
+    for (const [target, key] of Object.entries(s.registers ?? {})) {
+      if (Array.isArray(data[key])) ids.set(target, new Set(data[key].map((a: { id: string }) => a.id)));
+    }
     if (s.file === "data/assets.json" && Array.isArray(data.assets)) {
       for (const a of data.assets) {
         for (const f of [a.file, ...Object.values(a.directions ?? {})] as (string | undefined)[]) {
           if (f && !existsSync(join(root, "assets/approved", f))) errors.push(`${s.file}: asset "${a.id}" aponta para arquivo inexistente assets/approved/${f}`);
         }
       }
-      ids.set("assets", new Set(data.assets.map((a: { id: string }) => a.id)));
     }
   }
 

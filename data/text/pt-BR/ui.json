@@ -47,5 +47,10 @@
   "ui.damage_type.physical": "física",
   "ui.damage_type.fire": "fogo",
   "ui.damage_type.dark": "sombria",
-  "ui.damage_type.magic": "mágica"
+  "ui.damage_type.magic": "mágica",
+  "ui.custom.title": "Aparência — {race}",
+  "ui.custom.hair_style": "Cabelo",
+  "ui.custom.hair_color": "Cor do cabelo",
+  "ui.custom.skin_tone": "Tom de pele",
+  "ui.custom.start": "Começar"
 }

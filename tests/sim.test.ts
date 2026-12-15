@@ -255,3 +255,29 @@ describe("racas", () => {
     expect(s.player.maxAp).toBeGreaterThan(ap);
   });
 });
+
+import { characterLayers } from "../src/render/character.ts";
+import { defaultAppearance } from "../src/sim/step.ts";
+describe("aparencia em camadas", () => {
+  it("empilha na ordem certa, tinge cabelo e pele, e acrescenta camadas da raca", () => {
+    const human = characterLayers(data, "human", defaultAppearance(data, "human"));
+    expect(human.map((l) => l.slot)).toEqual(["outfit_back", "hair_back", "outfit", "skin", "eyes", "hair_front"]);
+    expect(human.find((l) => l.slot === "skin")!.tint).toBe("#ecd0ba");
+    expect(human.find((l) => l.slot === "outfit")!.tint).toBeNull();
+    const goblin = characterLayers(data, "goblin", defaultAppearance(data, "goblin"));
+    expect(goblin.map((l) => l.slot)).toContain("ears");
+    expect(goblin.find((l) => l.slot === "ears")!.tint).toBe(goblin.find((l) => l.slot === "skin")!.tint);
+    const slime = characterLayers(data, "slime", defaultAppearance(data, "slime"));
+    expect(slime.map((l) => l.slot).indexOf("gloss")).toBeGreaterThan(slime.map((l) => l.slot).indexOf("skin"));
+    expect(slime.find((l) => l.slot === "skin")!.alpha).toBeCloseTo(0.82);
+  });
+  it("escolhas do jogador mudam as cores e o estilo", () => {
+    const l = characterLayers(data, "human", { hair_style: "braid", hair_color: "wine", skin_tone: "ebony" });
+    expect(l.find((x) => x.slot === "hair_front")!.assetId).toBe("layer_hair_braid_front");
+    expect(l.find((x) => x.slot === "hair_back")!.tint).toBe("#8e2a4a");
+    expect(l.find((x) => x.slot === "skin")!.tint).toBe("#6e4632");
+  });
+  it("tons de pele de cada raca existem na paleta", () => {
+    for (const r of Object.values(data.races)) for (const id of r.appearance.skin_tones) expect(data.appearance.skin_tones.some((s) => s.id === id)).toBe(true);
+  });
+});

@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Opcoes de aparencia (camadas de sprite)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["base_layers", "hair_styles", "hair_colors", "skin_tones"],
+  "properties": {
+    "base_layers": {
+      "description": "Camadas fixas do corpo. Ordem de empilhamento (de baixo para cima): outfit_back, hair_back, ears, outfit, skin, gloss, eyes, hair_front.",
+      "type": "object", "additionalProperties": false, "required": ["outfit_back", "outfit", "skin", "eyes"],
+      "properties": {
+        "outfit_back": { "type": "string", "x-ref": "assets" }, "outfit": { "type": "string", "x-ref": "assets" },
+        "skin": { "type": "string", "x-ref": "assets" }, "eyes": { "type": "string", "x-ref": "assets" }
+      }
+    },
+    "hair_styles": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "name_key", "back_asset_id", "front_asset_id"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }, "name_key": { "type": "string", "x-text-key": true },
+          "back_asset_id": { "type": "string", "x-ref": "assets" }, "front_asset_id": { "type": "string", "x-ref": "assets" }
+        }
+      }
+    },
+    "hair_colors": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/swatch" } },
+    "skin_tones": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/swatch" } }
+  },
+  "definitions": {
+    "swatch": {
+      "type": "object", "additionalProperties": false, "required": ["id", "name_key", "color"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }, "name_key": { "type": "string", "x-text-key": true },
+        "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+      }
+    }
+  }
+}

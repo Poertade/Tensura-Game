@@ -29,6 +29,7 @@ export interface RaceDef {
   base_multipliers: Record<StatId, number>;
   purchase: Record<StatId, { gain: number; cost: number }>;
   resistance_points?: Record<string, number>; starting_skills: string[];
+  appearance: { skin_tones: string[]; ears_asset_id?: string; gloss_asset_id?: string; skin_alpha?: number };
 }
 export interface UpgradeDef { id: string; name_key: string; stat: StatId; cost: Curve; gain: Curve }
 export interface AssetDef {
@@ -56,10 +57,18 @@ export interface SkillDef {
   tags?: string[]; activation: "active" | "passive"; cost?: { resource: "mp" | "ap" | "hp"; amount: number };
   cooldown?: number; learn_cost_ep: number; requires?: { skills?: string[] }; blocks: Block[];
 }
+export interface Swatch { id: string; name_key: string; color: string }
+export interface AppearanceDef {
+  base_layers: { outfit_back: string; outfit: string; skin: string; eyes: string };
+  hair_styles: { id: string; name_key: string; back_asset_id: string; front_asset_id: string }[];
+  hair_colors: Swatch[]; skin_tones: Swatch[];
+}
+/** Escolhas de aparencia do jogador (ids de appearance.json). */
+export interface Appearance { hair_style: string; hair_color: string; skin_tone: string }
 export interface InputDef { bindings: Record<string, string[]> }
 
 export interface GameData {
   balance: Balance; player: PlayerDef; upgrades: UpgradeDef[]; assets: Record<string, AssetDef>;
-  enemies: Record<string, EnemyDef>; skills: Record<string, SkillDef>; races: Record<string, RaceDef>; maps: Record<string, MapDef>; input: InputDef;
+  enemies: Record<string, EnemyDef>; skills: Record<string, SkillDef>; races: Record<string, RaceDef>; appearance: AppearanceDef; maps: Record<string, MapDef>; input: InputDef;
   text: Record<string, string>;
 }

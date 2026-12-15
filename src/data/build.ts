@@ -23,6 +23,7 @@ export function buildGameData(files: Record<string, any>): GameData {
     races: byId(inDir("data/races")),
     maps: byId(inDir("data/maps")),
     input: norm["data/input.json"],
+    appearance: norm["data/appearance.json"],
     text,
   };
 }

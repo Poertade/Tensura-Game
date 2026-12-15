@@ -1,5 +1,5 @@
 import Decimal from "break_infinity.js";
-import type { Block, GameData, MapDef, SkillDef, StatId } from "../data/types.ts";
+import type { Appearance, Block, GameData, MapDef, SkillDef, StatId } from "../data/types.ts";
 import { curveAt, resistanceMultiplier } from "./numbers.ts";
 import type { Enemy, GameState, InputState } from "./types.ts";
 import { moveWithCollision } from "./world.ts";
@@ -52,6 +52,15 @@ export function epGain(data: GameData, epTotal: Decimal, mobEp: number): Decimal
 }
 
 // ---------- criacao ----------
+/** Primeiro estilo/cor de cabelo e primeiro tom de pele permitido pela raca. */
+export function defaultAppearance(data: GameData, raceId: string): Appearance {
+  return {
+    hair_style: data.appearance.hair_styles[0].id,
+    hair_color: data.appearance.hair_colors[0].id,
+    skin_tone: data.races[raceId].appearance.skin_tones[0],
+  };
+}
+
 function spawnEnemies(state: GameState, data: GameData): void {
   const map = currentMap(data);
   state.enemies = [];
@@ -69,13 +78,15 @@ function spawnOne(state: GameState, data: GameData, index: number): void {
   state.respawn[index] = 0;
 }
 
-export function createState(data: GameData, raceId: string = data.balance.default_race): GameState {
+export function createState(
+  data: GameData, raceId: string = data.balance.default_race, appearance: Appearance = defaultAppearance(data, raceId),
+): GameState {
   const map = currentMap(data);
   const levels = Object.fromEntries(data.upgrades.map((u) => [u.id, 0]));
   const maxHp = maxStatFor(data, raceId, levels, "hp");
   const maxMp = maxStatFor(data, raceId, levels, "mp"), maxAp = maxStatFor(data, raceId, levels, "ap");
   const state: GameState = {
-    time: 0, nextUid: 1, raceId,
+    time: 0, nextUid: 1, raceId, appearance,
     player: {
       x: map.player_spawn.x, y: map.player_spawn.y, facing: 0, hp: maxHp, maxHp,
       mp: maxMp, maxMp, ap: maxAp, maxAp, buffs: [],

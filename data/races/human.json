@@ -25,5 +25,15 @@
     }
   },
   "resistance_points": {},
-  "starting_skills": []
+  "starting_skills": [],
+  "appearance": {
+    "skin_tones": [
+      "pale",
+      "porcelain",
+      "beige",
+      "olive",
+      "bronze",
+      "ebony"
+    ]
+  }
 }

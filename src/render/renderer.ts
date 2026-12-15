@@ -6,9 +6,8 @@ import { tileTypeAt } from "../sim/world.ts";
 import { decorFor } from "./decor.ts";
 import { TILE_H, TILE_W, toScreen, toWorld } from "./iso.ts";
 
-/** URLs dos arquivos aprovados; a arte so e carregada pelo manifesto data/assets.json. */
-const approvedUrls = import.meta.glob("/assets/approved/**/*.{png,webp,svg}", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
-const urlOf = (file: string) => approvedUrls[`/assets/approved/${file}`];
+import { characterLayers } from "./character.ts";
+import { urlOf } from "./assetUrls.ts";
 
 const color = (hex: string | undefined) => (hex ? parseInt(hex.slice(1), 16) : 0xff00ff);
 type Dir = "s" | "e" | "n" | "w";
@@ -24,7 +23,7 @@ function screenDir(angle: number): Dir {
   return "w";
 }
 
-interface View { c: Container; sprite: Sprite | null; asset: AssetDef }
+interface View { c: Container; sprite: Sprite | null; asset: AssetDef; layers?: { sprite: Sprite | null; asset: AssetDef; node: Container }[] }
 interface Floating { text: Text; life: number; vy: number }
 
 export class Renderer {
@@ -146,6 +145,29 @@ export class Renderer {
     return v;
   }
 
+  /** Personagem em camadas (corpo/cabelo/etc. tingidos pela aparencia escolhida). */
+  private playerView(state: GameState): View {
+    let v = this.views.get("player");
+    if (v) return v;
+    const base = gameData.assets[gameData.player.asset_id];
+    const c = new Container();
+    c.addChild(new Graphics().ellipse(0, 0, base.size.w * 0.28, base.size.h * 0.05).fill({ color: 0, alpha: 0.3 }));
+    const layers: NonNullable<View["layers"]> = [];
+    for (const l of characterLayers(gameData, state.raceId, state.appearance)) {
+      const asset = gameData.assets[l.assetId];
+      const sprite = this.makeSprite(asset);
+      const node: Container = sprite ?? this.placeholder(asset);
+      if (sprite && l.tint) sprite.tint = parseInt(l.tint.slice(1), 16);
+      node.alpha = l.alpha;
+      c.addChild(node);
+      layers.push({ sprite, asset, node });
+    }
+    this.entities.addChild(c);
+    v = { c, sprite: null, asset: base, layers };
+    this.views.set("player", v);
+    return v;
+  }
+
   private spawnFloat(text: string, x: number, y: number, fill: number, vy = -40): void {
     const t = new Text({ text, style: { fill, fontSize: 18, fontWeight: "bold", stroke: { color: 0x000000, width: 3 } } });
     t.anchor.set(0.5, 1);
@@ -170,9 +192,9 @@ export class Renderer {
     this.cam.y += (ps.y - this.cam.y) * Math.min(1, dt * 10);
     this.world.position.set(Math.round(this.app.screen.width / 2 - this.cam.x), Math.round(this.app.screen.height / 2 - this.cam.y));
 
-    const pa = gameData.assets[gameData.player.asset_id];
-    const pv = this.view("player", pa);
-    if (pv.sprite && pa.directions) pv.sprite.texture = this.texFor(pa, screenDir(p.facing))!;
+    const pv = this.playerView(state);
+    const pdir = screenDir(p.facing);
+    for (const l of pv.layers!) if (l.sprite && l.asset.directions) l.sprite.texture = this.texFor(l.asset, pdir)!;
     pv.c.position.set(ps.x, ps.y);
     pv.c.zIndex = p.x + p.y;
     pv.c.alpha = p.hp <= 0 ? 0.25 : p.dodgeTimer > 0 ? 0.5 : 1;

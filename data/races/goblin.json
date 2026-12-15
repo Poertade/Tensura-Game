@@ -25,5 +25,14 @@
     }
   },
   "resistance_points": {},
-  "starting_skills": []
+  "starting_skills": [],
+  "appearance": {
+    "skin_tones": [
+      "moss",
+      "moss_light",
+      "moss_dark",
+      "swamp"
+    ],
+    "ears_asset_id": "layer_ears_goblin"
+  }
 }

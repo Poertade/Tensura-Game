@@ -1,4 +1,5 @@
 import type Decimal from "break_infinity.js";
+import type { Appearance } from "../data/types.ts";
 
 export interface InputState {
   /** Intencao de movimento em eixos de TELA: x direita +, y baixo +. */
@@ -40,7 +41,7 @@ export interface Enemy {
 }
 
 export interface GameState {
-  time: number; nextUid: number; raceId: string;
+  time: number; nextUid: number; raceId: string; appearance: Appearance;
   player: Player; enemies: Enemy[];
   /** Tempo restante ate reaparecer, por indice de spawn (0 = ja vivo). */
   respawn: number[];
