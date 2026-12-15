@@ -160,7 +160,8 @@ export class Renderer {
         if (z !== undefined) { node.zIndex = z; items.push(node); }
         parent.addChild(node);
       };
-      if (tt.walkable || !tt.layers) {
+      if (tt.tall) place(0, this.entities, tx + ty + 0.5);
+      else if (tt.walkable || !tt.layers) {
         place(0, floor);
         for (const d of decorFor(map, type, tx, ty)) {
           const da = gameData.assets[d.assetId], dp = toScreen(d.x, d.y);

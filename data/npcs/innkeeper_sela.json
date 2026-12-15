@@ -21,5 +21,15 @@
       "cooldown": 1.0
     }
   ],
-  "ep_value": 300
+  "ep_value": 300,
+  "variants": [
+    {
+      "asset_id": "npc_innkeeper",
+      "portrait_asset_id": "portrait_innkeeper"
+    },
+    {
+      "asset_id": "npc_innkeeper_b",
+      "portrait_asset_id": "portrait_innkeeper_b"
+    }
+  ]
 }

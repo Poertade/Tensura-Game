@@ -996,7 +996,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#2a3a2c"
+      "placeholder_color": "#2a3a2c",
+      "file": "mundo/tile_forest_1.png"
     },
     {
       "id": "tile_forest_2",
@@ -1008,7 +1009,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#25352a"
+      "placeholder_color": "#25352a",
+      "file": "mundo/tile_forest_2.png"
     },
     {
       "id": "tile_gravel_1",
@@ -1020,7 +1022,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#5d5a55"
+      "placeholder_color": "#5d5a55",
+      "file": "mundo/tile_gravel_1.png"
     },
     {
       "id": "tile_gravel_2",
@@ -1032,7 +1035,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#56534e"
+      "placeholder_color": "#56534e",
+      "file": "mundo/tile_gravel_2.png"
     },
     {
       "id": "tile_water_shallow_1",
@@ -1044,7 +1048,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#2f4a63"
+      "placeholder_color": "#2f4a63",
+      "file": "mundo/tile_water_shallow_1.png"
     },
     {
       "id": "tile_water_shallow_2",
@@ -1056,7 +1061,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#2c4660"
+      "placeholder_color": "#2c4660",
+      "file": "mundo/tile_water_shallow_2.png"
     },
     {
       "id": "tile_water_deep_1",
@@ -1068,7 +1074,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#1b2a40"
+      "placeholder_color": "#1b2a40",
+      "file": "mundo/tile_water_deep_1.png"
     },
     {
       "id": "tile_water_deep_2",
@@ -1080,7 +1087,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#18263a"
+      "placeholder_color": "#18263a",
+      "file": "mundo/tile_water_deep_2.png"
     },
     {
       "id": "tile_road_1",
@@ -1092,7 +1100,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#6a6258"
+      "placeholder_color": "#6a6258",
+      "file": "mundo/tile_road_1.png"
     },
     {
       "id": "tile_road_2",
@@ -1104,7 +1113,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#645c52"
+      "placeholder_color": "#645c52",
+      "file": "mundo/tile_road_2.png"
     },
     {
       "id": "tile_plaza_1",
@@ -1116,7 +1126,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#7a7468"
+      "placeholder_color": "#7a7468",
+      "file": "mundo/tile_plaza_1.png"
     },
     {
       "id": "forest_bush_1",
@@ -1128,7 +1139,8 @@
         "x": 0.5,
         "y": 0.92
       },
-      "placeholder_color": "#1f3a2a"
+      "placeholder_color": "#1f3a2a",
+      "file": "mundo/forest_bush_1.png"
     },
     {
       "id": "forest_bush_2",
@@ -1140,7 +1152,8 @@
         "x": 0.5,
         "y": 0.92
       },
-      "placeholder_color": "#25402e"
+      "placeholder_color": "#25402e",
+      "file": "mundo/forest_bush_2.png"
     },
     {
       "id": "prop_lamp",
@@ -1152,31 +1165,34 @@
         "x": 0.5,
         "y": 0.95
       },
-      "placeholder_color": "#c9a24b"
+      "placeholder_color": "#c9a24b",
+      "file": "mundo/prop_lamp.png"
     },
     {
       "id": "prop_barrel",
       "size": {
-        "w": 28,
+        "w": 32,
         "h": 32
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9
+        "y": 0.875
       },
-      "placeholder_color": "#7a5c40"
+      "placeholder_color": "#7a5c40",
+      "file": "mundo/prop_barrel.png"
     },
     {
       "id": "prop_crate",
       "size": {
-        "w": 30,
-        "h": 30
+        "w": 32,
+        "h": 32
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9
+        "y": 0.875
       },
-      "placeholder_color": "#8a6a48"
+      "placeholder_color": "#8a6a48",
+      "file": "mundo/prop_crate.png"
     },
     {
       "id": "prop_sign",
@@ -1188,7 +1204,8 @@
         "x": 0.5,
         "y": 0.95
       },
-      "placeholder_color": "#7a5c40"
+      "placeholder_color": "#7a5c40",
+      "file": "mundo/prop_sign.png"
     },
     {
       "id": "npc_merchant",
@@ -1200,7 +1217,8 @@
         "x": 0.5,
         "y": 0.9583
       },
-      "placeholder_color": "#c9a24b"
+      "placeholder_color": "#c9a24b",
+      "file": "mundo/npc_merchant.png"
     },
     {
       "id": "npc_innkeeper",
@@ -1212,7 +1230,8 @@
         "x": 0.5,
         "y": 0.9583
       },
-      "placeholder_color": "#7a1f3a"
+      "placeholder_color": "#7a1f3a",
+      "file": "mundo/npc_innkeeper.png"
     },
     {
       "id": "portrait_merchant",
@@ -1224,7 +1243,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#c9a24b"
+      "placeholder_color": "#c9a24b",
+      "file": "mundo/portrait_merchant.png"
     },
     {
       "id": "portrait_innkeeper",
@@ -1236,7 +1256,294 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#7a1f3a"
+      "placeholder_color": "#7a1f3a",
+      "file": "mundo/portrait_innkeeper.png"
+    },
+    {
+      "id": "tile_forest_3",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "mundo/tile_forest_3.png"
+    },
+    {
+      "id": "tile_forest_4",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "mundo/tile_forest_4.png"
+    },
+    {
+      "id": "tile_forest_5",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "mundo/tile_forest_5.png"
+    },
+    {
+      "id": "tile_forest_6",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "mundo/tile_forest_6.png"
+    },
+    {
+      "id": "tile_gravel_3",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "mundo/tile_gravel_3.png"
+    },
+    {
+      "id": "tile_gravel_4",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "mundo/tile_gravel_4.png"
+    },
+    {
+      "id": "tile_gravel_5",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "mundo/tile_gravel_5.png"
+    },
+    {
+      "id": "tile_gravel_6",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "mundo/tile_gravel_6.png"
+    },
+    {
+      "id": "tile_water_shallow_3",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "mundo/tile_water_shallow_3.png"
+    },
+    {
+      "id": "tile_water_shallow_4",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "mundo/tile_water_shallow_4.png"
+    },
+    {
+      "id": "tile_water_deep_3",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "mundo/tile_water_deep_3.png"
+    },
+    {
+      "id": "tile_water_deep_4",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "mundo/tile_water_deep_4.png"
+    },
+    {
+      "id": "tile_rock_block_1",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 62
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.58
+      },
+      "file": "mundo/tile_rock_block_1.png"
+    },
+    {
+      "id": "tile_rock_block_2",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 62
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.58
+      },
+      "file": "mundo/tile_rock_block_2.png"
+    },
+    {
+      "id": "tile_rock_block_3",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 62
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.58
+      },
+      "file": "mundo/tile_rock_block_3.png"
+    },
+    {
+      "id": "tile_rock_block_4",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 62
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.58
+      },
+      "file": "mundo/tile_rock_block_4.png"
+    },
+    {
+      "id": "tile_road_3",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "mundo/tile_road_3.png"
+    },
+    {
+      "id": "tile_plaza_2",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "mundo/tile_plaza_2.png"
+    },
+    {
+      "id": "npc_merchant_b",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9583
+      },
+      "file": "mundo/npc_merchant_b.png"
+    },
+    {
+      "id": "portrait_merchant_b",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 96,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "file": "mundo/portrait_merchant_b.png"
+    },
+    {
+      "id": "npc_innkeeper_b",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 64,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9583
+      },
+      "file": "mundo/npc_innkeeper_b.png"
+    },
+    {
+      "id": "portrait_innkeeper_b",
+      "placeholder_color": "#555555",
+      "size": {
+        "w": 96,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "file": "mundo/portrait_innkeeper_b.png"
     }
   ]
 }

@@ -229,12 +229,12 @@ const spillStone = (col) => ({ col, shade: C.ink, specks: (R, x, y) => { const r
 MAT[1].road = {
   id: 'road', prio: 2, nv: 3, seed: 6100, base: X.mortar, sideL: C.plum, sideR: C.stoneSideR, line: '#16141f', side: roadSide,
   paint(R, v, inner) { cobbles(R, inner, 5, STN.map((c) => mix(c, C.plum, 0.12)), 0.35); blotch(R, inner, 3, C.ink, 0.15); },
-  spill: spillStone(X.mortar),
+  spill: spillStone(mix(X.mortar, C.dirt, 0.5)),
 };
 MAT[2].road = {
   id: 'road', prio: 2, nv: 3, seed: 6300, base: X.mortar, sideL: C.plum, sideR: C.stoneSideR, line: '#16141f', side: roadSide,
   paint(R, v, inner) { slabs(R, inner, 4, STN.map((c) => mix(c, C.plum, 0.15)), 0.3); blotch(R, inner, 3, C.ink, 0.15); for (let i = 0; i < 2 + v; i++) { const [x, y] = pd(R, 0.1); inner.push(ell(x, y, 2, 0.7, `fill="${C.mossD}" opacity="0.55"`)); } },
-  spill: spillStone(X.mortar),
+  spill: spillStone(mix(X.mortar, C.dirt, 0.5)),
 };
 function medallion(inner, col, op) { const [cx, cy] = pU(0.5, 0.5); inner.push(ell(cx, cy, 13, 6.5, `fill="none" stroke="${col}" stroke-width="1" opacity="${op}"`), ell(cx, cy, 8, 4, `fill="none" stroke="${col}" stroke-width="0.6" opacity="${op * 0.8}"`), ell(cx, cy, 2, 1, `fill="${col}" opacity="${op}"`)); }
 MAT[1].plaza = {
@@ -248,7 +248,7 @@ MAT[1].plaza = {
     blotch(R, inner, 4, C.mist, 0.08);
     if (v === 1) medallion(inner, C.gold, 0.55);
   },
-  spill: spillStone(X.mortar),
+  spill: spillStone(mix(X.mortar, C.dirt, 0.5)),
 };
 MAT[2].plaza = {
   id: 'plaza', prio: 3, nv: 2, seed: 6700, base: X.mortar, sideL: C.plum, sideR: C.stoneSideR, line: '#16141f', side: roadSide,
@@ -264,7 +264,7 @@ MAT[2].plaza = {
     }
     if (v === 1) { const [cx, cy] = pU(0.5, 0.5); inner.push(ell(cx, cy, 6, 3, `fill="${C.ink}" stroke="${C.iron}" stroke-width="0.8"`)); for (let k = -2; k <= 2; k++) inner.push(`<path d="M${cx + k * 2} ${f1(cy - 2.2 + Math.abs(k) * 0.3)}L${cx + k * 2} ${f1(cy + 2.2 - Math.abs(k) * 0.3)}" stroke="${C.iron}" stroke-width="0.6"/>`); }
   },
-  spill: spillStone(X.mortar),
+  spill: spillStone(mix(X.mortar, C.dirt, 0.5)),
 };
 
 // --- Bloco de rocha (64x62, ancora (32,36)): topo elevado 20 px (2 camadas de 10) acima do plano do chao
@@ -319,7 +319,7 @@ function overlaySvg(self, dirs, seed) {
     const pt = (t, s = 0) => [a[0] + (b[0] - a[0]) * t + ix * s, a[1] + (b[1] - a[1]) * t + iy * s];
     if (self.water && !nb.water) { // espuma fina na borda da agua
       const [p0, p1] = [pt(0, 0.1), pt(1, 0.1)];
-      inner.push(`<path d="M${f1(p0[0])} ${f1(p0[1])}L${f1(p1[0])} ${f1(p1[1])}" stroke="${C.mist}" stroke-width="0.9" opacity="0.38" stroke-dasharray="${f1(2 + R() * 3)} ${f1(1 + R())}"/>`);
+      inner.push(`<path d="M${f1(p0[0])} ${f1(p0[1])}L${f1(p1[0])} ${f1(p1[1])}" stroke="${C.mist}" stroke-width="0.7" opacity="0.28"/>`);
       continue;
     }
     const sp = nb.spill, base = sp.col, N = 12, widths = [];
@@ -502,7 +502,7 @@ function mosaic(rows, legend, scale, o = {}) {
   const put = (cls, x, y, w, h) => `<div class="${cls}" style="left:${f1(x * scale)}px;top:${f1(y * scale)}px;width:${w * scale}px;height:${h * scale}px"></div>`;
   for (const [i, j] of cells) {
     const m = at(i, j), x = (j - i) * 32 + X0, y = (i + j) * 16 + PAD;
-    const v = ((i * 7 + j * 3) % 3) % m.nv;
+    const v = m.id === 'plaza' ? ((i * 2 + j) % 7 === 0 ? 1 : 0) : ((i * 7 + j * 3) % 3) % m.nv;
     if (m.block) {
       parts.push(put(baseClass(GRASS, v), x, y, TW, TH));
       parts.push(put(baseClass(m, (i + j) % 2), x, y - 20, 64, 62));
@@ -573,11 +573,11 @@ const THEMES = [
       items: [{ name: 'decor_lamp_post', svg: lampPost(o), w: 32, h: 64, k: 4 }, { name: 'decor_barrel', svg: barrel(o), w: 32, h: 32, k: 4 }, { name: 'decor_crate', svg: crate(o), w: 32, h: 32, k: 4 }, { name: 'decor_sign', svg: sign(o), w: 32, h: 40, k: 4 }],
       mos: {
         rows: ['gggggg', 'gppppg', 'gppppg', 'gppppg', 'gppppg', 'gggggg'], legend: LEG(o, { p: 'plaza' }), o: {
-          player: [3, 3], goblin: [1, 4],
+          player: [3, 2], goblin: [4, 4],
           items: [
             { i: 1, j: 1, dx: -4, dy: 0, svg: lampPost(o), w: 32, h: 64, ax: 16, ay: 60 }, { i: 1, j: 4, dx: 4, dy: 2, svg: lampPost(o), w: 32, h: 64, ax: 16, ay: 60 },
-            { i: 2, j: 2, dx: -2, dy: 2, svg: barrel(o), w: 32, h: 32, ax: 16, ay: 28 }, { i: 2, j: 2, dx: 9, dy: 3, svg: crate(o), w: 32, h: 32, ax: 16, ay: 28 },
-            { i: 4, j: 1, dx: 0, dy: 2, svg: sign(o), w: 32, h: 40, ax: 16, ay: 36 }, { i: 3, j: 4, dx: 2, dy: 3, svg: barrel(o), w: 32, h: 32, ax: 16, ay: 28 },
+            { i: 2, j: 3, dx: -2, dy: 2, svg: barrel(o), w: 32, h: 32, ax: 16, ay: 28 }, { i: 2, j: 3, dx: 9, dy: 3, svg: crate(o), w: 32, h: 32, ax: 16, ay: 28 },
+            { i: 4, j: 1, dx: 0, dy: 2, svg: sign(o), w: 32, h: 40, ax: 16, ay: 36 }, { i: 4, j: 3, dx: 2, dy: 3, svg: barrel(o), w: 32, h: 32, ax: 16, ay: 28 },
           ],
         },
       },

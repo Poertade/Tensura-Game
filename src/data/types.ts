@@ -56,7 +56,7 @@ export interface AssetDef {
 }
 export interface MapDef {
   id: string; chunk_size: number;
-  tile_types: Record<string, { asset_id: string; variant_asset_ids?: string[]; walkable: boolean; layers?: number; decorations?: { asset_ids: string[]; min: number; max: number }[] }>;
+  tile_types: Record<string, { asset_id: string; variant_asset_ids?: string[]; walkable: boolean; layers?: number; tall?: boolean; decorations?: { asset_ids: string[]; min: number; max: number }[] }>;
   legend: Record<string, string>;
   chunks: { cx: number; cy: number; rows: string[] }[];
   resource_nodes: { resource_id: string; x: number; y: number }[];
