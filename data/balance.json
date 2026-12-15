@@ -3,7 +3,12 @@
   "resistance_min": -3,
   "resistance_max": 10,
   "units_per_tile": 32,
-  "ep_kill_fraction": 1,
   "player_respawn_seconds": 2,
-  "start_map": "start_area"
+  "start_map": "start_area",
+  "ep": {
+    "kill_rate": 0.03,
+    "reduction_step": 0.01,
+    "max_reduction": 0.9
+  },
+  "hotbar_slots": 9
 }

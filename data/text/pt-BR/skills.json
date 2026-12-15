@@ -1,0 +1,12 @@
+{
+  "skill.dragon_skin.name": "Pele de Dragão",
+  "skill.dragon_skin.desc": "Escamas endurecem o corpo: +{resist} ponto de resistência física.",
+  "skill.self_regeneration.name": "Autorregeneração",
+  "skill.self_regeneration.desc": "Recupera {heal_ps} PV por segundo, sempre.",
+  "skill.danger_sense.name": "Sentido de Perigo",
+  "skill.danger_sense.desc": "Avisa quando um inimigo a até {range} tiles prepara um ataque.",
+  "skill.predator.name": "Predador",
+  "skill.predator.desc": "Devora em cone ({radius} tiles): {damage} de dano sombrio e devolve {gain_pct}% do dano como magicula. Custa {cost} {cost_resource}; recarga {cooldown}s.",
+  "skill.abyssal_devourer.name": "Devorador Abissal",
+  "skill.abyssal_devourer.desc": "Evolução do Predador. Devora tudo em {radius} tiles: {damage} de dano sombrio, recupera {heal_pct}% do dano em PV e {gain_pct}% em magicula. Custa {cost} {cost_resource}; recarga {cooldown}s."
+}

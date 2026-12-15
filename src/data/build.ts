@@ -19,6 +19,7 @@ export function buildGameData(files: Record<string, any>): GameData {
     upgrades: norm["data/upgrades.json"].upgrades,
     assets: byId(norm["data/assets.json"].assets),
     enemies: byId(inDir("data/enemies")),
+    skills: byId(inDir("data/skills")),
     maps: byId(inDir("data/maps")),
     input: norm["data/input.json"],
     text,

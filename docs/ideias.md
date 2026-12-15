@@ -6,3 +6,10 @@
 3. **Combo no golpe básico:** 3 golpes encadeados com o terceiro mais forte, tudo em JSON (lista de golpes por arma).
 4. **Rastro de EP:** ao matar, orbes de EP voam até o jogador (feedback incremental, sem mudar números).
 5. **Painel de números de balanceamento em dev:** overlay com DPS, tempo para matar e EP/min, para ajustar `data/` sem adivinhar.
+
+## Marco: skills (Fase 2)
+1. **Reordenar a barra 1-9** arrastando skills do painel, com atalho para trocar dois slots.
+2. **Maestria por uso:** cada uso de uma skill soma pontos; ao dominar, ela ganha a versão melhorada (já previsto como sobrescrita de parâmetros).
+3. **Evolução visível:** ao cumprir os requisitos, o painel mostra a skill evoluída brilhando (Predador → Devorador Abissal).
+4. **Skill de conversão magicula→aura** (estilo Battlewill) como primeira skill de utilidade, para testar `resource_convert`.
+5. **Prévia de alcance:** ao segurar a tecla do slot, mostrar o cone/círculo no chão antes de soltar.

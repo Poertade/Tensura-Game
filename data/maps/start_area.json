@@ -3,12 +3,22 @@
   "chunk_size": 8,
   "tile_types": {
     "grass": {
-      "asset_id": "tile_grass",
+      "asset_id": "tile_grass_1",
+      "variant_asset_ids": [
+        "tile_grass_1",
+        "tile_grass_2",
+        "tile_grass_3"
+      ],
       "walkable": true
     },
     "rock": {
-      "asset_id": "tile_rock",
-      "walkable": false
+      "asset_id": "tile_rock_1",
+      "variant_asset_ids": [
+        "tile_rock_1",
+        "tile_rock_2"
+      ],
+      "walkable": false,
+      "layers": 2
     }
   },
   "legend": {

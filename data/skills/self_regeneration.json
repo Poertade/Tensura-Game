@@ -1,0 +1,20 @@
+{
+  "id": "self_regeneration",
+  "name_key": "skill.self_regeneration.name",
+  "description_key": "skill.self_regeneration.desc",
+  "category": "common",
+  "origin": "mod",
+  "tags": [
+    "heal",
+    "passive"
+  ],
+  "activation": "passive",
+  "learn_cost_ep": 20,
+  "blocks": [
+    {
+      "type": "heal",
+      "amount": 2,
+      "per_second": true
+    }
+  ]
+}

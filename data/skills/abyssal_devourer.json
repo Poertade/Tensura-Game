@@ -1,0 +1,47 @@
+{
+  "id": "abyssal_devourer",
+  "name_key": "skill.abyssal_devourer.name",
+  "description_key": "skill.abyssal_devourer.desc",
+  "category": "legendary",
+  "origin": "original",
+  "tags": [
+    "plunder",
+    "dark",
+    "aoe"
+  ],
+  "activation": "active",
+  "learn_cost_ep": 600,
+  "blocks": [
+    {
+      "type": "area",
+      "shape": "circle",
+      "radius": 3.5,
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 80,
+          "damage_type": "dark"
+        }
+      ]
+    },
+    {
+      "type": "heal",
+      "of_damage_dealt": 0.3
+    },
+    {
+      "type": "resource_gain",
+      "resource": "mp",
+      "of_damage_dealt": 0.3
+    }
+  ],
+  "cost": {
+    "resource": "mp",
+    "amount": 60
+  },
+  "cooldown": 6,
+  "requires": {
+    "skills": [
+      "predator"
+    ]
+  }
+}

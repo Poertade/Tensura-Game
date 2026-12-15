@@ -24,7 +24,7 @@
           },
           "file": {
             "type": "string",
-            "description": "Caminho em assets/approved/. Omitido = placeholder."
+            "description": "Caminho relativo a assets/approved/. Omitido = placeholder."
           },
           "size": {
             "type": "object",
@@ -68,6 +68,31 @@
           "placeholder_color": {
             "type": "string",
             "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "directions": {
+            "type": "object",
+            "description": "Um arquivo por direcao de tela (s=frente, e, n=costas, w).",
+            "additionalProperties": false,
+            "required": [
+              "s",
+              "e",
+              "n",
+              "w"
+            ],
+            "properties": {
+              "s": {
+                "type": "string"
+              },
+              "e": {
+                "type": "string"
+              },
+              "n": {
+                "type": "string"
+              },
+              "w": {
+                "type": "string"
+              }
+            }
           }
         }
       }

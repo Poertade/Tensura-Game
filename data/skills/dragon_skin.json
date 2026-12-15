@@ -1,0 +1,22 @@
+{
+  "id": "dragon_skin",
+  "name_key": "skill.dragon_skin.name",
+  "description_key": "skill.dragon_skin.desc",
+  "category": "intrinsic",
+  "origin": "mod",
+  "tags": [
+    "defense",
+    "passive",
+    "armor"
+  ],
+  "activation": "passive",
+  "learn_cost_ep": 30,
+  "blocks": [
+    {
+      "type": "buff",
+      "stat": "resistance.physical",
+      "mode": "add",
+      "value": 1
+    }
+  ]
+}

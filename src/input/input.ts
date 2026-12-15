@@ -25,6 +25,9 @@ export class Input {
   private wasPressed(action: string) { return (this.data.input.bindings[action] ?? []).some((c) => this.pressed.has(c)); }
 
   /** Le o estado do quadro; aim em coordenadas de mundo vem de quem conhece a camera. */
+  /** Acao pressionada neste quadro (para UI, ex.: abrir painel). */
+  peek(action: string) { return this.wasPressed(action); }
+
   read(aim: { x: number; y: number }): InputState {
     const s: InputState = {
       moveX: Number(this.isHeld("move_right")) - Number(this.isHeld("move_left")),
@@ -33,6 +36,7 @@ export class Input {
       run: this.isHeld("run"), sneak: this.isHeld("sneak"),
       light: this.isHeld("attack_light"), heavy: this.isHeld("attack_heavy"),
       dodgePressed: this.wasPressed("dodge"), buyHpPressed: this.wasPressed("buy_hp"),
+      slotPressed: Array.from({ length: this.data.balance.hotbar_slots }, (_, i) => i + 1).find((n) => this.wasPressed(`slot_${n}`)) ?? 0,
     };
     this.pressed.clear();
     return s;
