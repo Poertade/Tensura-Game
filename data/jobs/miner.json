@@ -7,5 +7,6 @@
   "radius": 22,
   "work_seconds": 2,
   "power": 2,
-  "carry_capacity": 8
+  "carry_capacity": 8,
+  "icon_asset_id": "icon_job_miner"
 }

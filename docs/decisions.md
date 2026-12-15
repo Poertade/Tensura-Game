@@ -95,3 +95,4 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - Trabalhador para (e devolve o material em produção) quando há inimigo a menos de `balance.jobs.danger_radius`; volta à IA normal de postura/combate. Curandeiro é aura passiva (jogador e aliados no raio), mantém a postura escolhida.
 - Locomoção dos trabalhadores usa A* em tiles (`src/sim/path.ts`) com abandono de alvo travado.
 - Arte: o baú usa placeholder (caixa marrom); pendente esboço do Artista (baú e ícones de trabalho) para aprovação.
+- Arte da Fase 8 aprovada: baú = opção 1 (madeira com cintas de ferro); ícones de trabalho = opção 2 (emblema redondo). Ícone do trabalho aparece ao lado do ícone de postura sobre o morador (`JobDef.icon_asset_id`).

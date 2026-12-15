@@ -4,5 +4,6 @@
   "description_key": "job.healer.desc",
   "kind": "heal",
   "radius": 6,
-  "heal_per_second": 2
+  "heal_per_second": 2,
+  "icon_asset_id": "icon_job_healer"
 }
