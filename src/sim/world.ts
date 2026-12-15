@@ -1,12 +1,19 @@
 import type { MapDef } from "../data/types.ts";
 
 /** Consulta de tiles por chunk: o mapa grande podera carregar chunks sob demanda. */
+const chunkIndex = new WeakMap<MapDef, Map<string, string[]>>();
+function chunkRows(map: MapDef, cx: number, cy: number): string[] | undefined {
+  let idx = chunkIndex.get(map);
+  if (!idx) { idx = new Map(map.chunks.map((c) => [`${c.cx},${c.cy}`, c.rows])); chunkIndex.set(map, idx); }
+  return idx.get(`${cx},${cy}`);
+}
+
 export function tileTypeAt(map: MapDef, tx: number, ty: number): string | null {
   const s = map.chunk_size;
   const cx = Math.floor(tx / s), cy = Math.floor(ty / s);
-  const chunk = map.chunks.find((c) => c.cx === cx && c.cy === cy);
-  if (!chunk) return null;
-  const ch = chunk.rows[ty - cy * s]?.[tx - cx * s];
+  const rows = chunkRows(map, cx, cy);
+  if (!rows) return null;
+  const ch = rows[ty - cy * s]?.[tx - cx * s];
   return ch === undefined ? null : map.legend[ch] ?? null;
 }
 

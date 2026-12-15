@@ -123,5 +123,6 @@
   "ui.name.done": "{name} agora te segue.",
   "ui.follow.stance_set": "Postura: {stance}",
   "ui.follow.order_move": "Ordem: manter posição aqui",
-  "ui.follow.order_focus": "Ordem: atacar o alvo"
+  "ui.follow.order_focus": "Ordem: atacar o alvo",
+  "ui.region.enter": "{name}"
 }

@@ -1,0 +1,25 @@
+{
+  "id": "merchant_odo",
+  "name_key": "npc.merchant_odo.name",
+  "asset_id": "npc_merchant",
+  "portrait_asset_id": "portrait_merchant",
+  "named": true,
+  "dialogue_id": "merchant_trade",
+  "stats": {
+    "hp": 80,
+    "speed": 90,
+    "aggro_radius": 0,
+    "radius": 0.3
+  },
+  "attacks": [
+    {
+      "id": "club",
+      "damage": 6,
+      "type": "physical",
+      "range": 1.1,
+      "windup": 0.3,
+      "cooldown": 1.0
+    }
+  ],
+  "ep_value": 300
+}

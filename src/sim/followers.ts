@@ -24,7 +24,7 @@ export const followerName = (f: Follower, t: (k: string) => string, data: GameDa
 
 // ---------- moradia ----------
 export const housingCapacity = (state: GameState, data: GameData): number =>
-  state.buildings.reduce((n, b) => n + (data.buildings[b.buildingId].housing?.capacity ?? 0), 0);
+  state.buildings.reduce((n, b) => n + (b.fixed ? 0 : data.buildings[b.buildingId].housing?.capacity ?? 0), 0);
 export const housingUsed = (state: GameState): number => state.followers.filter((f) => f.homeUid !== null).length;
 export const housingFree = (state: GameState, data: GameData): number => housingCapacity(state, data) - housingUsed(state);
 
@@ -39,6 +39,7 @@ export function homePoint(state: GameState, data: GameData, f: Follower): { x: n
 
 function assignHome(state: GameState, data: GameData, f: Follower): boolean {
   for (const b of state.buildings) {
+    if (b.fixed) continue;
     const cap = data.buildings[b.buildingId].housing?.capacity ?? 0;
     if (cap > state.followers.filter((o) => o.homeUid === b.uid).length) {
       f.homeUid = b.uid; f.stance = "home"; f.focus = null;

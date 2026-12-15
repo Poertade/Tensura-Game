@@ -11,6 +11,7 @@ export interface Balance {
   hotbar_slots: number; default_race: string;
   naming: { cost_multiplier: Record<NamingKind, number>; permanent_loss_chance: Record<NamingKind, number>; permanent_loss_fraction: number; default_hp_threshold: number };
   followers: { max: number; interact_range: number; follow_distance: number; leash: number; engage_radius: number; hold_radius: number; regen_fraction: number; home_regen_multiplier: number; revive_seconds: number; revive_hp_fraction: number; focus_range: number; select_range: number };
+  world: { active_radius: number; load_chunks_per_frame: number };
   station_radius: number; build_range: number; gather: { bare_hand_power: number; heavy_multiplier: number }; player_respawn_seconds: number; start_map: string;
 }
 export interface PlayerDef {
@@ -62,6 +63,33 @@ export interface MapDef {
   player_spawn: { x: number; y: number };
   spawns: { enemy_id: string; x: number; y: number; respawn_seconds: number }[];
   npcs?: { npc_id: string; x: number; y: number }[];
+  /** Cenario fixo (postes, barris...) e construcoes prontas (cidade). */
+  props?: { asset_id: string; x: number; y: number; blocks: boolean }[];
+  buildings?: { building_id: string; tx: number; ty: number }[];
+  /** Regioes nomeadas (mundo gerado). */
+  regions?: RegionInfo[];
+}
+export interface RegionInfo { id: string; name_key: string; centers: { x: number; y: number }[] }
+export interface WorldDef {
+  id: string; seed: number; chunk_size: number; size_chunks: { w: number; h: number }; border_tile: string;
+  tile_types: MapDef["tile_types"]; legend: Record<string, string>; player_spawn: { x: number; y: number };
+  warp?: { scale: number; amount: number }; safe_radius?: number;
+  clearings?: { x: number; y: number; radius: number; no_resources?: boolean }[];
+  roads?: { tile: string; width?: number; points: { x: number; y: number }[] }[];
+  stamps?: { stamp_id: string; x: number; y: number }[];
+  npcs?: { npc_id: string; x: number; y: number }[];
+  regions: {
+    id: string; name_key: string; ground: string; centers: { x: number; y: number }[];
+    features?: { tile: string; scale: number; salt: number; min: number }[];
+    resources?: { resource_id: string; density: number }[];
+    spawns?: { enemy_id: string; density: number; respawn_seconds: number }[];
+  }[];
+}
+export interface StampDef {
+  id: string; rows: string[];
+  props?: { asset_id: string; x: number; y: number; blocks: boolean }[];
+  npcs?: { npc_id: string; x: number; y: number }[];
+  buildings?: { building_id: string; tx: number; ty: number }[];
 }
 export type SkillCategory = "intrinsic" | "common" | "extra" | "unique" | "legendary";
 export type Effect = { type: "damage"; amount: number; damage_type: string; penetration?: number };
@@ -102,7 +130,7 @@ export interface InputDef { bindings: Record<string, string[]> }
 
 export interface GameData {
   balance: Balance; player: PlayerDef; upgrades: UpgradeDef[]; assets: Record<string, AssetDef>;
-  enemies: Record<string, EnemyDef>; npcs: Record<string, NpcDef>; dialogues: Record<string, DialogueDef>; skills: Record<string, SkillDef>; races: Record<string, RaceDef>;
+  enemies: Record<string, EnemyDef>; worlds: Record<string, WorldDef>; stamps: Record<string, StampDef>; npcs: Record<string, NpcDef>; dialogues: Record<string, DialogueDef>; skills: Record<string, SkillDef>; races: Record<string, RaceDef>;
   items: Record<string, ItemDef>; resources: Record<string, ResourceDef>; buildings: Record<string, BuildingDef>; recipes: Record<string, RecipeDef>; appearance: AppearanceDef; maps: Record<string, MapDef>; input: InputDef;
   text: Record<string, string>;
 }

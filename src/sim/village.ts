@@ -22,6 +22,7 @@ export function refreshBlocked(s: GameState, data: GameData): void {
     if (!def.blocks_movement) continue;
     for (let i = 0; i < def.footprint.w; i++) for (let j = 0; j < def.footprint.h; j++) b.add(`${bd.tx + i},${bd.ty + j}`);
   }
+  for (const p of data.maps[data.balance.start_map].props ?? []) if (p.blocks) b.add(`${Math.floor(p.x)},${Math.floor(p.y)}`);
   for (const n of s.nodes) {
     if (n.respawn > 0 || !data.resources[n.resourceId].blocks_movement) continue;
     b.add(`${Math.floor(n.x)},${Math.floor(n.y)}`);

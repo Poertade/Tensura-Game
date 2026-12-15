@@ -1,0 +1,25 @@
+{
+  "id": "innkeeper_sela",
+  "name_key": "npc.innkeeper_sela.name",
+  "asset_id": "npc_innkeeper",
+  "portrait_asset_id": "portrait_innkeeper",
+  "named": true,
+  "dialogue_id": "innkeeper_talk",
+  "stats": {
+    "hp": 70,
+    "speed": 90,
+    "aggro_radius": 0,
+    "radius": 0.3
+  },
+  "attacks": [
+    {
+      "id": "club",
+      "damage": 5,
+      "type": "physical",
+      "range": 1.1,
+      "windup": 0.3,
+      "cooldown": 1.0
+    }
+  ],
+  "ep_value": 300
+}

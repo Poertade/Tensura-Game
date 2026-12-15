@@ -9,6 +9,7 @@ import { DialogueUi } from "./ui/dialogue.ts";
 import { NamingUi } from "./ui/naming.ts";
 import { FollowersUi } from "./ui/followers.ts";
 import { followerName } from "./sim/followers.ts";
+import { regionAt } from "./sim/worldgen.ts";
 import { customize } from "./ui/customize.ts";
 import { pickRace } from "./ui/raceSelect.ts";
 
@@ -30,7 +31,7 @@ async function main(): Promise<void> {
   const dialogue = new DialogueUi(() => state, (uid) => naming.start({ kind: "npc", uid }));
   const followers = new FollowersUi(() => state, { busy: () => dialogue.isOpen || naming.isOpen, dialogue: (uid) => dialogue.start(uid), naming: (ref) => naming.start(ref) });
   if (import.meta.env.DEV) (window as any).__tensura = { state }; // ganchos para testes no navegador
-  let acc = 0;
+  let acc = 0, lastRegion = "";
 
   renderer.app.ticker.add((tk) => {
     const frame = Math.min(0.1, tk.deltaMS / 1000);
@@ -65,6 +66,8 @@ async function main(): Promise<void> {
       if (e.type === "tool_broke") return t("ui.tool.broke", { item: t(gameData.items[e.itemId].name_key) });
       return null;
     }, village.ghostAt(aimNow.x, aimNow.y), { selected: followers.selected });
+    const region = regionAt(gameData.maps[gameData.balance.start_map], state.player.x, state.player.y);
+    if (region && region.id !== lastRegion) { if (lastRegion) followers.toast(t("ui.region.enter", { name: t(region.name_key) })); lastRegion = region.id; }
     hud.update();
     village.update();
     followers.update();

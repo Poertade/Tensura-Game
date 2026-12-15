@@ -34,3 +34,10 @@
 3. **Seleção por caixa** (arrastar o mouse) e grupos numerados (Ctrl+1..9) para os subordinados.
 4. **Lealdade e humor:** subordinados bem tratados (casa, descanso) lutam melhor; sem moradia, a lealdade cai.
 5. **Skills de subordinado:** ao evoluir, o subordinado ganha uma skill ativa que o jogador dispara por ordem (ex.: grito de guerra do hobgoblin).
+
+## Marco: mapa grande (Fase 6)
+1. **Mini-mapa e mapa do mundo** com névoa de exploração por região.
+2. **Salvar o mundo e a vila** (construções, subordinados, inventário) no navegador, agora que o mapa é grande.
+3. **Eventos por região** (bando de goblins atacando a estrada, mascate ambulante, tempestade no planalto).
+4. **Bioma de pântano e cavernas** (nova região por dado: `ground`, `features`, recursos e inimigos).
+5. **Viagem rápida** entre pontos de fogueira que o jogador constrói (nova construção) e a porta da cidade.
