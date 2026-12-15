@@ -1,0 +1,22 @@
+{
+  "name": "tensura-game",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Jogo privado inspirado em Tensei Shitara Slime Datta Ken (incremental + RPG de ação + city builder).",
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
+    "validate:data": "tsx tools/validate_data/cli.ts",
+    "agent-msg": "tsx tools/agent_msg/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run validate:data && npm run typecheck && npm run test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "ajv": "^8.17.1",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

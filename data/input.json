@@ -1,0 +1,17 @@
+{
+  "bindings": {
+    "move_up": ["KeyW"],
+    "move_left": ["KeyA"],
+    "move_down": ["KeyS"],
+    "move_right": ["KeyD"],
+    "dodge": ["Space"],
+    "run": ["ControlLeft"],
+    "sneak": ["ShiftLeft"],
+    "attack_light": ["Mouse0"],
+    "attack_heavy": ["Mouse2"],
+    "slot_1": ["Digit1"], "slot_2": ["Digit2"], "slot_3": ["Digit3"],
+    "slot_4": ["Digit4"], "slot_5": ["Digit5"], "slot_6": ["Digit6"],
+    "slot_7": ["Digit7"], "slot_8": ["Digit8"], "slot_9": ["Digit9"],
+    "inventory": ["KeyE"]
+  }
+}

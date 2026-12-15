@@ -1,0 +1,13 @@
+{
+  "ui.game.title": "Tensura",
+  "ui.input.move_up": "Mover para cima",
+  "ui.input.move_left": "Mover para a esquerda",
+  "ui.input.move_down": "Mover para baixo",
+  "ui.input.move_right": "Mover para a direita",
+  "ui.input.dodge": "Esquivar",
+  "ui.input.run": "Correr",
+  "ui.input.sneak": "Modo furtivo",
+  "ui.input.attack_light": "Golpe básico",
+  "ui.input.attack_heavy": "Golpe pesado",
+  "ui.input.inventory": "Inventário"
+}
