@@ -3,6 +3,7 @@ import {
   command, cycleStance, evolveFollower, evolveInfo, followerName, followerNear, housingCapacity, housingUsed,
   interactTarget, setStance, unitDef,
 } from "../sim/followers.ts";
+import { setJob, setJobRecipe } from "../sim/jobs.ts";
 import type { GameState, Stance } from "../sim/types.ts";
 import { BTN_CSS, PANEL_CSS, el, hud, setEnabled } from "./dom.ts";
 
@@ -32,10 +33,12 @@ export class FollowersUi {
     return sel.length ? sel : null;
   }
 
-  interact(): void {
+  /** true se havia alguem para falar/nomear. */
+  interact(): boolean {
     const tg = interactTarget(this.state(), gameData);
-    if (!tg) return;
+    if (!tg) return false;
     if (tg.action === "talk") this.open.dialogue(tg.uid); else this.open.naming({ kind: tg.kind, uid: tg.uid });
+    return true;
   }
 
   cycle(): void {
@@ -62,7 +65,7 @@ export class FollowersUi {
     } else this.prompt.style.display = "none";
 
     if (this.panel.style.display !== "block") return;
-    const key = JSON.stringify([s.followers.map((f) => [f.uid, Math.ceil(f.hp), f.stance, f.state, f.defId]), [...this.selected], s.ep.toString(), housingUsed(s), housingCapacity(s, gameData)]);
+    const key = JSON.stringify([s.followers.map((f) => [f.uid, Math.ceil(f.hp), f.stance, f.state, f.defId, f.job, f.jobRecipe, f.homeUid, f.work?.status]), [...this.selected], s.ep.toString(), housingUsed(s), housingCapacity(s, gameData)]);
     if (key === this.key) return;
     this.key = key; this.panel.replaceChildren();
     el("div", "font-weight:700;font-size:16px;margin-bottom:4px", this.panel).textContent = t("ui.follow.title");
@@ -86,6 +89,7 @@ export class FollowersUi {
         b.textContent = t(`ui.follow.stance.${st}`);
         b.addEventListener("click", () => { setStance(this.state(), gameData, [f.uid], st); this.key = ""; });
       }
+      this.jobControls(row, f);
       const ev = evolveInfo(s, gameData, f);
       if (ev) {
         const b = el("button", BTN_CSS, bar) as HTMLButtonElement;
@@ -94,5 +98,34 @@ export class FollowersUi {
         b.addEventListener("click", () => { evolveFollower(this.state(), gameData, f.uid); this.key = ""; });
       }
     }
+  }
+
+  /** Escolha de trabalho (e receita do artesao) com a situacao atual. */
+  private jobControls(row: HTMLElement, f: GameState["followers"][number]): void {
+    const jobs = Object.values(gameData.jobs);
+    if (!jobs.length) return;
+    const line = el("div", "display:flex;gap:6px;margin-top:4px;align-items:center;flex-wrap:wrap", row);
+    el("span", "opacity:.8", line).textContent = t("ui.job.label");
+    const mk = (parent: HTMLElement, opts: { value: string; label: string }[], value: string, on: (v: string) => void, enabled = true) => {
+      const sel = el("select", "background:#2a2238;color:#e8e2f0;border:1px solid #6b5a8a;border-radius:6px;padding:3px;font:inherit", parent) as HTMLSelectElement;
+      for (const o of opts) { const op = document.createElement("option"); op.value = o.value; op.textContent = o.label; sel.appendChild(op); }
+      sel.value = value; sel.disabled = !enabled; sel.style.opacity = enabled ? "1" : "0.5";
+      sel.addEventListener("change", () => { on(sel.value); this.key = ""; });
+    };
+    const noHome = f.homeUid === null;
+    mk(line, [{ value: "", label: t("ui.job.none") }, ...jobs.map((j) => ({ value: j.id, label: t(j.name_key) }))], f.job ?? "", (v) => {
+      setJob(this.state(), gameData, f.uid, v || null);
+      this.toast(v ? t("ui.job.assigned", { name: followerName(f, t, gameData), job: t(gameData.jobs[v].name_key) }) : t("ui.job.cleared", { name: followerName(f, t, gameData) }));
+    }, !noHome || !!f.job);
+    const jd = f.job ? gameData.jobs[f.job] : null;
+    if (jd?.kind === "craft") {
+      el("span", "opacity:.8", line).textContent = t("ui.job.recipe");
+      mk(line, jd.recipe_ids!.map((id) => ({ value: id, label: t(gameData.items[gameData.recipes[id].output.item_id].name_key) })), f.jobRecipe ?? jd.recipe_ids![0], (v) => setJobRecipe(this.state(), gameData, f.uid, v));
+    }
+    const status = noHome ? "ui.job.needs_home" : !jd ? null
+      : jd.kind === "heal" ? null
+      : f.work?.status === "danger" ? "ui.job.danger" : f.work?.status === "no_chest" ? "ui.job.no_chest"
+      : f.work?.status === "no_materials" ? "ui.job.no_materials" : f.work?.status === "no_station" ? "ui.job.no_station" : "ui.job.working";
+    if (status) el("div", "width:100%;font-size:12px;opacity:.75", row).textContent = t(status, { job: jd ? t(jd.name_key) : "" });
   }
 }

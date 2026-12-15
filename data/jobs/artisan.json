@@ -1,0 +1,11 @@
+{
+  "id": "artisan",
+  "name_key": "job.artisan.name",
+  "description_key": "job.artisan.desc",
+  "kind": "craft",
+  "recipe_ids": [
+    "plank",
+    "stone_brick"
+  ],
+  "work_seconds": 3
+}

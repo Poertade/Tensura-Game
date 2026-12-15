@@ -49,7 +49,7 @@ describe("salvar e carregar", () => {
     s.ep = new Decimal("12345.5"); s.epTotal = new Decimal("2e30");
     s.levels.hp = 3; s.permLoss.mp = 0.05; recomputeMax(s, data);
     grantSkill(s, data, Object.keys(data.skills).find((id) => !s.learned.includes(id) && data.skills[id].activation === "active")!);
-    addItem(s, "wood", 7); s.toolWear["axe"] = 12;
+    addItem(s, "wood", 7); s.storage = { plank: 4 }; s.toolWear["axe"] = 12;
     s.player.x += 5; s.player.y += 3;
     s.buildings.push({ uid: s.nextUid++, buildingId: "house", tx: s.player.x + 2 | 0, ty: s.player.y + 2 | 0 });
     step(s, { ...EMPTY_INPUT }, DT, data);
@@ -61,7 +61,7 @@ describe("salvar e carregar", () => {
     expect(r.raceId).toBe(s.raceId);
     expect(r.ep.eq(s.ep)).toBe(true); expect(r.epTotal.eq(s.epTotal)).toBe(true);
     expect(r.levels).toEqual(s.levels); expect(r.learned).toEqual(s.learned); expect(r.hotbar).toEqual(s.hotbar);
-    expect(r.inventory).toEqual(s.inventory); expect(r.permLoss).toEqual(s.permLoss);
+    expect(r.inventory).toEqual(s.inventory); expect(r.storage).toEqual(s.storage); expect(r.permLoss).toEqual(s.permLoss);
     expect([r.player.x, r.player.y]).toEqual([s.player.x, s.player.y]);
     expect(r.player.maxMp).toBeCloseTo(s.player.maxMp);
     expect(r.buildings.filter((b) => !b.fixed)).toEqual(s.buildings.filter((b) => !b.fixed));
@@ -81,10 +81,11 @@ describe("salvar e carregar", () => {
     s.followers.push({
       variant: 0, uid: s.nextUid++, defId: "goblin_scout", name: "Gob", nameKey: null, x: 1, y: 2, hp: 3, facing: 0, stance: "hold", anchorX: 1, anchorY: 2,
       focus: 99, homeUid: house?.uid ?? null, state: "chase", target: 77, timer: 1, cooldown: 1,
+      job: "lumberjack", jobRecipe: null, carry: { wood: 3, ghost_item: 2 }, work: null,
     });
     const r = roundtrip(s);
     expect(r.followers).toHaveLength(1);
-    expect(r.followers[0]).toMatchObject({ name: "Gob", stance: "hold", hp: 3, focus: null, target: 0, state: "idle", homeUid: house?.uid ?? null });
+    expect(r.followers[0]).toMatchObject({ name: "Gob", stance: "hold", hp: 3, focus: null, target: 0, state: "idle", homeUid: house?.uid ?? null, job: "lumberjack", carry: { wood: 3 } });
   });
   it("descarta ids desconhecidos e rejeita saves invalidos", () => {
     const raw = JSON.parse(JSON.stringify(serializeState(played())));

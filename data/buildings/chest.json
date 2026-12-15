@@ -1,0 +1,18 @@
+{
+  "id": "chest",
+  "name_key": "building.chest.name",
+  "description_key": "building.chest.desc",
+  "asset_id": "chest",
+  "footprint": {
+    "w": 1,
+    "h": 1
+  },
+  "cost": [
+    {
+      "item_id": "wood",
+      "count": 8
+    }
+  ],
+  "blocks_movement": true,
+  "storage": true
+}

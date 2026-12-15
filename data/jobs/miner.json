@@ -1,0 +1,11 @@
+{
+  "id": "miner",
+  "name_key": "job.miner.name",
+  "description_key": "job.miner.desc",
+  "kind": "gather",
+  "tool": "pickaxe",
+  "radius": 22,
+  "work_seconds": 2,
+  "power": 2,
+  "carry_capacity": 8
+}

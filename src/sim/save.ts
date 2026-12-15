@@ -15,7 +15,7 @@ export interface SaveData {
   player: { x: number; y: number; facing: number; hp: number; mp: number; ap: number; deadTimer: number };
   ep: string; epTotal: string; levels: Record<string, number>;
   learned: string[]; hotbar: (string | null)[]; cooldowns: Record<string, number>;
-  inventory: Record<string, number>; toolWear: Record<string, number>;
+  inventory: Record<string, number>; toolWear: Record<string, number>; storage?: Record<string, number>;
   buildings: { uid: number; buildingId: string; tx: number; ty: number }[];
   npcs: Npc[]; followers: Follower[]; permLoss: { mp: number; ap: number };
   /** Nevoa do mapa como texto de "0"/"1". */
@@ -29,7 +29,7 @@ export function serializeState(s: GameState): SaveData {
     player: { x: p.x, y: p.y, facing: p.facing, hp: p.hp, mp: p.mp, ap: p.ap, deadTimer: p.deadTimer },
     ep: s.ep.toString(), epTotal: s.epTotal.toString(), levels: { ...s.levels },
     learned: [...s.learned], hotbar: [...s.hotbar], cooldowns: { ...s.cooldowns },
-    inventory: { ...s.inventory }, toolWear: { ...s.toolWear },
+    inventory: { ...s.inventory }, toolWear: { ...s.toolWear }, storage: { ...s.storage },
     buildings: s.buildings.filter((b) => !b.fixed).map((b) => ({ uid: b.uid, buildingId: b.buildingId, tx: b.tx, ty: b.ty })),
     npcs: s.npcs.map((n) => ({ ...n })), followers: s.followers.map((f) => ({ ...f })), permLoss: { ...s.permLoss },
     explored: Array.from(s.explored, (v) => (v ? "1" : "0")).join(""),
@@ -60,6 +60,7 @@ export function deserializeState(data: GameData, raw: unknown): GameState {
   s.cooldowns = Object.fromEntries(Object.entries(sv.cooldowns ?? {}).filter(([id, v]) => data.skills[id] && num(v, 0) > 0));
   s.inventory = Object.fromEntries(Object.entries(sv.inventory ?? {}).filter(([id, n]) => data.items[id] && num(n, 0) > 0));
   s.toolWear = Object.fromEntries(Object.entries(sv.toolWear ?? {}).filter(([id, n]) => data.items[id] && num(n, 0) > 0));
+  s.storage = Object.fromEntries(Object.entries(sv.storage ?? {}).filter(([id, n]) => data.items[id] && num(n, 0) > 0));
   s.permLoss = { mp: Math.max(0, num(sv.permLoss?.mp, 0)), ap: Math.max(0, num(sv.permLoss?.ap, 0)) };
 
   for (const b of sv.buildings ?? []) {
@@ -69,7 +70,9 @@ export function deserializeState(data: GameData, raw: unknown): GameState {
   s.npcs = (sv.npcs ?? []).filter((n) => data.npcs[n.npcId] && npcUids.has(n.uid)).map((n) => ({ ...n }));
   const buildingUids = new Set(s.buildings.map((b) => b.uid));
   s.followers = (sv.followers ?? []).filter((f) => f.defId && unitDef(data, f.defId)).map((f) => ({
-    ...f, focus: null, target: 0, timer: f.state === "down" ? f.timer : 0, cooldown: 0, state: (f.state === "down" ? "down" : "idle") as Follower["state"],
+    ...f, job: f.job && data.jobs[f.job] ? f.job : null, jobRecipe: f.jobRecipe && data.recipes[f.jobRecipe] ? f.jobRecipe : null,
+    carry: Object.fromEntries(Object.entries(f.carry ?? {}).filter(([id, n]) => data.items[id] && num(n, 0) > 0)), work: null,
+    focus: null, target: 0, timer: f.state === "down" ? f.timer : 0, cooldown: 0, state: (f.state === "down" ? "down" : "idle") as Follower["state"],
     homeUid: f.homeUid !== null && buildingUids.has(f.homeUid) ? f.homeUid : null,
   }));
 
