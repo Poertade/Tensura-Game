@@ -110,3 +110,4 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - Efeitos: goblins selvagens amigáveis não atacam (inimigos de evento ignoram) e hostis detectam 1,5× mais longe; quem apanha sempre reage; NPCs da facção hostil recusam conversa (`start_if` em diálogos); odo cobra menos com reputação amigável (nós de diálogo `*_f`); o evento `traveler_arrival` faz um viajante chegar à vila quando Viajantes ≥ 50 e há vaga de moradia.
 - Moeda: item `ash_mark` (marco de cinza), obtido vendendo ao Odo ou fazendo favores na estalagem; escambo continua disponível. Preços são dados de diálogo.
 - Painel de reputação (R). Ícone do marco usa placeholder (arte pendente).
+- Arte da Fase 10 aprovada: ícone do marco de cinza = opção 1 (moeda cinza com muralha gravada).

@@ -1620,7 +1620,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#b8a98a"
+      "placeholder_color": "#b8a98a",
+      "file": "vila/icones/icon_ash_mark.png"
     }
   ]
 }
