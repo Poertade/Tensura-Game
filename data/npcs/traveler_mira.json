@@ -1,0 +1,28 @@
+{
+  "id": "traveler_mira",
+  "name_key": "npc.traveler_mira.name",
+  "asset_id": "npc_traveler",
+  "portrait_asset_id": "portrait_traveler",
+  "named": true,
+  "dialogue_id": "traveler_intro",
+  "stats": {
+    "hp": 70,
+    "speed": 100,
+    "aggro_radius": 0,
+    "radius": 0.3
+  },
+  "attacks": [
+    {
+      "id": "dagger",
+      "damage": 7,
+      "type": "physical",
+      "range": 1.1,
+      "windup": 0.25,
+      "cooldown": 0.9
+    }
+  ],
+  "resistance_points": {
+    "physical": 0
+  },
+  "ep_value": 200
+}

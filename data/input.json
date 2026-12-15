@@ -77,6 +77,24 @@
     ],
     "cancel_build": [
       "Escape"
+    ],
+    "interact": [
+      "KeyF"
+    ],
+    "command": [
+      "KeyG"
+    ],
+    "cycle_stance": [
+      "KeyV"
+    ],
+    "select_follower": [
+      "KeyX"
+    ],
+    "clear_selection": [
+      "KeyZ"
+    ],
+    "followers_menu": [
+      "KeyP"
     ]
   }
 }

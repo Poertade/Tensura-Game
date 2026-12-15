@@ -27,3 +27,10 @@
 3. **Rotação e arrastar** para erguer trechos de paliçada em linha de uma vez.
 4. **Mutirão de coleta:** futuros moradores com a profissão "lenhador"/"minerador" reutilizando os mesmos nós e receitas.
 5. **Ciclo dia/noite** que faz os recursos rebrotarem e torna a paliçada útil contra ondas.
+
+## Marco: subordinados e diálogos (Fase 5)
+1. **Trabalhos de morador** (lenhador, minerador, ferreiro, curandeiro) como dados em `data/jobs/`, reaproveitando os nós de recurso e as receitas.
+2. **Reputação da vila** (Q23) como condição de diálogo: moradores e viajantes novos chegam conforme a fama da vila.
+3. **Seleção por caixa** (arrastar o mouse) e grupos numerados (Ctrl+1..9) para os subordinados.
+4. **Lealdade e humor:** subordinados bem tratados (casa, descanso) lutam melhor; sem moradia, a lealdade cai.
+5. **Skills de subordinado:** ao evoluir, o subordinado ganha uma skill ativa que o jogador dispara por ordem (ex.: grito de guerra do hobgoblin).

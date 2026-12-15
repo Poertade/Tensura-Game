@@ -15,7 +15,9 @@
     "default_race",
     "station_radius",
     "build_range",
-    "gather"
+    "gather",
+    "naming",
+    "followers"
   ],
   "properties": {
     "resistance_base": {
@@ -106,6 +108,146 @@
         "heavy_multiplier": {
           "type": "number",
           "minimum": 1
+        }
+      }
+    },
+    "naming": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cost_multiplier",
+        "permanent_loss_chance",
+        "permanent_loss_fraction",
+        "default_hp_threshold"
+      ],
+      "properties": {
+        "cost_multiplier": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "subdue",
+            "evolve",
+            "endow"
+          ],
+          "properties": {
+            "subdue": {
+              "type": "number",
+              "minimum": 0
+            },
+            "evolve": {
+              "type": "number",
+              "minimum": 0
+            },
+            "endow": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "permanent_loss_chance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "subdue",
+            "evolve",
+            "endow"
+          ],
+          "properties": {
+            "subdue": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "evolve": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "endow": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "permanent_loss_fraction": {
+          "description": "Fracao do maximo base de magicula OU aura perdida a cada perda permanente.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "default_hp_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "followers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max",
+        "interact_range",
+        "follow_distance",
+        "leash",
+        "engage_radius",
+        "hold_radius",
+        "regen_fraction",
+        "home_regen_multiplier",
+        "revive_seconds",
+        "revive_hp_fraction",
+        "focus_range",
+        "select_range"
+      ],
+      "properties": {
+        "max": {
+          "type": "number",
+          "minimum": 0
+        },
+        "interact_range": {
+          "type": "number",
+          "minimum": 0
+        },
+        "follow_distance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "leash": {
+          "type": "number",
+          "minimum": 0
+        },
+        "engage_radius": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hold_radius": {
+          "type": "number",
+          "minimum": 0
+        },
+        "regen_fraction": {
+          "type": "number",
+          "minimum": 0
+        },
+        "home_regen_multiplier": {
+          "type": "number",
+          "minimum": 0
+        },
+        "revive_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "revive_hp_fraction": {
+          "type": "number",
+          "minimum": 0
+        },
+        "focus_range": {
+          "type": "number",
+          "minimum": 0
+        },
+        "select_range": {
+          "type": "number",
+          "minimum": 0
         }
       }
     }

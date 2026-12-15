@@ -9,6 +9,7 @@ export class Input {
 
   constructor(private data: GameData, target: HTMLElement) {
     addEventListener("keydown", (e) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return; // digitando (ex.: nome)
       if (e.repeat) return;
       this.held.add(e.code); this.pressed.add(e.code);
       if (e.code === "Space") e.preventDefault();

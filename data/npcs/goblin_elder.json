@@ -1,0 +1,32 @@
+{
+  "id": "goblin_elder",
+  "name_key": "npc.goblin_elder.name",
+  "asset_id": "goblin_scout",
+  "portrait_asset_id": "portrait_goblin_elder",
+  "named": false,
+  "dialogue_id": "goblin_elder_talk",
+  "stats": {
+    "hp": 60,
+    "speed": 84,
+    "aggro_radius": 0,
+    "radius": 0.32
+  },
+  "attacks": [
+    {
+      "id": "staff",
+      "damage": 8,
+      "type": "physical",
+      "range": 1.2,
+      "windup": 0.4,
+      "cooldown": 1.1
+    }
+  ],
+  "resistance_points": {
+    "physical": 0,
+    "fire": 1
+  },
+  "evolves_to": "hobgoblin",
+  "evolve_ep_cost": 60,
+  "ep_value": 150,
+  "scale": 1.1
+}

@@ -1,0 +1,143 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Dialogo em arvore com condicoes e efeitos",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "start",
+    "nodes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "start": {
+      "type": "string"
+    },
+    "nodes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text_key",
+          "options"
+        ],
+        "properties": {
+          "text_key": {
+            "type": "string",
+            "x-text-key": true
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text_key"
+              ],
+              "properties": {
+                "text_key": {
+                  "type": "string",
+                  "x-text-key": true
+                },
+                "next": {
+                  "description": "Id do no seguinte; omitido = encerra.",
+                  "type": "string"
+                },
+                "requires": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/cond"
+                  }
+                },
+                "hint_key": {
+                  "description": "Texto mostrado quando a opcao esta indisponivel.",
+                  "type": "string",
+                  "x-text-key": true
+                },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/effect"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "cond": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "ep_total_min",
+            "race",
+            "has_item",
+            "free_housing",
+            "building_count"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "race_id": {
+          "type": "string",
+          "x-ref": "races"
+        },
+        "item_id": {
+          "type": "string",
+          "x-ref": "items"
+        },
+        "building_id": {
+          "type": "string",
+          "x-ref": "buildings"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "effect": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "agree_to_serve",
+            "join_village",
+            "give_item",
+            "take_item",
+            "give_ep"
+          ]
+        },
+        "item_id": {
+          "type": "string",
+          "x-ref": "items"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

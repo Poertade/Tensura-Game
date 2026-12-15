@@ -4,6 +4,7 @@ import { curveAt, resistanceMultiplier } from "./numbers.ts";
 import type { Enemy, GameState, InputState } from "./types.ts";
 import { moveWithCollision } from "./world.ts";
 import { hitNode, spawnNodes, tickNodes } from "./village.ts";
+import { damageFollower, resetFollowers, spawnNpcs, stepFollowers, unitDef } from "./followers.ts";
 
 export const EMPTY_INPUT: InputState = {
   moveX: 0, moveY: 0, aimX: 0, aimY: 0, run: false, sneak: false, light: false, heavy: false,
@@ -35,11 +36,20 @@ export function effectiveStats(state: GameState, data: GameData): Effective {
 }
 
 /** Valor maximo de PV/magicula/aura: base x multiplicador da raca + bonus das compras x multiplicador de ganho da raca. */
-export function maxStatFor(data: GameData, raceId: string, levels: Record<string, number>, stat: StatId): number {
+export function maxStatFor(data: GameData, raceId: string, levels: Record<string, number>, stat: StatId, loss = 0): number {
   const race = data.races[raceId];
   let v = data.player.stats[stat] * race.base_multipliers[stat];
   for (const u of data.upgrades) if (u.stat === stat) v += curveAt(u.gain, levels[u.id] ?? 0).toNumber() * race.purchase[stat].gain;
-  return v;
+  return v * (1 - loss);
+}
+
+/** Recalcula os maximos de PV/magicula/aura (compras e perdas permanentes) e limita os valores atuais. */
+export function recomputeMax(state: GameState, data: GameData): void {
+  const p = state.player;
+  p.maxHp = maxStatFor(data, state.raceId, state.levels, "hp");
+  p.maxMp = maxStatFor(data, state.raceId, state.levels, "mp", state.permLoss.mp);
+  p.maxAp = maxStatFor(data, state.raceId, state.levels, "ap", state.permLoss.ap);
+  p.hp = Math.min(p.hp, p.maxHp); p.mp = Math.min(p.mp, p.maxMp); p.ap = Math.min(p.ap, p.maxAp);
 }
 
 // ---------- EP ----------
@@ -74,7 +84,7 @@ function spawnOne(state: GameState, data: GameData, index: number): void {
   const def = data.enemies[s.enemy_id];
   state.enemies.push({
     uid: state.nextUid++, defId: def.id, spawnIndex: index, x: s.x, y: s.y, hp: def.stats.hp,
-    state: "idle", timer: 0, cooldown: 0, facing: 0,
+    state: "idle", timer: 0, cooldown: 0, facing: 0, target: 0,
   });
   state.respawn[index] = 0;
 }
@@ -96,9 +106,11 @@ export function createState(
     enemies: [], respawn: [], ep: new Decimal(0), epTotal: new Decimal(0), levels, events: [],
     learned: [], hotbar: Array(data.balance.hotbar_slots).fill(null), cooldowns: {}, warnings: [],
     inventory: {}, toolWear: {}, nodes: [], buildings: [], blocked: new Set(),
+    npcs: [], followers: [], permLoss: { mp: 0, ap: 0 },
   };
   spawnEnemies(state, data);
   spawnNodes(state, data, map);
+  spawnNpcs(state, map);
   for (const id of data.races[raceId].starting_skills) grantSkill(state, data, id);
   return state;
 }
@@ -121,9 +133,7 @@ export function buyUpgrade(state: GameState, data: GameData, id: string): boolea
   state.ep = state.ep.sub(info.cost);
   state.levels[id] = info.level + 1;
   const p = state.player, stat = info.def.stat;
-  p.maxHp = maxStatFor(data, state.raceId, state.levels, "hp");
-  p.maxMp = maxStatFor(data, state.raceId, state.levels, "mp");
-  p.maxAp = maxStatFor(data, state.raceId, state.levels, "ap");
+  recomputeMax(state, data);
   if (stat === "hp") p.hp = Math.min(p.maxHp, p.hp + info.gain);
   else if (stat === "mp") p.mp = Math.min(p.maxMp, p.mp + info.gain);
   else p.ap = Math.min(p.maxAp, p.ap + info.gain);
@@ -170,7 +180,7 @@ function killEnemy(state: GameState, data: GameData, e: Enemy): void {
 }
 
 /** Aplica dano a um inimigo (com resistencia) e devolve o dano efetivo. */
-function damageEnemy(state: GameState, data: GameData, e: Enemy, amount: number, type: string, penetration = 0): number {
+export function damageEnemy(state: GameState, data: GameData, e: Enemy, amount: number, type: string, penetration = 0): number {
   const def = data.enemies[e.defId];
   const dmg = amount * resistanceMultiplier(def.resistance_points?.[type] ?? 0, penetration, data.balance);
   e.hp -= dmg;
@@ -322,13 +332,30 @@ function stepPlayer(state: GameState, input: InputState, dt: number, data: GameD
 function stepEnemy(state: GameState, e: Enemy, input: InputState, dt: number, data: GameData, map: MapDef, eff: Effective): void {
   const p = state.player, def = data.enemies[e.defId], atk = def.attacks[0], upt = data.balance.units_per_tile;
   e.cooldown = Math.max(0, e.cooldown - dt);
-  const dx = p.x - e.x, dy = p.y - e.y, dist = Math.hypot(dx, dy);
-  const aggro = def.stats.aggro_radius * (input.sneak ? data.player.stats.sneak_aggro_multiplier : 1);
+
+  // alvos possiveis: jogador (vivo) e subordinados em pe; a furtividade so reduz a deteccao do jogador
+  const sneak = input.sneak ? data.player.stats.sneak_aggro_multiplier : 1;
+  const cands: { id: number; x: number; y: number; r: number; mult: number }[] = [];
+  if (p.hp > 0) cands.push({ id: 0, x: p.x, y: p.y, r: data.player.stats.radius, mult: sneak });
+  for (const f of state.followers) if (f.state !== "down") cands.push({ id: f.uid, x: f.x, y: f.y, r: unitDef(data, f.defId).stats.radius, mult: 1 });
+  const distTo = (c: { x: number; y: number }) => Math.hypot(c.x - e.x, c.y - e.y);
+  const nearest = (limit: (c: (typeof cands)[number]) => number) => {
+    let best: (typeof cands)[number] | undefined, bestD = Infinity;
+    for (const c of cands) { const d = distTo(c); if (d <= limit(c) && d < bestD) { best = c; bestD = d; } }
+    return best;
+  };
+  const cur = cands.find((c) => c.id === e.target);
 
   if (e.state === "idle") {
-    if (dist <= aggro) e.state = "chase";
+    const c = nearest((x) => def.stats.aggro_radius * x.mult);
+    if (c) { e.state = "chase"; e.target = c.id; }
   } else if (e.state === "chase") {
-    if (dist > def.stats.aggro_radius * 1.5) { e.state = "idle"; return; }
+    if (!cur || distTo(cur) > def.stats.aggro_radius * 1.5) {
+      const c = nearest((x) => def.stats.aggro_radius * x.mult);
+      if (!c) { e.state = "idle"; return; }
+      e.target = c.id; return;
+    }
+    const dx = cur.x - e.x, dy = cur.y - e.y, dist = Math.hypot(dx, dy);
     e.facing = Math.atan2(dy, dx);
     if (dist <= atk.range && e.cooldown <= 0) {
       e.state = "windup"; e.timer = atk.windup;
@@ -341,15 +368,22 @@ function stepEnemy(state: GameState, e: Enemy, input: InputState, dt: number, da
     if (e.timer <= 0) {
       e.state = "chase";
       e.cooldown = Math.max(0, atk.cooldown - atk.windup);
-      if (dist <= atk.range + data.player.stats.radius && p.dodgeTimer <= 0) {
-        const points = (data.player.resistance_points?.[atk.type] ?? 0) + (eff.resist[atk.type] ?? 0);
-        const dmg = atk.damage * resistanceMultiplier(points, 0, data.balance);
-        p.hp -= dmg;
-        state.events.push({ type: "hit", x: p.x, y: p.y, amount: dmg, target: "player" });
-        if (p.hp <= 0) {
-          p.hp = 0; p.deadTimer = data.balance.player_respawn_seconds;
-          state.events.push({ type: "player_died" });
+      if (!cur) return;
+      const dist = distTo(cur);
+      if (e.target === 0) {
+        if (dist <= atk.range + data.player.stats.radius && p.dodgeTimer <= 0) {
+          const points = (data.player.resistance_points?.[atk.type] ?? 0) + (eff.resist[atk.type] ?? 0);
+          const dmg = atk.damage * resistanceMultiplier(points, 0, data.balance);
+          p.hp -= dmg;
+          state.events.push({ type: "hit", x: p.x, y: p.y, amount: dmg, target: "player" });
+          if (p.hp <= 0) {
+            p.hp = 0; p.deadTimer = data.balance.player_respawn_seconds;
+            state.events.push({ type: "player_died" });
+          }
         }
+      } else if (dist <= atk.range + cur.r) {
+        const f = state.followers.find((x) => x.uid === e.target);
+        if (f) damageFollower(state, data, f, atk.damage, atk.type);
       }
     }
   }
@@ -367,6 +401,7 @@ export function step(state: GameState, input: InputState, dt: number, data: Game
       p.hp = p.maxHp; p.mp = p.maxMp; p.ap = p.maxAp; p.x = map.player_spawn.x; p.y = map.player_spawn.y;
       p.pending = null; p.dodgeTimer = 0; p.buffs = []; state.cooldowns = {};
       spawnEnemies(state, data);
+      resetFollowers(state, data);
     }
     return;
   }
@@ -384,6 +419,7 @@ export function step(state: GameState, input: InputState, dt: number, data: Game
   if (input.buyUpgrade) buyUpgrade(state, data, input.buyUpgrade);
   stepPlayer(state, input, dt, data, map, eff);
   if (p.hp <= 0) return;
+  stepFollowers(state, data, dt, map);
   for (const e of state.enemies) if (e.state !== "dead") stepEnemy(state, e, input, dt, data, map, eff);
   state.enemies = state.enemies.filter((e) => e.state !== "dead");
   state.respawn.forEach((t, i) => {

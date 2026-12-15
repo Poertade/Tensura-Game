@@ -77,6 +77,16 @@
       "name": "recipes",
       "glob": "data/recipes/*.json",
       "schema": "recipe.schema.json"
+    },
+    {
+      "name": "npcs",
+      "glob": "data/npcs/*.json",
+      "schema": "npc.schema.json"
+    },
+    {
+      "name": "dialogues",
+      "glob": "data/dialogues/*.json",
+      "schema": "dialogue.schema.json"
     }
   ],
   "text": {

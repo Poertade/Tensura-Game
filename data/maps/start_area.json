@@ -241,5 +241,17 @@
       "x": 2.5,
       "y": 9.5
     }
+  ],
+  "npcs": [
+    {
+      "npc_id": "traveler_mira",
+      "x": 7.5,
+      "y": 5.5
+    },
+    {
+      "npc_id": "goblin_elder",
+      "x": 2.5,
+      "y": 7.5
+    }
   ]
 }
