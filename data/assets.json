@@ -1609,6 +1609,18 @@
       },
       "placeholder_color": "#9be7ff",
       "file": "vila/icones/job_healer.png"
+    },
+    {
+      "id": "icon_ash_mark",
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#b8a98a"
     }
   ]
 }

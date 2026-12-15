@@ -32,6 +32,11 @@
           "effects": [
             {
               "type": "join_village"
+            },
+            {
+              "type": "change_reputation",
+              "faction_id": "travelers",
+              "amount": 3
             }
           ]
         },

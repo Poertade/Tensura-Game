@@ -328,7 +328,7 @@ export class Renderer {
       if (e.type === "hit") this.spawnFloat(String(Math.round(e.amount)), e.x, e.y, e.target === "enemy" ? 0xffe27a : 0xff6b6b);
       else if (e.type === "kill") this.spawnFloat(fmtKill(e), e.x, e.y, 0x9be7ff, -55);
       else if (e.type === "swing") this.swings.push({ ...e, life: 0.15 });
-      else { const txt = fmtEvent(e); if (txt && "x" in e) this.spawnFloat(txt, e.x, e.y, e.type === "gather" || e.type === "follower_back" ? 0xb8f0a0 : 0xffb347, -45); }
+      else { const txt = fmtEvent(e); const at = e as { x?: number; y?: number }; if (txt && at.x !== undefined && at.y !== undefined) this.spawnFloat(txt, at.x, at.y, e.type === "gather" || e.type === "follower_back" ? 0xb8f0a0 : 0xffb347, -45); }
     }
 
     const p = state.player;

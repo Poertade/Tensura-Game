@@ -103,6 +103,11 @@
       "schema": "event.schema.json"
     },
     {
+      "name": "factions",
+      "glob": "data/factions/*.json",
+      "schema": "faction.schema.json"
+    },
+    {
       "name": "stamps",
       "glob": "data/stamps/*.json",
       "schema": "stamp.schema.json"

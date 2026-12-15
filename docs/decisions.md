@@ -103,3 +103,10 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - Inimigos de evento nascem em modo perseguição, sem ponto de respawn (`spawnIndex = -1`), e marcham ao ponto do evento quando não há alvo no raio; ondas da noite somem ao amanhecer, emboscadas diurnas ficam. Eventos entregues: `night_raid` (goblins, + hobgoblin a partir da noite 3), `plateau_ambush`, `forest_ambush`.
 - Moradores com trabalho de coleta/artesanato recolhem para casa à noite (status "descansando"); o curandeiro continua. Rebrote de recursos segue pelos temporizadores já existentes (`respawn_seconds`), sem mudança.
 - Não há luz de lampiões/tochas ainda (a noite escurece tudo igualmente).
+
+## 2026-12-15 (Fase 10: facções, reputação e moeda)
+- Facções são dados (`data/factions/*.json`): Cinzalto, Clã goblin, Viajantes. Reputação -100..100 (`balance.reputation`: amigável ≥ 50, hostil ≤ -50, aliado = 100). Inimigos e NPCs apontam a facção (`faction`).
+- Muda por: matar inimigos da facção (`kill_penalty`; rivais ganham `kill_bonus`: matar goblin = -2 clã, +1 Cinzalto), golpear NPCs (`strike_penalty`; NPCs não morrem), diálogos (`change_reputation`: favores da Sela, oferenda ao ancião, aceitar viajante) e a fama ao amanhecer de uma noite com onda (`dawn_reputation` do evento `night_raid`: +2 Cinzalto, +2 Viajantes).
+- Efeitos: goblins selvagens amigáveis não atacam (inimigos de evento ignoram) e hostis detectam 1,5× mais longe; quem apanha sempre reage; NPCs da facção hostil recusam conversa (`start_if` em diálogos); odo cobra menos com reputação amigável (nós de diálogo `*_f`); o evento `traveler_arrival` faz um viajante chegar à vila quando Viajantes ≥ 50 e há vaga de moradia.
+- Moeda: item `ash_mark` (marco de cinza), obtido vendendo ao Odo ou fazendo favores na estalagem; escambo continua disponível. Preços são dados de diálogo.
+- Painel de reputação (R). Ícone do marco usa placeholder (arte pendente).

@@ -28,5 +28,6 @@
   "evolves_to": "hobgoblin",
   "evolve_ep_cost": 60,
   "ep_value": 150,
-  "scale": 1.1
+  "scale": 1.1,
+  "faction": "goblins"
 }

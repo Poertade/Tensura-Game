@@ -27,6 +27,7 @@ export type SimEvent =
   | { type: "follower_back"; x: number; y: number }
   | { type: "perm_loss"; x: number; y: number; stat: "mp" | "ap"; fraction: number }
   | { type: "event_started"; eventId: string }
+  | { type: "reputation"; factionId: string; amount: number; value: number; x?: number; y?: number }
   | { type: "player_died" };
 
 export interface PendingAttack { kind: "light" | "heavy"; timer: number; angle: number }
@@ -95,5 +96,9 @@ export interface GameState {
   storage: Record<string, number>;
   /** Segundos restantes ate o proximo sorteio de cada evento. */
   eventTimers: Record<string, number>;
+  /** Reputacao com cada faccao (-100 a 100). */
+  reputation: Record<string, number>;
+  /** Noite em curso (0 de dia) e, por evento, a ultima noite em que ocorreu (recompensas ao amanhecer). */
+  activeNight: number; eventNights: Record<string, number>;
   events: SimEvent[];
 }

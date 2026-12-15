@@ -34,5 +34,6 @@
       "asset_id": "npc_traveler_b",
       "portrait_asset_id": "portrait_traveler_b"
     }
-  ]
+  ],
+  "faction": "travelers"
 }

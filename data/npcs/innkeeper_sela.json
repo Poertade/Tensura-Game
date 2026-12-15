@@ -31,5 +31,6 @@
       "asset_id": "npc_innkeeper_b",
       "portrait_asset_id": "portrait_innkeeper_b"
     }
-  ]
+  ],
+  "faction": "cinzalto"
 }

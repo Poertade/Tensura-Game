@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Faccao com reputacao do jogador (-100 a 100)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name_key",
+    "description_key",
+    "start"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "name_key": {
+      "type": "string",
+      "x-text-key": true
+    },
+    "description_key": {
+      "type": "string",
+      "x-text-key": true
+    },
+    "start": {
+      "description": "Reputacao inicial.",
+      "type": "number"
+    },
+    "kill_penalty": {
+      "description": "Reputacao perdida por inimigo morto desta faccao.",
+      "type": "number",
+      "minimum": 0
+    },
+    "strike_penalty": {
+      "description": "Reputacao perdida por golpe do jogador num NPC desta faccao.",
+      "type": "number",
+      "minimum": 0
+    },
+    "rivals": {
+      "description": "Faccoes que gostam de ver membros desta mortos (ganho por morte).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "faction_id",
+          "kill_bonus"
+        ],
+        "properties": {
+          "faction_id": {
+            "type": "string",
+            "x-ref": "factions"
+          },
+          "kill_bonus": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

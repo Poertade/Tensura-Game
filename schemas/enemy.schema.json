@@ -148,6 +148,11 @@
       "description": "Escala visual (1 = tamanho do asset).",
       "type": "number",
       "exclusiveMinimum": 0
+    },
+    "faction": {
+      "description": "Faccao a que pertence (reputacao).",
+      "type": "string",
+      "x-ref": "factions"
     }
   }
 }

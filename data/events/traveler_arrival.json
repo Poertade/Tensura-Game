@@ -1,0 +1,20 @@
+{
+  "id": "traveler_arrival",
+  "announce_key": "event.traveler_arrival.announce",
+  "when": "day",
+  "interval_seconds": 100,
+  "chance": 0.6,
+  "target": "village",
+  "spawn_distance": {
+    "min": 8,
+    "max": 14
+  },
+  "requires_reputation": {
+    "faction_id": "travelers",
+    "min": 50
+  },
+  "spawn_npc": {
+    "npc_id": "traveler_mira",
+    "max_alive": 1
+  }
+}

@@ -27,5 +27,6 @@
     "hp_threshold": 0.4
   },
   "evolves_to": "hobgoblin",
-  "evolve_ep_cost": 60
+  "evolve_ep_cost": 60,
+  "faction": "goblins"
 }

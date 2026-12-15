@@ -1,0 +1,7 @@
+{
+  "id": "travelers",
+  "name_key": "faction.travelers.name",
+  "description_key": "faction.travelers.desc",
+  "start": 0,
+  "strike_penalty": 5
+}

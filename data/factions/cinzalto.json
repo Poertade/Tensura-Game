@@ -1,0 +1,7 @@
+{
+  "id": "cinzalto",
+  "name_key": "faction.cinzalto.name",
+  "description_key": "faction.cinzalto.desc",
+  "start": 0,
+  "strike_penalty": 8
+}

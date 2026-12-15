@@ -9,7 +9,6 @@
     "when",
     "interval_seconds",
     "chance",
-    "groups",
     "target",
     "spawn_distance"
   ],
@@ -114,6 +113,63 @@
           "min_night": {
             "type": "integer",
             "minimum": 1
+          }
+        }
+      }
+    },
+    "spawn_npc": {
+      "description": "Em vez de inimigos: faz um NPC chegar perto do alvo (ex.: viajante que quer morar na vila).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "npc_id",
+        "max_alive"
+      ],
+      "properties": {
+        "npc_id": {
+          "type": "string",
+          "x-ref": "npcs"
+        },
+        "max_alive": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "requires_reputation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "faction_id",
+        "min"
+      ],
+      "properties": {
+        "faction_id": {
+          "type": "string",
+          "x-ref": "factions"
+        },
+        "min": {
+          "type": "number"
+        }
+      }
+    },
+    "dawn_reputation": {
+      "description": "Reputacao ganha ao amanhecer se este evento ocorreu na noite e o jogador sobreviveu.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "faction_id",
+          "amount"
+        ],
+        "properties": {
+          "faction_id": {
+            "type": "string",
+            "x-ref": "factions"
+          },
+          "amount": {
+            "type": "number"
           }
         }
       }

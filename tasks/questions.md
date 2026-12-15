@@ -20,5 +20,5 @@ _Respondidas em 2026-12-15 (usuário): Q11/Q12 (EP da wiki, total + carteira), Q
 - [ ] Q23 (pesquisador) Reputação por facção com marcos ±50/±100 da wiki (desconto 0,5%/ponto)? — recomendo sim, números em `balance.json`.
 - [ ] Q24 (pesquisador) NPC domado/nomeado perde comércio (como o anão) e passa a trabalhar na vila? — recomendo sim.
 - [ ] Q25 (pesquisador) Primeiro minijogo da pesquisa: Ritmo de forja (ver `docs/research/pesquisa_minijogos.md`)? — recomendo sim.
-- [ ] Q26 Moeda: o jogo ainda não tem moeda. A cidade usa escambo (diálogos de troca). Criar uma moeda/loja de verdade (ex.: “marcos de cinza”) nas próximas fases? — recomendo adiar até as facções/reputação (Q23).
-- [ ] Q27 Facções: Cinzalto é neutra e não há facções nem reputação ainda. Definir 2–3 facções e a reputação (marcos ±50/±100 da wiki) numa fase própria? — recomendo sim, depois dos trabalhos de morador.
+- [x] Q26 (respondida na Fase 10: moeda "marco de cinza" + loja do Odo) Moeda: o jogo ainda não tem moeda. A cidade usa escambo (diálogos de troca). Criar uma moeda/loja de verdade (ex.: “marcos de cinza”) nas próximas fases? — recomendo adiar até as facções/reputação (Q23).
+- [x] Q27 (respondida na Fase 10: 3 facções, reputação -100..100) Facções: Cinzalto é neutra e não há facções nem reputação ainda. Definir 2–3 facções e a reputação (marcos ±50/±100 da wiki) numa fase própria? — recomendo sim, depois dos trabalhos de morador.

@@ -16,10 +16,13 @@ import { showTitle } from "./ui/title.ts";
 import { PauseMenu } from "./ui/menu.ts";
 import { MapUi } from "./ui/map.ts";
 import { StorageUi } from "./ui/storage.ts";
+import { ReputationUi } from "./ui/reputation.ts";
+import { tierOf } from "./sim/reputation.ts";
 import { loadSlot, writeSlot } from "./ui/saves.ts";
 import type { GameState } from "./sim/types.ts";
 
 const PENDING_LOAD = "tensura.load";
+const repText = (n: number) => `${n > 0 ? "+" : ""}${Math.round(n * 10) / 10}`;
 
 const STEP = 1 / 60;
 
@@ -51,6 +54,7 @@ async function main(): Promise<void> {
   });
   const mapUi = new MapUi(() => state);
   const storage = new StorageUi(() => state);
+  const reputation = new ReputationUi(() => state);
   if (import.meta.env.DEV) (window as any).__tensura = { get state() { return state; } }; // ganchos para testes no navegador
   let acc = 0, lastRegion = "", saveTimer = 0, escModal = false;
   const autosave = () => { saveTimer = 0; if (!writeSlot("auto", state)) followers.toast(t("ui.menu.save_failed")); };
@@ -76,6 +80,7 @@ async function main(): Promise<void> {
       if (input.peek("interact") && !followers.interact()) storage.toggleNear();
       if (input.peek("cycle_stance")) followers.cycle();
       if (input.peek("clear_selection")) followers.clearSelection();
+      if (input.peek("reputation")) reputation.toggle();
       if (input.peek("inventory")) village.toggleInventory();
       if (input.peek("crafting_menu")) village.toggleCrafting();
       if (input.peek("build_menu")) village.toggleBuild();
@@ -88,7 +93,10 @@ async function main(): Promise<void> {
       const inp = input.read(aim);
       if (building) { inp.light = false; inp.heavy = false; }
       step(state, inp, STEP, gameData);
-      for (const ev of state.events) if (ev.type === "event_started") followers.toast(t(gameData.events[ev.eventId].announce_key));
+      for (const ev of state.events) {
+        if (ev.type === "event_started") followers.toast(t(gameData.events[ev.eventId].announce_key));
+        else if (ev.type === "reputation") followers.toast(t("ui.rep.changed", { name: t(gameData.factions[ev.factionId].name_key), amount: repText(ev.amount), tier: t(`ui.rep.tier.${tierOf(gameData, ev.value)}`) }));
+      }
       acc -= STEP;
     }
     const aimNow = renderer.screenToWorld(input.mouseX, input.mouseY);
@@ -97,6 +105,7 @@ async function main(): Promise<void> {
       if (e.type === "need_tool") return t(e.tool === "axe" ? "ui.gather.need_axe" : "ui.gather.need_pickaxe");
       if (e.type === "follower_down") return t("ui.follow.down_float");
       if (e.type === "follower_back") return t("ui.follow.back_float");
+      if (e.type === "reputation") return t("ui.rep.float", { name: t(gameData.factions[e.factionId].name_key), amount: repText(e.amount) });
       if (e.type === "tool_broke") return t("ui.tool.broke", { item: t(gameData.items[e.itemId].name_key) });
       return null;
     }, village.ghostAt(aimNow.x, aimNow.y), { selected: followers.selected });
@@ -104,6 +113,7 @@ async function main(): Promise<void> {
     if (region && region.id !== lastRegion) { if (lastRegion) followers.toast(t("ui.region.enter", { name: t(region.name_key) })); lastRegion = region.id; }
     if (!menu.isOpen && (saveTimer += frame) >= gameData.balance.save.autosave_seconds) autosave();
     hud.update();
+    reputation.update();
     mapUi.update();
     village.update();
     followers.update();

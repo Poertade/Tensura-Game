@@ -31,5 +31,6 @@
       "asset_id": "npc_merchant_b",
       "portrait_asset_id": "portrait_merchant_b"
     }
-  ]
+  ],
+  "faction": "cinzalto"
 }

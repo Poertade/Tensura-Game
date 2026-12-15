@@ -22,7 +22,8 @@
     "save",
     "jobs",
     "time",
-    "events"
+    "events",
+    "reputation"
   ],
   "properties": {
     "resistance_base": {
@@ -369,6 +370,41 @@
         "max_active": {
           "description": "Maximo de inimigos de eventos vivos ao mesmo tempo.",
           "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "reputation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max",
+        "friendly",
+        "hostile",
+        "hostile_aggro_multiplier"
+      ],
+      "properties": {
+        "min": {
+          "type": "number",
+          "maximum": 0
+        },
+        "max": {
+          "type": "number",
+          "minimum": 0
+        },
+        "friendly": {
+          "description": "A partir daqui o NPC/faccao e amigavel (goblins selvagens nao atacam, precos melhores).",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "hostile": {
+          "description": "Ate aqui e hostil (goblins mais agressivos, NPCs da faccao recusam conversa).",
+          "type": "number",
+          "exclusiveMaximum": 0
+        },
+        "hostile_aggro_multiplier": {
+          "type": "number",
           "minimum": 1
         }
       }
