@@ -20,8 +20,10 @@ export function buildGameData(files: Record<string, any>): GameData {
     assets: byId(norm["data/assets.json"].assets),
     enemies: byId(inDir("data/enemies")),
     skills: byId(inDir("data/skills")),
+    races: byId(inDir("data/races")),
     maps: byId(inDir("data/maps")),
     input: norm["data/input.json"],
+    appearance: norm["data/appearance.json"],
     text,
   };
 }

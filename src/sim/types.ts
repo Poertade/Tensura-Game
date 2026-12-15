@@ -1,4 +1,5 @@
 import type Decimal from "break_infinity.js";
+import type { Appearance } from "../data/types.ts";
 
 export interface InputState {
   /** Intencao de movimento em eixos de TELA: x direita +, y baixo +. */
@@ -8,7 +9,9 @@ export interface InputState {
   run: boolean; sneak: boolean;
   light: boolean; heavy: boolean;
   /** "Pressionado neste quadro" (borda). */
-  dodgePressed: boolean; buyHpPressed: boolean;
+  dodgePressed: boolean;
+  /** Id do upgrade a comprar neste quadro (ou null). */
+  buyUpgrade: string | null;
   /** Slot da barra pressionado neste quadro (1-9), 0 = nenhum. */
   slotPressed: number;
 }
@@ -38,7 +41,7 @@ export interface Enemy {
 }
 
 export interface GameState {
-  time: number; nextUid: number;
+  time: number; nextUid: number; raceId: string; appearance: Appearance;
   player: Player; enemies: Enemy[];
   /** Tempo restante ate reaparecer, por indice de spawn (0 = ja vivo). */
   respawn: number[];

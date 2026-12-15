@@ -218,3 +218,66 @@ describe("decoracao (grama)", () => {
     expect(decorFor(map, "rock", 0, 0)).toEqual([]);
   });
 });
+
+describe("racas", () => {
+  it("multiplicadores de base, compra e custo vem dos dados da raca", () => {
+    const h = createState(data, "human"), sl = createState(data, "slime"), g = createState(data, "goblin");
+    expect(h.player.maxHp).toBe(data.player.stats.hp);
+    expect(sl.player.maxHp).toBeCloseTo(data.player.stats.hp * data.races.slime.base_multipliers.hp);
+    expect(g.player.maxMp).toBeCloseTo(data.player.stats.mp * data.races.goblin.base_multipliers.mp);
+    expect(upgradeInfo(g, data, "hp").cost.toNumber()).toBeCloseTo(upgradeInfo(h, data, "hp").cost.toNumber() * 0.8);
+    expect(upgradeInfo(sl, data, "mp").gain).toBeCloseTo(upgradeInfo(h, data, "mp").gain * 1.3);
+    sl.ep = new Decimal(100);
+    const before = sl.player.maxMp;
+    expect(buyUpgrade(sl, data, "mp")).toBe(true);
+    expect(sl.player.maxMp).toBeCloseTo(before + upgradeInfo(h, data, "mp").gain * 1.3);
+  });
+  it("skill e resistencia raciais", () => {
+    const sl = createState(data, "slime");
+    expect(sl.learned).toContain("self_regeneration");
+    expect(createState(data, "human").learned).toEqual([]);
+    // slime: 1 ponto de resistencia fisica -> metade do dano do goblin
+    const e = sl.enemies[0];
+    sl.player.x = e.x - 0.9; sl.player.y = e.y;
+    let hit: any = null;
+    for (let i = 0; i < 60 * 3 && !hit; i++) {
+      step(sl, { ...EMPTY_INPUT, aimX: e.x, aimY: e.y }, DT, data);
+      hit = sl.events.find((x) => x.type === "hit" && x.target === "player");
+    }
+    expect(hit.amount).toBeCloseTo(data.enemies.goblin_scout.attacks[0].damage * 0.5);
+  });
+  it("comprar magicula e aura com EP", () => {
+    const s = createState(data, "human"); s.ep = new Decimal(100);
+    const mp = s.player.maxMp, ap = s.player.maxAp;
+    expect(buyUpgrade(s, data, "mp")).toBe(true);
+    expect(buyUpgrade(s, data, "ap")).toBe(true);
+    expect(s.player.maxMp).toBeGreaterThan(mp);
+    expect(s.player.maxAp).toBeGreaterThan(ap);
+  });
+});
+
+import { characterLayers } from "../src/render/character.ts";
+import { defaultAppearance } from "../src/sim/step.ts";
+describe("aparencia em camadas", () => {
+  it("empilha na ordem certa, tinge cabelo e pele, e acrescenta camadas da raca", () => {
+    const human = characterLayers(data, "human", defaultAppearance(data, "human"));
+    expect(human.map((l) => l.slot)).toEqual(["outfit_back", "hair_back", "outfit", "skin", "eyes", "hair_front"]);
+    expect(human.find((l) => l.slot === "skin")!.tint).toBe("#ecd0ba");
+    expect(human.find((l) => l.slot === "outfit")!.tint).toBeNull();
+    const goblin = characterLayers(data, "goblin", defaultAppearance(data, "goblin"));
+    expect(goblin.map((l) => l.slot)).toContain("ears");
+    expect(goblin.find((l) => l.slot === "ears")!.tint).toBe(goblin.find((l) => l.slot === "skin")!.tint);
+    const slime = characterLayers(data, "slime", defaultAppearance(data, "slime"));
+    expect(slime.map((l) => l.slot).indexOf("gloss")).toBeGreaterThan(slime.map((l) => l.slot).indexOf("skin"));
+    expect(slime.find((l) => l.slot === "skin")!.alpha).toBeCloseTo(0.82);
+  });
+  it("escolhas do jogador mudam as cores e o estilo", () => {
+    const l = characterLayers(data, "human", { hair_style: "braid", hair_color: "wine", skin_tone: "ebony" });
+    expect(l.find((x) => x.slot === "hair_front")!.assetId).toBe("layer_hair_braid_front");
+    expect(l.find((x) => x.slot === "hair_back")!.tint).toBe("#8e2a4a");
+    expect(l.find((x) => x.slot === "skin")!.tint).toBe("#6e4632");
+  });
+  it("tons de pele de cada raca existem na paleta", () => {
+    for (const r of Object.values(data.races)) for (const id of r.appearance.skin_tones) expect(data.appearance.skin_tones.some((s) => s.id === id)).toBe(true);
+  });
+});

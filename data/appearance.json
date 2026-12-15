@@ -1,0 +1,160 @@
+{
+  "base_layers": {
+    "outfit_back": "layer_outfit_back",
+    "outfit": "layer_outfit",
+    "skin": "layer_skin",
+    "eyes": "layer_eyes"
+  },
+  "hair_styles": [
+    {
+      "id": "short",
+      "name_key": "hair.short",
+      "back_asset_id": "layer_hair_short_back",
+      "front_asset_id": "layer_hair_short_front"
+    },
+    {
+      "id": "long",
+      "name_key": "hair.long",
+      "back_asset_id": "layer_hair_long_back",
+      "front_asset_id": "layer_hair_long_front"
+    },
+    {
+      "id": "ponytail",
+      "name_key": "hair.ponytail",
+      "back_asset_id": "layer_hair_ponytail_back",
+      "front_asset_id": "layer_hair_ponytail_front"
+    },
+    {
+      "id": "braid",
+      "name_key": "hair.braid",
+      "back_asset_id": "layer_hair_braid_back",
+      "front_asset_id": "layer_hair_braid_front"
+    },
+    {
+      "id": "bun",
+      "name_key": "hair.bun",
+      "back_asset_id": "layer_hair_bun_back",
+      "front_asset_id": "layer_hair_bun_front"
+    },
+    {
+      "id": "pigtails",
+      "name_key": "hair.pigtails",
+      "back_asset_id": "layer_hair_pigtails_back",
+      "front_asset_id": "layer_hair_pigtails_front"
+    }
+  ],
+  "hair_colors": [
+    {
+      "id": "mist",
+      "name_key": "haircolor.mist",
+      "color": "#c4d0e4"
+    },
+    {
+      "id": "ink",
+      "name_key": "haircolor.ink",
+      "color": "#3b3752"
+    },
+    {
+      "id": "brown",
+      "name_key": "haircolor.brown",
+      "color": "#7a5440"
+    },
+    {
+      "id": "red",
+      "name_key": "haircolor.red",
+      "color": "#b4532f"
+    },
+    {
+      "id": "blond",
+      "name_key": "haircolor.blond",
+      "color": "#dbbd6a"
+    },
+    {
+      "id": "wine",
+      "name_key": "haircolor.wine",
+      "color": "#8e2a4a"
+    },
+    {
+      "id": "slate",
+      "name_key": "haircolor.slate",
+      "color": "#5a6fa8"
+    },
+    {
+      "id": "rose",
+      "name_key": "haircolor.rose",
+      "color": "#dd9fb2"
+    }
+  ],
+  "skin_tones": [
+    {
+      "id": "porcelain",
+      "name_key": "skin.porcelain",
+      "color": "#f4e0d2"
+    },
+    {
+      "id": "pale",
+      "name_key": "skin.pale",
+      "color": "#ecd0ba"
+    },
+    {
+      "id": "beige",
+      "name_key": "skin.beige",
+      "color": "#deb592"
+    },
+    {
+      "id": "olive",
+      "name_key": "skin.olive",
+      "color": "#c8976b"
+    },
+    {
+      "id": "bronze",
+      "name_key": "skin.bronze",
+      "color": "#a8704c"
+    },
+    {
+      "id": "ebony",
+      "name_key": "skin.ebony",
+      "color": "#6e4632"
+    },
+    {
+      "id": "moss_light",
+      "name_key": "skin.moss_light",
+      "color": "#94ad62"
+    },
+    {
+      "id": "moss",
+      "name_key": "skin.moss",
+      "color": "#74914c"
+    },
+    {
+      "id": "moss_dark",
+      "name_key": "skin.moss_dark",
+      "color": "#567a42"
+    },
+    {
+      "id": "swamp",
+      "name_key": "skin.swamp",
+      "color": "#3f5e3a"
+    },
+    {
+      "id": "water",
+      "name_key": "skin.water",
+      "color": "#a8dcee"
+    },
+    {
+      "id": "jelly",
+      "name_key": "skin.jelly",
+      "color": "#6cb2e0"
+    },
+    {
+      "id": "deep",
+      "name_key": "skin.deep",
+      "color": "#4a7fc4"
+    },
+    {
+      "id": "crystal",
+      "name_key": "skin.crystal",
+      "color": "#8fe3e0"
+    }
+  ]
+}

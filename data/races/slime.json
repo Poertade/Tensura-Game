@@ -1,0 +1,44 @@
+{
+  "id": "slime",
+  "name_key": "race.slime.name",
+  "description_key": "race.slime.desc",
+  "tags": [
+    "majin",
+    "slime"
+  ],
+  "base_multipliers": {
+    "hp": 0.6,
+    "mp": 1.6,
+    "ap": 0.6
+  },
+  "purchase": {
+    "hp": {
+      "gain": 0.8,
+      "cost": 1.0
+    },
+    "mp": {
+      "gain": 1.3,
+      "cost": 1.0
+    },
+    "ap": {
+      "gain": 0.8,
+      "cost": 1.0
+    }
+  },
+  "resistance_points": {
+    "physical": 1
+  },
+  "starting_skills": [
+    "self_regeneration"
+  ],
+  "appearance": {
+    "skin_tones": [
+      "jelly",
+      "water",
+      "deep",
+      "crystal"
+    ],
+    "gloss_asset_id": "layer_gloss",
+    "skin_alpha": 0.82
+  }
+}

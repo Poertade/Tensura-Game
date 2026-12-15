@@ -1,1 +1,5 @@
-{ "upgrade.hp.name": "PV" }
+{
+  "upgrade.hp.name": "PV",
+  "upgrade.mp.name": "Magicula",
+  "upgrade.ap.name": "Aura"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "human",
+  "name_key": "race.human.name",
+  "description_key": "race.human.desc",
+  "tags": [
+    "human"
+  ],
+  "base_multipliers": {
+    "hp": 1.0,
+    "mp": 1.0,
+    "ap": 1.0
+  },
+  "purchase": {
+    "hp": {
+      "gain": 1,
+      "cost": 1
+    },
+    "mp": {
+      "gain": 1,
+      "cost": 1
+    },
+    "ap": {
+      "gain": 1,
+      "cost": 1
+    }
+  },
+  "resistance_points": {},
+  "starting_skills": [],
+  "appearance": {
+    "skin_tones": [
+      "pale",
+      "porcelain",
+      "beige",
+      "olive",
+      "bronze",
+      "ebony"
+    ]
+  }
+}

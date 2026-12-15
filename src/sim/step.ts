@@ -1,12 +1,12 @@
 import Decimal from "break_infinity.js";
-import type { Block, GameData, MapDef, SkillDef } from "../data/types.ts";
+import type { Appearance, Block, GameData, MapDef, SkillDef, StatId } from "../data/types.ts";
 import { curveAt, resistanceMultiplier } from "./numbers.ts";
 import type { Enemy, GameState, InputState } from "./types.ts";
 import { moveWithCollision } from "./world.ts";
 
 export const EMPTY_INPUT: InputState = {
   moveX: 0, moveY: 0, aimX: 0, aimY: 0, run: false, sneak: false, light: false, heavy: false,
-  dodgePressed: false, buyHpPressed: false, slotPressed: 0,
+  dodgePressed: false, buyUpgrade: null, slotPressed: 0,
 };
 
 const currentMap = (data: GameData): MapDef => data.maps[data.balance.start_map];
@@ -23,6 +23,7 @@ export function effectiveStats(state: GameState, data: GameData): Effective {
     } else if (stat === "speed") e.speed = mode === "mult" ? e.speed * value : e.speed + value;
     else if (stat === "damage") e.damage = mode === "mult" ? e.damage * value : e.damage + value;
   };
+  for (const [k, v] of Object.entries(data.races[state.raceId].resistance_points ?? {})) e.resist[k] = (e.resist[k] ?? 0) + v;
   for (const id of state.learned) {
     const sk = data.skills[id];
     if (sk?.activation !== "passive") continue;
@@ -32,10 +33,12 @@ export function effectiveStats(state: GameState, data: GameData): Effective {
   return e;
 }
 
-export function maxHpFor(data: GameData, levels: Record<string, number>): number {
-  let hp = data.player.stats.hp;
-  for (const u of data.upgrades) if (u.stat === "hp") hp += curveAt(u.gain, levels[u.id] ?? 0).toNumber();
-  return hp;
+/** Valor maximo de PV/magicula/aura: base x multiplicador da raca + bonus das compras x multiplicador de ganho da raca. */
+export function maxStatFor(data: GameData, raceId: string, levels: Record<string, number>, stat: StatId): number {
+  const race = data.races[raceId];
+  let v = data.player.stats[stat] * race.base_multipliers[stat];
+  for (const u of data.upgrades) if (u.stat === stat) v += curveAt(u.gain, levels[u.id] ?? 0).toNumber() * race.purchase[stat].gain;
+  return v;
 }
 
 // ---------- EP ----------
@@ -49,6 +52,15 @@ export function epGain(data: GameData, epTotal: Decimal, mobEp: number): Decimal
 }
 
 // ---------- criacao ----------
+/** Primeiro estilo/cor de cabelo e primeiro tom de pele permitido pela raca. */
+export function defaultAppearance(data: GameData, raceId: string): Appearance {
+  return {
+    hair_style: data.appearance.hair_styles[0].id,
+    hair_color: data.appearance.hair_colors[0].id,
+    skin_tone: data.races[raceId].appearance.skin_tones[0],
+  };
+}
+
 function spawnEnemies(state: GameState, data: GameData): void {
   const map = currentMap(data);
   state.enemies = [];
@@ -66,30 +78,38 @@ function spawnOne(state: GameState, data: GameData, index: number): void {
   state.respawn[index] = 0;
 }
 
-export function createState(data: GameData): GameState {
+export function createState(
+  data: GameData, raceId: string = data.balance.default_race, appearance: Appearance = defaultAppearance(data, raceId),
+): GameState {
   const map = currentMap(data);
   const levels = Object.fromEntries(data.upgrades.map((u) => [u.id, 0]));
-  const maxHp = maxHpFor(data, levels);
-  const ps = data.player.stats;
+  const maxHp = maxStatFor(data, raceId, levels, "hp");
+  const maxMp = maxStatFor(data, raceId, levels, "mp"), maxAp = maxStatFor(data, raceId, levels, "ap");
   const state: GameState = {
-    time: 0, nextUid: 1,
+    time: 0, nextUid: 1, raceId, appearance,
     player: {
       x: map.player_spawn.x, y: map.player_spawn.y, facing: 0, hp: maxHp, maxHp,
-      mp: ps.mp, maxMp: ps.mp, ap: ps.ap, maxAp: ps.ap, buffs: [],
+      mp: maxMp, maxMp, ap: maxAp, maxAp, buffs: [],
       dodgeTimer: 0, dodgeCooldown: 0, dodgeDx: 0, dodgeDy: 0, attackCooldown: 0, pending: null, deadTimer: 0,
     },
     enemies: [], respawn: [], ep: new Decimal(0), epTotal: new Decimal(0), levels, events: [],
     learned: [], hotbar: Array(data.balance.hotbar_slots).fill(null), cooldowns: {}, warnings: [],
   };
   spawnEnemies(state, data);
+  for (const id of data.races[raceId].starting_skills) grantSkill(state, data, id);
   return state;
 }
 
 // ---------- compras ----------
 export function upgradeInfo(state: GameState, data: GameData, id: string) {
   const u = data.upgrades.find((x) => x.id === id)!;
+  const buy = data.races[state.raceId].purchase[u.stat];
   const level = state.levels[id] ?? 0;
-  return { def: u, level, cost: curveAt(u.cost, level), gain: curveAt(u.gain, level + 1).sub(curveAt(u.gain, level)).toNumber() };
+  return {
+    def: u, level,
+    cost: curveAt(u.cost, level).mul(buy.cost),
+    gain: curveAt(u.gain, level + 1).sub(curveAt(u.gain, level)).toNumber() * buy.gain,
+  };
 }
 
 export function buyUpgrade(state: GameState, data: GameData, id: string): boolean {
@@ -97,8 +117,13 @@ export function buyUpgrade(state: GameState, data: GameData, id: string): boolea
   if (state.ep.lt(info.cost)) return false;
   state.ep = state.ep.sub(info.cost);
   state.levels[id] = info.level + 1;
-  state.player.maxHp = maxHpFor(data, state.levels);
-  state.player.hp = Math.min(state.player.maxHp, state.player.hp + info.gain);
+  const p = state.player, stat = info.def.stat;
+  p.maxHp = maxStatFor(data, state.raceId, state.levels, "hp");
+  p.maxMp = maxStatFor(data, state.raceId, state.levels, "mp");
+  p.maxAp = maxStatFor(data, state.raceId, state.levels, "ap");
+  if (stat === "hp") p.hp = Math.min(p.maxHp, p.hp + info.gain);
+  else if (stat === "mp") p.mp = Math.min(p.maxMp, p.mp + info.gain);
+  else p.ap = Math.min(p.maxAp, p.ap + info.gain);
   return true;
 }
 
@@ -113,14 +138,19 @@ export function learnStatus(state: GameState, data: GameData, id: string): Learn
 /** Aprende a skill; ativas entram no primeiro slot livre da barra. */
 export function learnSkill(state: GameState, data: GameData, id: string): boolean {
   if (learnStatus(state, data, id) !== "ok") return false;
-  const sk = data.skills[id];
-  state.ep = state.ep.sub(sk.learn_cost_ep);
+  state.ep = state.ep.sub(data.skills[id].learn_cost_ep);
+  grantSkill(state, data, id);
+  return true;
+}
+
+/** Concede a skill sem custo (ex.: skill inicial da raca); ativas entram no primeiro slot livre. */
+export function grantSkill(state: GameState, data: GameData, id: string): void {
+  if (state.learned.includes(id)) return;
   state.learned.push(id);
-  if (sk.activation === "active") {
+  if (data.skills[id].activation === "active") {
     const free = state.hotbar.indexOf(null);
     if (free >= 0) state.hotbar[free] = id;
   }
-  return true;
 }
 
 // ---------- dano ----------
@@ -340,7 +370,7 @@ export function step(state: GameState, input: InputState, dt: number, data: Game
   tickPassives(state, data, dt);
   const eff = effectiveStats(state, data);
 
-  if (input.buyHpPressed) buyUpgrade(state, data, "hp");
+  if (input.buyUpgrade) buyUpgrade(state, data, input.buyUpgrade);
   stepPlayer(state, input, dt, data, map, eff);
   if (p.hp <= 0) return;
   for (const e of state.enemies) if (e.state !== "dead") stepEnemy(state, e, input, dt, data, map, eff);

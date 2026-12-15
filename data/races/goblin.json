@@ -1,0 +1,38 @@
+{
+  "id": "goblin",
+  "name_key": "race.goblin.name",
+  "description_key": "race.goblin.desc",
+  "tags": [
+    "goblin"
+  ],
+  "base_multipliers": {
+    "hp": 0.8,
+    "mp": 1.5,
+    "ap": 0.6
+  },
+  "purchase": {
+    "hp": {
+      "gain": 1,
+      "cost": 0.8
+    },
+    "mp": {
+      "gain": 1,
+      "cost": 0.8
+    },
+    "ap": {
+      "gain": 1,
+      "cost": 0.8
+    }
+  },
+  "resistance_points": {},
+  "starting_skills": [],
+  "appearance": {
+    "skin_tones": [
+      "moss",
+      "moss_light",
+      "moss_dark",
+      "swamp"
+    ],
+    "ears_asset_id": "layer_ears_goblin"
+  }
+}

@@ -13,3 +13,10 @@
 3. **Evolução visível:** ao cumprir os requisitos, o painel mostra a skill evoluída brilhando (Predador → Devorador Abissal).
 4. **Skill de conversão magicula→aura** (estilo Battlewill) como primeira skill de utilidade, para testar `resource_convert`.
 5. **Prévia de alcance:** ao segurar a tecla do slot, mostrar o cone/círculo no chão antes de soltar.
+
+## Marco: raças e aparência (Fase 3)
+1. **Aleatorizar aparência** com um botão de dado na tela de aparência.
+2. **Espelho na vila:** trocar cabelo e cor depois de começar (custa um item barato).
+3. **Evolução muda a aparência:** ao evoluir de raça (Goblin → Hobgoblin), o jogo oferece camadas novas, só com dados e arte.
+4. **Sprite próprio do Slime (blob)** como forma inicial, evoluindo para humanoide, como no anime.
+5. **Salvar o personagem:** guardar raça, aparência e progresso no navegador (primeiro passo de um sistema de save).

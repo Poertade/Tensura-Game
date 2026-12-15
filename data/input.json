@@ -62,6 +62,12 @@
     ],
     "toggle_skills": [
       "KeyK"
+    ],
+    "buy_mp": [
+      "KeyJ"
+    ],
+    "buy_ap": [
+      "KeyL"
     ]
   }
 }

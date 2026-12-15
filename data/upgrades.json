@@ -14,6 +14,36 @@
         "base": 0,
         "step": 10
       }
+    },
+    {
+      "id": "mp",
+      "name_key": "upgrade.mp.name",
+      "stat": "mp",
+      "cost": {
+        "kind": "exponential",
+        "base": 5,
+        "growth": 1.15
+      },
+      "gain": {
+        "kind": "linear",
+        "base": 0,
+        "step": 10
+      }
+    },
+    {
+      "id": "ap",
+      "name_key": "upgrade.ap.name",
+      "stat": "ap",
+      "cost": {
+        "kind": "exponential",
+        "base": 5,
+        "growth": 1.15
+      },
+      "gain": {
+        "kind": "linear",
+        "base": 0,
+        "step": 5
+      }
     }
   ]
 }

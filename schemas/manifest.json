@@ -14,7 +14,10 @@
     },
     {
       "file": "data/assets.json",
-      "schema": "assets.schema.json"
+      "schema": "assets.schema.json",
+      "registers": {
+        "assets": "assets"
+      }
     },
     {
       "file": "data/player.json",
@@ -23,6 +26,15 @@
     {
       "file": "data/upgrades.json",
       "schema": "upgrades.schema.json"
+    },
+    {
+      "file": "data/appearance.json",
+      "schema": "appearance.schema.json",
+      "registers": {
+        "hair_styles": "hair_styles",
+        "hair_colors": "hair_colors",
+        "skin_tones": "skin_tones"
+      }
     }
   ],
   "collections": [
@@ -40,6 +52,11 @@
       "name": "skills",
       "glob": "data/skills/*.json",
       "schema": "skill.schema.json"
+    },
+    {
+      "name": "races",
+      "glob": "data/races/*.json",
+      "schema": "race.schema.json"
     }
   ],
   "text": {
