@@ -38,3 +38,9 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - **Dados:** `data/races/*.json` (`base_multipliers`, `purchase.{hp,mp,ap}.{gain,cost}`, `resistance_points`, `starting_skills`). Upgrades agora cobrem PV, magicula e aura (teclas H/J/L). Tela de escolha de raça ao abrir; `?race=<id>` pula a tela em desenvolvimento.
 - **Valores provisórios:** Humano = base neutra (x1 em tudo). Slime: PV x0,6, magicula x1,6, aura x0,6, +1 resistência física, nasce com Autorregeneração. Goblin: PV x0,8, magicula x1,5, aura x0,6, todas as compras custam x0,8. Proporções inspiradas na wiki (`docs/research/racas.md`), não os números do mod.
 - **Pendente:** corpo humanoide para as três raças por enquanto (orelhas de goblin, forma de slime ficam para a arte de raças).
+
+## 2026-12-15 (Fase 3: aparência)
+- **Aprovado:** 6 estilos de cabelo (curto, comprido, rabo de cavalo, trança, coque, chiquinhas), 8 cores de cabelo, tons de pele por raça (humano 6, goblin 4, slime 4), orelhas do goblin como camada própria e slime com brilho + pele a 82% de opacidade. Roupa e sexo ficam para depois.
+- **Camadas** (de baixo para cima): outfit_back, hair_back, ears, outfit, skin, gloss, eyes, hair_front. Cabelo e pele em tons neutros, tingidos por multiplicação (Pixi `sprite.tint`; no editor, canvas 2D `multiply`). Arte em `assets/approved/personagem/camadas/<camada>_<dir>.png`; opções e cores em `data/appearance.json`; `data/races/*.json > appearance` define tons permitidos e camadas extras.
+- **Limitação conhecida:** cabelo "preto azulado" sobre a capa na vista de costas tem pouco contraste. Forma de blob do slime fica para uma fase de arte de raças.
+- **Validador:** `schemas/manifest.json` ganhou `registers` (ids de listas dentro de um arquivo único, ex.: `skin_tones`) para uso em `x-ref`.

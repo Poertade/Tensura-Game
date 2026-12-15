@@ -45,17 +45,17 @@ console.log('ok', count, 'PNG em', OUT);
 const ORDER = ['outfit_back', 'hair_back', 'ears', 'outfit', 'skin', 'gloss', 'eyes', 'hair_front'];
 const combo = (label, race, skin, style, hair) => ({ label, race, skin, style, hair });
 const COMBOS = [
-  combo('humano porcelana / comprido / névoa', 'human', skinC('humano', 'porcelana'), 'long', hairC('névoa')),
-  combo('humano ébano / trança / preto azulado', 'human', skinC('humano', 'ébano'), 'braid', hairC('preto')),
-  combo('goblin musgo / coque / ruivo', 'goblin', skinC('goblin', 'musgo'), 'bun', hairC('ruivo')),
-  combo('goblin pântano / chiquinhas / castanho', 'goblin', skinC('goblin', 'pântano'), 'pigtails', hairC('castanho')),
-  combo('slime gelatina / rabo / rosa pálido', 'slime', skinC('slime', 'gelatina'), 'ponytail', hairC('rosa')),
-  combo('slime profundo / curto / loiro', 'slime', skinC('slime', 'profundo'), 'short', hairC('loiro')),
+  combo('humano porcel. comprido névoa', 'human', skinC('humano', 'porcelana'), 'long', hairC('névoa')),
+  combo('humano ébano trança preto', 'human', skinC('humano', 'ébano'), 'braid', hairC('preto')),
+  combo('goblin musgo coque ruivo', 'goblin', skinC('goblin', 'musgo'), 'bun', hairC('ruivo')),
+  combo('goblin pântano chiq. castanho', 'goblin', skinC('goblin', 'pântano'), 'pigtails', hairC('castanho')),
+  combo('slime gelat. rabo rosa', 'slime', skinC('slime', 'gelatina'), 'ponytail', hairC('rosa')),
+  combo('slime profundo curto loiro', 'slime', skinC('slime', 'profundo'), 'short', hairC('loiro')),
 ];
 const extra = process.argv.indexOf('--estilos');
 const EXTRA = STYLES.flatMap((s) => [
-  combo(`${s.nome} / névoa`, 'human', skinC('humano', 'pálida'), s.id, hairC('névoa')),
-  combo(`${s.nome} / preto azulado`, 'goblin', skinC('goblin', 'musgo escuro'), s.id, hairC('preto')),
+  combo(`${s.nome} névoa`, 'human', skinC('humano', 'pálida'), s.id, hairC('névoa')),
+  combo(`${s.nome} preto`, 'goblin', skinC('goblin', 'musgo escuro'), s.id, hairC('preto')),
 ]);
 
 async function sheet(combos, cols, outPath, k) {
@@ -84,7 +84,7 @@ async function sheet(combos, cols, outPath, k) {
     const t = tmp.getContext('2d', { willReadFrequently: true });
     for (let ci = 0; ci < spec.length; ci++) {
       const ox = (ci % cols) * W, oy = Math.floor(ci / cols) * (4 * H + LAB);
-      g.fillStyle = '#14121c'; g.font = '12px sans-serif'; g.fillText(`${ci + 1}. ${spec[ci].label}`, ox + 4, oy + 12);
+      g.fillStyle = '#14121c'; g.font = '11px sans-serif'; g.fillText(`${ci + 1}. ${spec[ci].label}`, ox + 4, oy + 12);
       for (let d = 0; d < 4; d++) {
         for (const L of spec[ci].layers) {
           const img = await load(L.files[d]);
