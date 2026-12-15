@@ -9,7 +9,27 @@
         "tile_grass_2",
         "tile_grass_3"
       ],
-      "walkable": true
+      "walkable": true,
+      "decorations": [
+        {
+          "asset_ids": [
+            "grass_tuft_1",
+            "grass_tuft_2",
+            "grass_tuft_3",
+            "grass_tuft_4"
+          ],
+          "min": 2,
+          "max": 4
+        },
+        {
+          "asset_ids": [
+            "grass_flower_1",
+            "grass_flower_2"
+          ],
+          "min": 0,
+          "max": 1
+        }
+      ]
     },
     "rock": {
       "asset_id": "tile_rock_1",

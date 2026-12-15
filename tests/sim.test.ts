@@ -38,6 +38,8 @@ describe("numeros", () => {
     expect(curveAt({ kind: "exponential", base: 10, growth: 2 }, 3).toNumber()).toBe(80);
     expect(curveAt({ kind: "linear", base: 5, step: 2 }, 3).toNumber()).toBe(11);
     expect(formatNumber(new Decimal(999))).toBe("999");
+    expect(formatNumber(new Decimal(3.0000000000000004))).toBe("3");
+    expect(formatNumber(new Decimal(0.97))).toBe("0.97");
     expect(formatNumber(new Decimal(12000))).toBe("12.00K");
     expect(formatNumber(new Decimal("1e45"))).toBe("1.00e45");
   });
@@ -194,5 +196,25 @@ describe("textos no codigo", () => {
     };
     walk(join(root, "src"));
     expect(missing).toEqual([]);
+  });
+});
+
+import { decorFor } from "../src/render/decor.ts";
+describe("decoracao (grama)", () => {
+  const map = data.maps[data.balance.start_map];
+  it("e determinista, respeita min/max e fica dentro do tile", () => {
+    const d = map.tile_types.grass.decorations!;
+    const min = d.reduce((a, x) => a + x.min, 0), max = d.reduce((a, x) => a + x.max, 0);
+    const counts = new Set<number>();
+    for (let tx = 0; tx < 16; tx++) for (let ty = 0; ty < 16; ty++) {
+      const a = decorFor(map, "grass", tx, ty), b = decorFor(map, "grass", tx, ty);
+      expect(a).toEqual(b);
+      expect(a.length).toBeGreaterThanOrEqual(min);
+      expect(a.length).toBeLessThanOrEqual(max);
+      counts.add(a.length);
+      for (const x of a) { expect(x.x).toBeGreaterThan(tx); expect(x.x).toBeLessThan(tx + 1); expect(x.y).toBeGreaterThan(ty); expect(x.y).toBeLessThan(ty + 1); }
+    }
+    expect(counts.size).toBeGreaterThan(1); // varia de tile para tile
+    expect(decorFor(map, "rock", 0, 0)).toEqual([]);
   });
 });

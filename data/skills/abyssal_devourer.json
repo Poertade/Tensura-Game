@@ -10,7 +10,7 @@
     "aoe"
   ],
   "activation": "active",
-  "learn_cost_ep": 600,
+  "learn_cost_ep": 150,
   "blocks": [
     {
       "type": "area",

@@ -9,7 +9,7 @@
     "passive"
   ],
   "activation": "passive",
-  "learn_cost_ep": 20,
+  "learn_cost_ep": 6,
   "blocks": [
     {
       "type": "heal",

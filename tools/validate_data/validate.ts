@@ -65,6 +65,11 @@ export function validateData(root: string): string[] {
     const data = readJson(p);
     check(compile(s.schema), s.file, data);
     if (s.file === "data/assets.json" && Array.isArray(data.assets)) {
+      for (const a of data.assets) {
+        for (const f of [a.file, ...Object.values(a.directions ?? {})] as (string | undefined)[]) {
+          if (f && !existsSync(join(root, "assets/approved", f))) errors.push(`${s.file}: asset "${a.id}" aponta para arquivo inexistente assets/approved/${f}`);
+        }
+      }
       ids.set("assets", new Set(data.assets.map((a: { id: string }) => a.id)));
     }
   }

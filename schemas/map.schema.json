@@ -51,6 +51,37 @@
             "type": "integer",
             "minimum": 0,
             "description": "Blocos empilhados acima do chao (paredes); cada camada sobe (altura do asset - 32) px."
+          },
+          "decorations": {
+            "type": "array",
+            "description": "Sprites decorativos (ex.: tufos de grama) espalhados de forma pseudoaleatoria e estavel acima do chao, ordenados por profundidade.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "asset_ids",
+                "min",
+                "max"
+              ],
+              "properties": {
+                "asset_ids": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "x-ref": "assets"
+                  }
+                },
+                "min": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
           }
         }
       }
