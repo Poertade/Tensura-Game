@@ -1544,6 +1544,18 @@
         "y": 0.5
       },
       "file": "mundo/portrait_innkeeper_b.png"
+    },
+    {
+      "id": "chest",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "placeholder_color": "#8a6a3a"
     }
   ]
 }

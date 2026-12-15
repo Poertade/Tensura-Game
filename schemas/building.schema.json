@@ -74,6 +74,10 @@
           "minimum": 1
         }
       }
+    },
+    "storage": {
+      "description": "Bau: aceita itens do deposito da vila (guardados em GameState.storage).",
+      "type": "boolean"
     }
   },
   "definitions": {

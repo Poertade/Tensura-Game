@@ -89,6 +89,11 @@
       "schema": "dialogue.schema.json"
     },
     {
+      "name": "jobs",
+      "glob": "data/jobs/*.json",
+      "schema": "job.schema.json"
+    },
+    {
       "name": "stamps",
       "glob": "data/stamps/*.json",
       "schema": "stamp.schema.json"

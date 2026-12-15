@@ -4,6 +4,7 @@ import { damageEnemy, recomputeMax } from "./step.ts";
 import type { Enemy, Follower, GameState, Npc, Stance } from "./types.ts";
 import { resistanceMultiplier } from "./numbers.ts";
 import { moveWithCollision } from "./world.ts";
+import { stepWorker } from "./jobs.ts";
 
 /** Dados de combate de qualquer unidade (inimigo selvagem ou NPC). */
 export const unitDef = (data: GameData, id: string): UnitDef => data.enemies[id] ?? data.npcs[id];
@@ -55,6 +56,7 @@ function makeFollower(state: GameState, data: GameData, defId: string, x: number
     variant,
     uid: state.nextUid++, defId, name, nameKey, x, y, hp: unitDef(data, defId).stats.hp, facing: 0,
     stance: "follow", anchorX: x, anchorY: y, focus: null, homeUid: null, state: "idle", target: 0, timer: 0, cooldown: 0,
+    job: null, jobRecipe: null, carry: {}, work: null,
   };
   state.followers.push(f);
   return f;
@@ -258,7 +260,7 @@ export function damageFollower(state: GameState, data: GameData, f: Follower, am
 /** Depois que o jogador morre e renasce, os subordinados voltam inteiros ao lado dele. */
 export function resetFollowers(state: GameState, data: GameData): void {
   for (const f of state.followers) {
-    f.hp = unitDef(data, f.defId).stats.hp; f.state = "idle"; f.cooldown = 0; f.focus = null;
+    f.hp = unitDef(data, f.defId).stats.hp; f.state = "idle"; f.cooldown = 0; f.focus = null; f.work = null;
     f.x = state.player.x; f.y = state.player.y;
   }
 }
@@ -278,6 +280,7 @@ export function stepFollowers(state: GameState, data: GameData, dt: number, map:
       continue;
     }
     if (f.homeUid !== null && !state.buildings.some((b) => b.uid === f.homeUid)) { f.homeUid = null; f.stance = "follow"; }
+    if (f.job && stepWorker(state, data, f, dt, map)) continue;
     const home = f.stance === "home" ? homePoint(state, data, f) : null;
 
     // ponto de referencia da postura e raio de engajamento

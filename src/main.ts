@@ -8,13 +8,14 @@ import { VillageUi } from "./ui/village.ts";
 import { DialogueUi } from "./ui/dialogue.ts";
 import { NamingUi } from "./ui/naming.ts";
 import { FollowersUi } from "./ui/followers.ts";
-import { followerName } from "./sim/followers.ts";
+import { followerName, interactTarget } from "./sim/followers.ts";
 import { regionAt } from "./sim/worldgen.ts";
 import { customize } from "./ui/customize.ts";
 import { pickRace } from "./ui/raceSelect.ts";
 import { showTitle } from "./ui/title.ts";
 import { PauseMenu } from "./ui/menu.ts";
 import { MapUi } from "./ui/map.ts";
+import { StorageUi } from "./ui/storage.ts";
 import { loadSlot, writeSlot } from "./ui/saves.ts";
 import type { GameState } from "./sim/types.ts";
 
@@ -49,6 +50,7 @@ async function main(): Promise<void> {
     toTitle: () => { writeSlot("auto", state); location.reload(); },
   });
   const mapUi = new MapUi(() => state);
+  const storage = new StorageUi(() => state);
   if (import.meta.env.DEV) (window as any).__tensura = { get state() { return state; } }; // ganchos para testes no navegador
   let acc = 0, lastRegion = "", saveTimer = 0, escModal = false;
   const autosave = () => { saveTimer = 0; if (!writeSlot("auto", state)) followers.toast(t("ui.menu.save_failed")); };
@@ -71,7 +73,7 @@ async function main(): Promise<void> {
       if (dialogue.isOpen || naming.isOpen || menu.isOpen || mapUi.fullOpen) { input.read(renderer.screenToWorld(input.mouseX, input.mouseY)); acc = 0; break; } // jogo pausado
       if (input.peek("toggle_skills")) hud.toggleSkills();
       if (input.peek("followers_menu")) followers.toggle();
-      if (input.peek("interact")) followers.interact();
+      if (input.peek("interact") && !followers.interact()) storage.toggleNear();
       if (input.peek("cycle_stance")) followers.cycle();
       if (input.peek("clear_selection")) followers.clearSelection();
       if (input.peek("inventory")) village.toggleInventory();
@@ -104,6 +106,7 @@ async function main(): Promise<void> {
     mapUi.update();
     village.update();
     followers.update();
+    storage.update(dialogue.isOpen || naming.isOpen || interactTarget(state, gameData) !== null);
   });
 }
 

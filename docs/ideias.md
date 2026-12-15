@@ -48,3 +48,10 @@
 3. **Saves na nuvem entre amigos:** exportar/importar por link curto em vez de arquivo.
 4. **Prévia do save:** miniatura do mapa explorado em cada slot.
 5. **Migração de versão de save:** funções `v1→v2` para não perder saves quando os dados mudarem muito.
+
+## Marco: moradores trabalhando (Fase 8)
+1. **Ferramentas e desgaste dos moradores** (usar machado/picareta do depósito) para dar peso a quem produz ferramentas.
+2. **Pathfinding também para subordinados em combate** (hoje só trabalhadores usam A*).
+3. **Novos trabalhos por dados:** fazendeiro, caçador, guarda de torre (reaproveitando `gather`/`craft`/`heal`).
+4. **Prioridades e filas do artesão** (lista de receitas com metas de estoque no baú).
+5. **Ícone/animação de trabalho** sobre a cabeça e itens carregados visíveis nas costas.

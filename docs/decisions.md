@@ -88,3 +88,10 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - Carregar dentro do jogo grava `sessionStorage.tensura.load` e recarrega a página (evita trocar o estado vivo do renderer). `?race=<id>` continua pulando a tela inicial (desenvolvimento).
 - Menu de pausa (Esc; pausa a simulação). Esc cancela a construção primeiro e fecha diálogo/nomeação sem abrir o menu.
 - Névoa: grade de células de `balance.world.map_cell` (4 tiles) revelada num raio `reveal_radius` (14) em `GameState.explored`. Minimapa (canto) e mapa do mundo (M, pausa o jogo) girados 45° como a câmera; cor do tile vem de `map_color` nos tipos de tile (dados).
+
+## 2026-12-15 (Fase 8: moradores trabalhando)
+- Trabalhos são dados (`data/jobs/*.json`, schema `job.schema.json`): `gather` (lenhador, minerador), `craft` (artesão), `heal` (curandeiro). Atribuídos pelo jogador no painel P; exigem casa (sem casa, não trabalham). Sem ferramenta e sem desgaste; trabalham sempre (ainda não há ciclo dia/noite).
+- Baú (`buildings.storage`) alimenta um **depósito único da vila** (`GameState.storage`), somado entre todos os baús. Coletores carregam até `carry_capacity` e levam ao baú mais próximo; o artesão retira o material do depósito, anda até a estação certa (bancada/forja; receitas "hand" no baú) e devolve o produto ao depósito. Sem baú, o coletor segura o que pegou e fica "aguardando".
+- Trabalhador para (e devolve o material em produção) quando há inimigo a menos de `balance.jobs.danger_radius`; volta à IA normal de postura/combate. Curandeiro é aura passiva (jogador e aliados no raio), mantém a postura escolhida.
+- Locomoção dos trabalhadores usa A* em tiles (`src/sim/path.ts`) com abandono de alvo travado.
+- Arte: o baú usa placeholder (caixa marrom); pendente esboço do Artista (baú e ícones de trabalho) para aprovação.

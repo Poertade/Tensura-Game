@@ -56,5 +56,10 @@
   "save": {
     "autosave_seconds": 30,
     "slots": 3
+  },
+  "jobs": {
+    "danger_radius": 7,
+    "arrive_margin": 0.9,
+    "player_range": 3
   }
 }

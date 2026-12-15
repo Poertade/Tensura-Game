@@ -69,14 +69,21 @@ export function hitNode(s: GameState, data: GameData, n: ResourceNode, heavy: bo
     } else s.toolWear[toolId] = left;
   }
   if (n.hp > 0) return;
+  for (const d of breakNode(s, data, n)) addItem(s, d.item_id, d.count);
+}
+
+/** No de recurso esgotado: rende os drops (devolvidos), entra em rebrote. Gera eventos de coleta. */
+export function breakNode(s: GameState, data: GameData, n: ResourceNode): ItemStack[] {
+  const def = data.resources[n.resourceId], out: ItemStack[] = [];
   for (const d of def.drops) {
     const count = d.min + Math.floor(rand(n.uid, n.cycle, d.item_id.length) * (d.max - d.min + 1));
     if (count <= 0) continue;
-    addItem(s, d.item_id, count);
+    out.push({ item_id: d.item_id, count });
     s.events.push({ type: "gather", x: n.x, y: n.y, itemId: d.item_id, count });
   }
   n.respawn = def.respawn_seconds; n.cycle++;
   refreshBlocked(s, data);
+  return out;
 }
 
 export function tickNodes(s: GameState, data: GameData, dt: number): void {

@@ -281,7 +281,8 @@ export class Renderer {
       if (v.sprite && asset.directions) v.sprite.texture = this.texFor(asset, screenDir(f.facing))!;
       v.c.position.set(sp.x, sp.y); v.c.zIndex = f.x + f.y; v.c.scale.set(sc);
       v.c.alpha = f.state === "down" ? 0.3 : 1; v.c.tint = f.state === "windup" ? 0xffd0a0 : 0xffffff;
-      this.label(v, followerName(f, t, gameData), -h - 14);
+      const jd = f.job ? gameData.jobs[f.job] : null, fname = followerName(f, t, gameData);
+      this.label(v, jd ? t("ui.job.name_suffix", { name: fname, job: t(jd.name_key) }) : fname, -h - 14);
       const sel = ui.selected.has(f.uid);
       const attacking = f.state === "chase" || f.state === "windup" || f.focus !== null;
       this.decal(v, "ring", ringId[f.stance], 0, 0);

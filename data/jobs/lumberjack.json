@@ -1,0 +1,11 @@
+{
+  "id": "lumberjack",
+  "name_key": "job.lumberjack.name",
+  "description_key": "job.lumberjack.desc",
+  "kind": "gather",
+  "tool": "axe",
+  "radius": 22,
+  "work_seconds": 1.6,
+  "power": 2,
+  "carry_capacity": 8
+}

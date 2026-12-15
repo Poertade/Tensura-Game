@@ -56,9 +56,13 @@ export interface Follower {
   /** Inimigo marcado como alvo prioritario (ordem de foco). */
   focus: number | null; homeUid: number | null;
   state: "idle" | "chase" | "windup" | "down";
+  /** Trabalho atribuido (data/jobs) e receita escolhida (artesao); carry = itens coletados ainda nao guardados. */
+  job: string | null; jobRecipe: string | null; carry: Record<string, number>; work: WorkState | null;
   /** uid do inimigo atacado. */
   target: number; timer: number; cooldown: number;
 }
+/** Estado da maquina de trabalho: alvo = uid do no/construcao; avoid = alvos que travaram o caminho. */
+export interface WorkState { phase: "idle" | "to_node" | "working" | "to_chest" | "to_station" | "crafting"; target: number; timer: number; stuck: number; avoid: number[]; recipe?: string; path?: { x: number; y: number }[]; pathKey?: string; status: "ok" | "danger" | "no_chest" | "no_materials" | "no_station" }
 export interface Npc { variant: number; uid: number; npcId: string; x: number; y: number; facing: number; agreed: boolean }
 
 export interface ResourceNode { uid: number; resourceId: string; x: number; y: number; hp: number; respawn: number; cycle: number }
@@ -84,5 +88,7 @@ export interface GameState {
   blocked: Set<string>;
   /** Nevoa do mapa: 1 = celula (balance.world.map_cell tiles) ja explorada. */
   explored: Uint8Array;
+  /** Deposito da vila (itens guardados nos baus). */
+  storage: Record<string, number>;
   events: SimEvent[];
 }
