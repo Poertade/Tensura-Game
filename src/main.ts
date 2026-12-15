@@ -4,6 +4,7 @@ import { Renderer } from "./render/renderer.ts";
 import { createState, step } from "./sim/step.ts";
 import { formatNumber } from "./sim/numbers.ts";
 import { Hud } from "./ui/hud.ts";
+import { pickRace } from "./ui/raceSelect.ts";
 
 const STEP = 1 / 60;
 
@@ -12,7 +13,7 @@ async function main(): Promise<void> {
   const renderer = new Renderer();
   await renderer.init();
   const input = new Input(gameData, renderer.app.canvas);
-  const state = createState(gameData);
+  const state = createState(gameData, await pickRace());
   const hud = new Hud(() => state);
   if (import.meta.env.DEV) (window as any).__tensura = { state }; // ganchos para testes no navegador
   let acc = 0;

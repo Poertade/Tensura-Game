@@ -32,3 +32,9 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - **Aprovado:** tiles V2 (contorno fino e tonal, grama base lisa com "sobras") + tufos e flores como decoração em camada superior (`decor/`), espalhados por hash determinista de (x, y), 2-4 tufos e 0-1 flor por tile de grama (`data/maps/*.json > decorations`). Substitui os tiles da mistura B.
 - **EP pequeno (pedido do usuário):** goblin vale 100 (3 EP por kill), PV começa em 5 EP, skills de 6 a 150 EP. Todos provisórios, em `data/`.
 - **Validador:** agora também confere que todo `file`/`directions` de `data/assets.json` existe em `assets/approved/`.
+
+## 2026-12-15 (Fase 3: raças)
+- **Aprovado (aceitar recomendações):** raças v1 = Slime, Humano, Goblin; multiplicadores por raça + skill inicial; customização inicial só cabelo e tom de pele (roupa e sexo depois); esboços de cabelo/pele passam por aprovação antes do editor.
+- **Dados:** `data/races/*.json` (`base_multipliers`, `purchase.{hp,mp,ap}.{gain,cost}`, `resistance_points`, `starting_skills`). Upgrades agora cobrem PV, magicula e aura (teclas H/J/L). Tela de escolha de raça ao abrir; `?race=<id>` pula a tela em desenvolvimento.
+- **Valores provisórios:** Humano = base neutra (x1 em tudo). Slime: PV x0,6, magicula x1,6, aura x0,6, +1 resistência física, nasce com Autorregeneração. Goblin: PV x0,8, magicula x1,5, aura x0,6, todas as compras custam x0,8. Proporções inspiradas na wiki (`docs/research/racas.md`), não os números do mod.
+- **Pendente:** corpo humanoide para as três raças por enquanto (orelhas de goblin, forma de slime ficam para a arte de raças).

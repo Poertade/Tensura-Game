@@ -40,6 +40,11 @@
       "name": "skills",
       "glob": "data/skills/*.json",
       "schema": "skill.schema.json"
+    },
+    {
+      "name": "races",
+      "glob": "data/races/*.json",
+      "schema": "race.schema.json"
     }
   ],
   "text": {

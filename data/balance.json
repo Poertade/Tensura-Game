@@ -10,5 +10,6 @@
     "reduction_step": 0.01,
     "max_reduction": 0.9
   },
-  "hotbar_slots": 9
+  "hotbar_slots": 9,
+  "default_race": "human"
 }

@@ -15,7 +15,7 @@ export class Hud {
   private hpText: HTMLElement; private hpFill: HTMLElement;
   private mpText: HTMLElement; private mpFill: HTMLElement;
   private apText: HTMLElement; private apFill: HTMLElement;
-  private ep: HTMLElement; private buy: HTMLButtonElement; private dead: HTMLElement;
+  private ep: HTMLElement; private buys: { id: string; btn: HTMLButtonElement }[] = []; private dead: HTMLElement;
   private bar: HTMLElement; private slots: { box: HTMLElement; name: HTMLElement; cd: HTMLElement }[] = [];
   private panel: HTMLElement; private panelOpen = false; private panelKey = "";
 
@@ -29,8 +29,12 @@ export class Hud {
     const hp = mkBar("#d94a4a"), mp = mkBar("#6b8cff"), ap = mkBar("#f0b04a");
     [this.hpText, this.hpFill, this.mpText, this.mpFill, this.apText, this.apFill] = [hp.text, hp.fill, mp.text, mp.fill, ap.text, ap.fill];
     this.ep = el("div", "left:16px;top:116px;font-weight:600;color:#9be7ff", this.root);
-    this.buy = el("button", "left:16px;top:142px;padding:6px 10px;background:#2a2238;color:#e8e2f0;border:1px solid #6b5a8a;border-radius:6px;cursor:pointer", this.root) as HTMLButtonElement;
-    this.buy.addEventListener("click", () => buyUpgrade(this.state(), gameData, "hp"));
+    const buyBox = el("div", "left:16px;top:142px;display:flex;flex-direction:column;gap:4px;align-items:flex-start", this.root);
+    for (const u of gameData.upgrades) {
+      const btn = el("button", "padding:5px 10px;background:#2a2238;color:#e8e2f0;border:1px solid #6b5a8a;border-radius:6px;cursor:pointer", buyBox) as HTMLButtonElement;
+      btn.addEventListener("click", () => buyUpgrade(this.state(), gameData, u.id));
+      this.buys.push({ id: u.id, btn });
+    }
     this.dead = el("div", "left:0;right:0;top:40%;text-align:center;font-size:28px;font-weight:700;display:none", this.root);
     el("div", "left:16px;bottom:8px;font-size:12px;opacity:.7", this.root).textContent = t("ui.hud.help");
 
@@ -79,7 +83,7 @@ export class Hud {
   }
 
   update(): void {
-    const s = this.state(), p = s.player, info = upgradeInfo(s, gameData, "hp");
+    const s = this.state(), p = s.player;
     const bar = (text: HTMLElement, fill: HTMLElement, key: string, cur: number, max: number, name: string) => {
       text.textContent = t(key, { [name]: Math.ceil(cur), max });
       fill.style.width = `${Math.max(0, (cur / max) * 100)}%`;
@@ -88,8 +92,11 @@ export class Hud {
     bar(this.mpText, this.mpFill, "ui.hud.mp", p.mp, p.maxMp, "mp");
     bar(this.apText, this.apFill, "ui.hud.ap", p.ap, p.maxAp, "ap");
     this.ep.textContent = t("ui.hud.ep", { ep: formatNumber(s.ep) });
-    this.buy.textContent = t("ui.hud.buy", { name: t(info.def.name_key), level: info.level, gain: info.gain, cost: formatNumber(info.cost) });
-    this.buy.style.opacity = s.ep.gte(info.cost) ? "1" : "0.5";
+    for (const { id, btn } of this.buys) {
+      const info = upgradeInfo(s, gameData, id);
+      btn.textContent = t("ui.hud.buy", { name: t(info.def.name_key), level: info.level, gain: Math.round(info.gain * 100) / 100, cost: formatNumber(info.cost) });
+      btn.style.opacity = s.ep.gte(info.cost) ? "1" : "0.5";
+    }
     this.dead.style.display = p.hp <= 0 ? "block" : "none";
     if (p.hp <= 0) this.dead.textContent = t("ui.hud.dead", { seconds: Math.ceil(p.deadTimer) });
 

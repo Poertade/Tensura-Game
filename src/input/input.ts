@@ -35,7 +35,7 @@ export class Input {
       aimX: aim.x, aimY: aim.y,
       run: this.isHeld("run"), sneak: this.isHeld("sneak"),
       light: this.isHeld("attack_light"), heavy: this.isHeld("attack_heavy"),
-      dodgePressed: this.wasPressed("dodge"), buyHpPressed: this.wasPressed("buy_hp"),
+      dodgePressed: this.wasPressed("dodge"), buyUpgrade: this.data.upgrades.find((u) => this.wasPressed(`buy_${u.id}`))?.id ?? null,
       slotPressed: Array.from({ length: this.data.balance.hotbar_slots }, (_, i) => i + 1).find((n) => this.wasPressed(`slot_${n}`)) ?? 0,
     };
     this.pressed.clear();

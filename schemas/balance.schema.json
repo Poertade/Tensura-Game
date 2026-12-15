@@ -11,7 +11,8 @@
     "player_respawn_seconds",
     "start_map",
     "ep",
-    "hotbar_slots"
+    "hotbar_slots",
+    "default_race"
   ],
   "properties": {
     "resistance_base": {
@@ -72,6 +73,10 @@
       "type": "integer",
       "minimum": 1,
       "maximum": 9
+    },
+    "default_race": {
+      "type": "string",
+      "x-ref": "races"
     }
   }
 }
