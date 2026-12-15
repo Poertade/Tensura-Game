@@ -143,6 +143,28 @@
     "portrait_asset_id": {
       "type": "string",
       "x-ref": "assets"
+    },
+    "variants": {
+      "description": "Variacoes visuais (escolhidas por uid ao nascer).",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "x-ref": "assets"
+          },
+          "portrait_asset_id": {
+            "type": "string",
+            "x-ref": "assets"
+          }
+        }
+      }
     }
   }
 }

@@ -854,7 +854,8 @@
         "x": 0.5,
         "y": 0.9583
       },
-      "placeholder_color": "#8a6fb5"
+      "placeholder_color": "#8a6fb5",
+      "file": "npcs/npc_traveler.png"
     },
     {
       "id": "portrait_traveler",
@@ -866,7 +867,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#8a6fb5"
+      "placeholder_color": "#8a6fb5",
+      "file": "npcs/portrait_traveler.png"
     },
     {
       "id": "portrait_goblin_elder",
@@ -879,6 +881,110 @@
         "y": 0.5
       },
       "placeholder_color": "#6aa84f"
+    },
+    {
+      "id": "npc_traveler_b",
+      "size": {
+        "w": 64,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9583
+      },
+      "file": "npcs/npc_traveler_b.png",
+      "placeholder_color": "#8a6fb5"
+    },
+    {
+      "id": "portrait_traveler_b",
+      "size": {
+        "w": 96,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "file": "npcs/portrait_traveler_b.png",
+      "placeholder_color": "#8a6fb5"
+    },
+    {
+      "id": "mark_ally",
+      "size": {
+        "w": 64,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "file": "npcs/mark_ally.png",
+      "placeholder_color": "#8a6fb5"
+    },
+    {
+      "id": "mark_neutral",
+      "size": {
+        "w": 64,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "file": "npcs/mark_neutral.png",
+      "placeholder_color": "#8a6fb5"
+    },
+    {
+      "id": "mark_hostile",
+      "size": {
+        "w": 64,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "file": "npcs/mark_hostile.png",
+      "placeholder_color": "#8a6fb5"
+    },
+    {
+      "id": "icon_stance_follow",
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "file": "npcs/icon_stance_follow.png",
+      "placeholder_color": "#8a6fb5"
+    },
+    {
+      "id": "icon_stance_hold",
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "file": "npcs/icon_stance_hold.png",
+      "placeholder_color": "#8a6fb5"
+    },
+    {
+      "id": "icon_stance_attack",
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "file": "npcs/icon_stance_attack.png",
+      "placeholder_color": "#8a6fb5"
     }
   ]
 }

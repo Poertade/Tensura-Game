@@ -27,7 +27,7 @@ export interface EnemyDef {
   attacks: EnemyAttack[]; resistance_points?: Record<string, number>; ep_value: number;
   tamable?: { hp_threshold: number }; evolves_to?: string; evolve_ep_cost?: number; scale?: number;
 }
-export interface NpcDef extends EnemyDef { dialogue_id: string; named: boolean; portrait_asset_id?: string }
+export interface NpcDef extends EnemyDef { dialogue_id: string; named: boolean; portrait_asset_id?: string; variants?: { asset_id: string; portrait_asset_id?: string }[] }
 /** Qualquer unidade que luta (inimigo selvagem, NPC): subordinados usam estes dados. */
 export type UnitDef = EnemyDef | NpcDef;
 export type NamingKind = "subdue" | "evolve" | "endow";

@@ -9,9 +9,15 @@ import { moveWithCollision } from "./world.ts";
 export const unitDef = (data: GameData, id: string): UnitDef => data.enemies[id] ?? data.npcs[id];
 const dist = (ax: number, ay: number, bx: number, by: number) => Math.hypot(ax - bx, ay - by);
 
-export function spawnNpcs(state: GameState, map: MapDef): void {
-  state.npcs = (map.npcs ?? []).map((n) => ({ uid: state.nextUid++, npcId: n.npc_id, x: n.x, y: n.y, facing: 0, agreed: false }));
+export function spawnNpcs(state: GameState, data: GameData, map: MapDef): void {
+  state.npcs = (map.npcs ?? []).map((n) => {
+    const uid = state.nextUid++, nv = data.npcs[n.npc_id].variants?.length ?? 1;
+    return { uid, npcId: n.npc_id, x: n.x, y: n.y, facing: 0, agreed: false, variant: uid % nv };
+  });
 }
+
+/** Asset do sprite da unidade, considerando a variacao visual. */
+export const unitAssetId = (def: UnitDef, variant: number): string => (def as { variants?: { asset_id: string }[] }).variants?.[variant]?.asset_id ?? def.asset_id;
 
 export const followerName = (f: Follower, t: (k: string) => string, data: GameData): string =>
   f.name ?? t(f.nameKey ?? unitDef(data, f.defId).name_key);
@@ -43,8 +49,9 @@ function assignHome(state: GameState, data: GameData, f: Follower): boolean {
 }
 
 // ---------- criacao de subordinados ----------
-function makeFollower(state: GameState, data: GameData, defId: string, x: number, y: number, name: string | null, nameKey: string | null): Follower {
+function makeFollower(state: GameState, data: GameData, defId: string, x: number, y: number, name: string | null, nameKey: string | null, variant = 0): Follower {
   const f: Follower = {
+    variant,
     uid: state.nextUid++, defId, name, nameKey, x, y, hp: unitDef(data, defId).stats.hp, facing: 0,
     stance: "follow", anchorX: x, anchorY: y, focus: null, homeUid: null, state: "idle", target: 0, timer: 0, cooldown: 0,
   };
@@ -131,7 +138,7 @@ export function nameTarget(state: GameState, data: GameData, ref: TargetRef, kin
   }
   recomputeMax(state, data);
 
-  let x: number, y: number;
+  let x: number, y: number, variant = 0;
   if (ref.kind === "enemy") {
     const e = enemyTarget(state, ref.uid)!;
     [x, y] = [e.x, e.y];
@@ -140,10 +147,10 @@ export function nameTarget(state: GameState, data: GameData, ref: TargetRef, kin
     state.respawn[e.spawnIndex] = currentRespawn(data, e.spawnIndex);
   } else {
     const n = state.npcs.find((o) => o.uid === ref.uid)!;
-    [x, y] = [n.x, n.y];
+    [x, y] = [n.x, n.y]; variant = n.variant;
     state.npcs = state.npcs.filter((o) => o !== n);
   }
-  const follower = makeFollower(state, data, opt.evolvesTo ?? info.defId, x, y, clean, null);
+  const follower = makeFollower(state, data, opt.evolvesTo ?? info.defId, x, y, clean, null, variant);
   return { ok: true, follower, lost };
 }
 
@@ -156,7 +163,7 @@ export function joinVillage(state: GameState, data: GameData, npcUid: number): F
   const n = state.npcs.find((o) => o.uid === npcUid);
   if (!n || state.followers.length >= data.balance.followers.max || housingFree(state, data) < 1) return null;
   state.npcs = state.npcs.filter((o) => o !== n);
-  const f = makeFollower(state, data, n.npcId, n.x, n.y, null, data.npcs[n.npcId].name_key);
+  const f = makeFollower(state, data, n.npcId, n.x, n.y, null, data.npcs[n.npcId].name_key, n.variant);
   assignHome(state, data, f);
   return f;
 }

@@ -24,5 +24,15 @@
   "resistance_points": {
     "physical": 0
   },
-  "ep_value": 200
+  "ep_value": 200,
+  "variants": [
+    {
+      "asset_id": "npc_traveler",
+      "portrait_asset_id": "portrait_traveler"
+    },
+    {
+      "asset_id": "npc_traveler_b",
+      "portrait_asset_id": "portrait_traveler_b"
+    }
+  ]
 }
