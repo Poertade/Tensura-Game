@@ -12,5 +12,16 @@
     }
   ],
   "respawn_seconds": 150,
-  "blocks_movement": true
+  "blocks_movement": true,
+  "depleted_asset_id": "boulder_rubble",
+  "variants": [
+    {
+      "asset_id": "boulder",
+      "depleted_asset_id": "boulder_rubble"
+    },
+    {
+      "asset_id": "boulder_b",
+      "depleted_asset_id": "boulder_rubble_b"
+    }
+  ]
 }

@@ -503,7 +503,8 @@
         "x": 0.5,
         "y": 0.9
       },
-      "placeholder_color": "#2f5a3a"
+      "placeholder_color": "#2f5a3a",
+      "file": "vila/recursos/tree.png"
     },
     {
       "id": "boulder",
@@ -515,7 +516,8 @@
         "x": 0.5,
         "y": 0.8
       },
-      "placeholder_color": "#6b6a7c"
+      "placeholder_color": "#6b6a7c",
+      "file": "vila/recursos/boulder.png"
     },
     {
       "id": "fallen_branch",
@@ -527,7 +529,8 @@
         "x": 0.5,
         "y": 0.7
       },
-      "placeholder_color": "#7a5440"
+      "placeholder_color": "#7a5440",
+      "file": "vila/recursos/fallen_branch.png"
     },
     {
       "id": "loose_stones",
@@ -539,7 +542,8 @@
         "x": 0.5,
         "y": 0.7
       },
-      "placeholder_color": "#8a8a9a"
+      "placeholder_color": "#8a8a9a",
+      "file": "vila/recursos/loose_stones.png"
     },
     {
       "id": "grass_clump",
@@ -551,7 +555,8 @@
         "x": 0.5,
         "y": 0.9
       },
-      "placeholder_color": "#7a9a5a"
+      "placeholder_color": "#7a9a5a",
+      "file": "vila/recursos/grass_clump.png"
     },
     {
       "id": "workbench",
@@ -563,7 +568,8 @@
         "x": 0.5,
         "y": 0.75
       },
-      "placeholder_color": "#7a5440"
+      "placeholder_color": "#7a5440",
+      "file": "vila/construcoes/workbench.png"
     },
     {
       "id": "house",
@@ -575,7 +581,8 @@
         "x": 0.5,
         "y": 0.75
       },
-      "placeholder_color": "#5a4a6b"
+      "placeholder_color": "#5a4a6b",
+      "file": "vila/construcoes/house.png"
     },
     {
       "id": "forge",
@@ -587,7 +594,8 @@
         "x": 0.5,
         "y": 0.72
       },
-      "placeholder_color": "#4a4a58"
+      "placeholder_color": "#4a4a58",
+      "file": "vila/construcoes/forge.png"
     },
     {
       "id": "palisade_wall",
@@ -599,7 +607,8 @@
         "x": 0.5,
         "y": 0.75
       },
-      "placeholder_color": "#6a4a35"
+      "placeholder_color": "#6a4a35",
+      "file": "vila/construcoes/palisade_wall.png"
     },
     {
       "id": "icon_wood",
@@ -611,7 +620,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#7a5440"
+      "placeholder_color": "#7a5440",
+      "file": "vila/icones/icon_wood.png"
     },
     {
       "id": "icon_stone",
@@ -623,7 +633,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#8a8a9a"
+      "placeholder_color": "#8a8a9a",
+      "file": "vila/icones/icon_stone.png"
     },
     {
       "id": "icon_fiber",
@@ -635,7 +646,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#7a9a5a"
+      "placeholder_color": "#7a9a5a",
+      "file": "vila/icones/icon_fiber.png"
     },
     {
       "id": "icon_plank",
@@ -647,7 +659,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#a07850"
+      "placeholder_color": "#a07850",
+      "file": "vila/icones/icon_plank.png"
     },
     {
       "id": "icon_stone_brick",
@@ -659,7 +672,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#6b6a7c"
+      "placeholder_color": "#6b6a7c",
+      "file": "vila/icones/icon_stone_brick.png"
     },
     {
       "id": "icon_axe",
@@ -671,7 +685,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#c4d0e4"
+      "placeholder_color": "#c4d0e4",
+      "file": "vila/icones/icon_axe.png"
     },
     {
       "id": "icon_pickaxe",
@@ -683,7 +698,151 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#c4d0e4"
+      "placeholder_color": "#c4d0e4",
+      "file": "vila/icones/icon_pickaxe.png"
+    },
+    {
+      "id": "tree_stump",
+      "size": {
+        "w": 64,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "placeholder_color": "#2f5a3a",
+      "file": "vila/recursos/tree_stump.png"
+    },
+    {
+      "id": "boulder_rubble",
+      "size": {
+        "w": 64,
+        "h": 48
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "placeholder_color": "#6b6a7c",
+      "file": "vila/recursos/boulder_rubble.png"
+    },
+    {
+      "id": "grass_clump_cut",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "placeholder_color": "#7a9a5a",
+      "file": "vila/recursos/grass_clump_cut.png"
+    },
+    {
+      "id": "tree_b",
+      "size": {
+        "w": 64,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "placeholder_color": "#2f5a3a",
+      "file": "vila/recursos/tree_b.png"
+    },
+    {
+      "id": "boulder_b",
+      "size": {
+        "w": 64,
+        "h": 48
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "placeholder_color": "#6b6a7c",
+      "file": "vila/recursos/boulder_b.png"
+    },
+    {
+      "id": "fallen_branch_b",
+      "size": {
+        "w": 32,
+        "h": 24
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "placeholder_color": "#7a5440",
+      "file": "vila/recursos/fallen_branch_b.png"
+    },
+    {
+      "id": "loose_stones_b",
+      "size": {
+        "w": 32,
+        "h": 24
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "placeholder_color": "#8a8a9a",
+      "file": "vila/recursos/loose_stones_b.png"
+    },
+    {
+      "id": "grass_clump_b",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "placeholder_color": "#7a9a5a",
+      "file": "vila/recursos/grass_clump_b.png"
+    },
+    {
+      "id": "tree_stump_b",
+      "size": {
+        "w": 64,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "placeholder_color": "#2f5a3a",
+      "file": "vila/recursos/tree_stump_b.png"
+    },
+    {
+      "id": "boulder_rubble_b",
+      "size": {
+        "w": 64,
+        "h": 48
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "placeholder_color": "#6b6a7c",
+      "file": "vila/recursos/boulder_rubble_b.png"
+    },
+    {
+      "id": "grass_clump_cut_b",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "placeholder_color": "#7a9a5a",
+      "file": "vila/recursos/grass_clump_cut_b.png"
     }
   ]
 }

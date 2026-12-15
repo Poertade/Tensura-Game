@@ -51,3 +51,8 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - **Crafting:** receitas em `data/recipes/*.json`; algumas exigem estação (bancada, forja), detectada por construção com `provides` dentro de `balance.station_radius` do jogador.
 - **Construção:** `data/buildings/*.json` (pegada w×h, custo, `provides`); alcance `balance.build_range`; validação de terreno, ocupação, alcance, custo e jogador em cima. Edifícios bloqueiam passagem via `state.blocked`.
 - **Interface:** E inventário, C criar, B construir; Esc ou botão direito cancela. Arte é placeholder (caixa isométrica / formas) até aprovação dos esboços.
+
+## 2026-12-15 (Fase 4: arte aprovada)
+- **Aprovado pelo usuário:** recursos = ambas as opções, como variações visuais (escolhidas por `uid` do nó; `data/resources/*.json > variants`); construções = casa e paliçada da opção 2, bancada e forja da opção 1; ícones = machado e picareta da opção 1, o resto da opção 2.
+- **Arte:** em `assets/approved/vila/` (PNG a 2x do tamanho do manifesto). Estados esgotados (toco, entulho, tufo cortado) e variações `_b` registrados em `data/assets.json`. A prévia verde/vermelha da construção é feita em código (tinta + losango), sem arte própria. Cores novas fora da paleta (madeira, ferro, brasa, reboco) aprovadas junto.
+- **Limitações:** paliçada só tem um eixo (sem cantos/junções); árvore só um pouco mais alta que o personagem.

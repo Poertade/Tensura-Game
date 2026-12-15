@@ -1,23 +1,102 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "No de recurso do mapa (arvore, pedra, mato...)",
-  "type": "object", "additionalProperties": false,
-  "required": ["id", "name_key", "asset_id", "tool", "hp", "drops", "respawn_seconds", "blocks_movement"],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name_key",
+    "asset_id",
+    "tool",
+    "hp",
+    "drops",
+    "respawn_seconds",
+    "blocks_movement"
+  ],
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-    "name_key": { "type": "string", "x-text-key": true },
-    "asset_id": { "type": "string", "x-ref": "assets" },
-    "depleted_asset_id": { "type": "string", "x-ref": "assets" },
-    "tool": { "description": "none = coleta a mao.", "enum": ["none", "axe", "pickaxe"] },
-    "hp": { "type": "number", "exclusiveMinimum": 0 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "name_key": {
+      "type": "string",
+      "x-text-key": true
+    },
+    "asset_id": {
+      "type": "string",
+      "x-ref": "assets"
+    },
+    "depleted_asset_id": {
+      "type": "string",
+      "x-ref": "assets"
+    },
+    "tool": {
+      "description": "none = coleta a mao.",
+      "enum": [
+        "none",
+        "axe",
+        "pickaxe"
+      ]
+    },
+    "hp": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
     "drops": {
-      "type": "array", "minItems": 1,
+      "type": "array",
+      "minItems": 1,
       "items": {
-        "type": "object", "additionalProperties": false, "required": ["item_id", "min", "max"],
-        "properties": { "item_id": { "type": "string", "x-ref": "items" }, "min": { "type": "integer", "minimum": 0 }, "max": { "type": "integer", "minimum": 0 } }
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item_id",
+          "min",
+          "max"
+        ],
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "x-ref": "items"
+          },
+          "min": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
       }
     },
-    "respawn_seconds": { "type": "number", "minimum": 0 },
-    "blocks_movement": { "type": "boolean" }
+    "respawn_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "blocks_movement": {
+      "type": "boolean"
+    },
+    "variants": {
+      "description": "Variacoes visuais (escolhidas por uid do no). Inclui a principal.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "x-ref": "assets"
+          },
+          "depleted_asset_id": {
+            "type": "string",
+            "x-ref": "assets"
+          }
+        }
+      }
+    }
   }
 }

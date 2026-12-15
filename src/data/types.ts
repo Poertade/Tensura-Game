@@ -73,7 +73,7 @@ export interface ItemDef {
   tool?: { kind: "axe" | "pickaxe"; power: number; durability: number };
 }
 export interface ResourceDef {
-  id: string; name_key: string; asset_id: string; depleted_asset_id?: string; tool: "none" | "axe" | "pickaxe";
+  id: string; name_key: string; asset_id: string; depleted_asset_id?: string; variants?: { asset_id: string; depleted_asset_id?: string }[]; tool: "none" | "axe" | "pickaxe";
   hp: number; drops: { item_id: string; min: number; max: number }[]; respawn_seconds: number; blocks_movement: boolean;
 }
 export interface BuildingDef {

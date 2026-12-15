@@ -12,5 +12,16 @@
     }
   ],
   "respawn_seconds": 30,
-  "blocks_movement": false
+  "blocks_movement": false,
+  "depleted_asset_id": "grass_clump_cut",
+  "variants": [
+    {
+      "asset_id": "grass_clump",
+      "depleted_asset_id": "grass_clump_cut"
+    },
+    {
+      "asset_id": "grass_clump_b",
+      "depleted_asset_id": "grass_clump_cut_b"
+    }
+  ]
 }
