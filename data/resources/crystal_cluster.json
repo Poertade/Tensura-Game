@@ -13,5 +13,15 @@
   ],
   "respawn_seconds": 300,
   "blocks_movement": true,
-  "depleted_asset_id": "crystal_broken"
+  "depleted_asset_id": "crystal_broken",
+  "variants": [
+    {
+      "asset_id": "crystal_cluster",
+      "depleted_asset_id": "crystal_broken"
+    },
+    {
+      "asset_id": "crystal_cluster_b",
+      "depleted_asset_id": "crystal_broken_b"
+    }
+  ]
 }

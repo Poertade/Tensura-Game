@@ -13,5 +13,15 @@
   ],
   "respawn_seconds": 200,
   "blocks_movement": true,
-  "depleted_asset_id": "ore_vein_depleted"
+  "depleted_asset_id": "ore_vein_depleted",
+  "variants": [
+    {
+      "asset_id": "ore_vein",
+      "depleted_asset_id": "ore_vein_depleted"
+    },
+    {
+      "asset_id": "ore_vein_b",
+      "depleted_asset_id": "ore_vein_depleted_b"
+    }
+  ]
 }

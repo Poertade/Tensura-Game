@@ -182,7 +182,11 @@
         "tile_cave_floor_1",
         "tile_cave_floor_2",
         "tile_cave_floor_3",
-        "tile_cave_floor_4"
+        "tile_cave_floor_4",
+        "tile_cave_floor_5",
+        "tile_cave_floor_6",
+        "tile_cave_floor_7",
+        "tile_cave_floor_8"
       ],
       "walkable": true,
       "map_color": "#4a4552"
@@ -192,7 +196,10 @@
       "variant_asset_ids": [
         "tile_cave_block_1",
         "tile_cave_block_2",
-        "tile_cave_block_3"
+        "tile_cave_block_3",
+        "tile_cave_block_4",
+        "tile_cave_block_5",
+        "tile_cave_block_6"
       ],
       "walkable": false,
       "map_color": "#2a2630",
