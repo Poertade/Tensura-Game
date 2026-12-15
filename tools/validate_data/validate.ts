@@ -3,6 +3,7 @@ import { join, basename } from "node:path";
 import Ajv from "ajv";
 
 type Manifest = {
+  shared: string[];
   singles: { file: string; schema: string }[];
   collections: { name: string; glob: string; schema: string }[];
   text: { dir: string };
@@ -46,6 +47,7 @@ export function validateData(root: string): string[] {
     },
   });
 
+  for (const f of manifest.shared) ajv.addSchema(readJson(join(root, "schemas", f)));
   const compile = (schemaFile: string) => ajv.compile(readJson(join(root, "schemas", schemaFile)));
   const check = (validate: ReturnType<typeof compile>, file: string, data: unknown) => {
     currentFile = file;

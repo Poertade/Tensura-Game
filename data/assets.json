@@ -1,1 +1,8 @@
-{ "assets": [] }
+{
+  "assets": [
+    { "id": "player", "size": { "w": 64, "h": 96 }, "anchor": { "x": 0.5, "y": 1 }, "placeholder_color": "#4aa3d9" },
+    { "id": "goblin_scout", "size": { "w": 48, "h": 64 }, "anchor": { "x": 0.5, "y": 1 }, "placeholder_color": "#6aa84f" },
+    { "id": "tile_grass", "size": { "w": 64, "h": 32 }, "anchor": { "x": 0.5, "y": 0.5 }, "placeholder_color": "#3f5a3a" },
+    { "id": "tile_rock", "size": { "w": 64, "h": 32 }, "anchor": { "x": 0.5, "y": 0.5 }, "placeholder_color": "#5b5b66" }
+  ]
+}

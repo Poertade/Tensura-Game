@@ -14,4 +14,4 @@ jobs:
       - run: npm run validate:data
       - run: npm run typecheck
       - run: npm test
-      # Quando existir src/ com o jogo: adicionar "npm run build" (Vite) aqui.
+      - run: npm run build

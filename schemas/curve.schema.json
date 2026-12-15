@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "curve.schema.json",
+  "title": "Curva numerica: valor(nivel). exponential = base * growth^nivel; linear = base + step * nivel",
+  "oneOf": [
+    { "type": "object", "additionalProperties": false, "required": ["kind", "base", "growth"],
+      "properties": { "kind": { "const": "exponential" }, "base": { "type": "number", "minimum": 0 }, "growth": { "type": "number", "minimum": 1 } } },
+    { "type": "object", "additionalProperties": false, "required": ["kind", "base", "step"],
+      "properties": { "kind": { "const": "linear" }, "base": { "type": "number" }, "step": { "type": "number" } } }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "player",
+  "asset_id": "player",
+  "stats": { "hp": 100, "speed": 120, "run_multiplier": 1.6, "sneak_multiplier": 0.5, "sneak_aggro_multiplier": 0.5, "radius": 0.3 },
+  "dodge": { "duration": 0.25, "cooldown": 0.8, "distance": 2.5 },
+  "attacks": {
+    "light": { "damage": 10, "type": "physical", "range": 1.4, "arc_degrees": 100, "windup": 0.08, "cooldown": 0.35 },
+    "heavy": { "damage": 26, "type": "physical", "range": 1.7, "arc_degrees": 160, "windup": 0.3, "cooldown": 1.0 }
+  }
+}

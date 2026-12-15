@@ -1,0 +1,34 @@
+import type { GameData } from "./types.ts";
+
+/**
+ * Monta GameData a partir de um mapa caminho -> JSON (ex.: "/data/balance.json").
+ * Usado pelo Vite (import.meta.glob) e por testes/ferramentas em Node.
+ */
+export function buildGameData(files: Record<string, any>): GameData {
+  const norm: Record<string, any> = {};
+  for (const [p, v] of Object.entries(files)) norm[p.replace(/^.*?\/data\//, "data/")] = v;
+  const inDir = (dir: string) => Object.entries(norm).filter(([p]) => p.startsWith(dir + "/")).map(([, v]) => v);
+
+  const byId = <T extends { id: string }>(list: T[]) => Object.fromEntries(list.map((x) => [x.id, x]));
+  const text: Record<string, string> = {};
+  for (const f of inDir("data/text/pt-BR")) Object.assign(text, f);
+
+  return {
+    balance: norm["data/balance.json"],
+    player: norm["data/player.json"],
+    upgrades: norm["data/upgrades.json"].upgrades,
+    assets: byId(norm["data/assets.json"].assets),
+    enemies: byId(inDir("data/enemies")),
+    maps: byId(inDir("data/maps")),
+    input: norm["data/input.json"],
+    text,
+  };
+}
+
+/** Texto por chave, com placeholders {nome}. */
+export function makeT(data: { text: Record<string, string> }) {
+  return (key: string, params: Record<string, string | number> = {}): string => {
+    const raw = data.text[key] ?? key;
+    return raw.replace(/\{(\w+)\}/g, (_, k) => (k in params ? String(params[k]) : `{${k}}`));
+  };
+}

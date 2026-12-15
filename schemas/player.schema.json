@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Personagem do jogador (base; raca e customizacao entram em fases futuras)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "asset_id", "stats", "dodge", "attacks"],
+  "properties": {
+    "id": { "const": "player" },
+    "asset_id": { "type": "string", "x-ref": "assets" },
+    "stats": {
+      "type": "object", "additionalProperties": false,
+      "required": ["hp", "speed", "run_multiplier", "sneak_multiplier", "sneak_aggro_multiplier", "radius"],
+      "properties": {
+        "hp": { "type": "number", "exclusiveMinimum": 0 },
+        "speed": { "type": "number", "exclusiveMinimum": 0 },
+        "run_multiplier": { "type": "number", "minimum": 1 },
+        "sneak_multiplier": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "sneak_aggro_multiplier": { "description": "Multiplica o raio de aggro dos inimigos.", "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "radius": { "description": "Em tiles.", "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "dodge": {
+      "type": "object", "additionalProperties": false, "required": ["duration", "cooldown", "distance"],
+      "properties": {
+        "duration": { "description": "Segundos de esquiva (invulneravel).", "type": "number", "exclusiveMinimum": 0 },
+        "cooldown": { "type": "number", "minimum": 0 },
+        "distance": { "description": "Em tiles.", "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "resistance_points": { "type": "object", "additionalProperties": { "type": "integer" } },
+    "attacks": {
+      "type": "object", "additionalProperties": false, "required": ["light", "heavy"],
+      "properties": { "light": { "$ref": "#/definitions/attack" }, "heavy": { "$ref": "#/definitions/attack" } }
+    }
+  },
+  "definitions": {
+    "attack": {
+      "type": "object", "additionalProperties": false,
+      "required": ["damage", "type", "range", "arc_degrees", "windup", "cooldown"],
+      "properties": {
+        "damage": { "type": "number", "minimum": 0 },
+        "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "range": { "description": "Em tiles.", "type": "number", "exclusiveMinimum": 0 },
+        "arc_degrees": { "type": "number", "exclusiveMinimum": 0, "maximum": 360 },
+        "windup": { "description": "Segundos ate o golpe acertar.", "type": "number", "minimum": 0 },
+        "cooldown": { "description": "Segundos ate poder atacar de novo (contados desde o inicio).", "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}
