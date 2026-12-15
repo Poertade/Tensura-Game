@@ -25,7 +25,7 @@ function screenDir(angle: number): Dir {
   return "w";
 }
 
-interface View { c: Container; sprite: Sprite | null; asset: AssetDef; label?: Text; ring?: { sprite: Sprite | null; id: string }; icon?: { sprite: Sprite | null; id: string }; layers?: { sprite: Sprite | null; asset: AssetDef; node: Container }[] }
+interface View { c: Container; sprite: Sprite | null; asset: AssetDef; label?: Text; ring?: { sprite: Sprite | null; id: string }; icon?: { sprite: Sprite | null; id: string }; job?: { sprite: Sprite | null; id: string }; layers?: { sprite: Sprite | null; asset: AssetDef; node: Container }[] }
 interface ChunkView { floor: Container; items: Container[] }
 interface Floating { text: Text; life: number; vy: number }
 
@@ -253,10 +253,11 @@ export class Renderer {
   }
 
   /** Sprite auxiliar (anel de postura, icone) dentro da vista; troca de asset quando muda. O anel fica atras do corpo. */
-  private decal(v: View, slot: "ring" | "icon", assetId: string, x: number, y: number): void {
+  private decal(v: View, slot: "ring" | "icon" | "job", assetId: string | null, x: number, y: number): void {
     const cur = v[slot];
-    if (cur?.id === assetId) return;
+    if ((cur?.id ?? null) === assetId) return;
     cur?.sprite?.destroy();
+    if (assetId === null) { v[slot] = undefined; return; }
     const asset = gameData.assets[assetId], sprite = this.makeSprite(asset);
     if (sprite) { sprite.position.set(x, y); v.c.addChildAt(sprite, slot === "ring" ? 1 : v.c.children.length); }
     v[slot] = { sprite, id: assetId };
@@ -287,6 +288,7 @@ export class Renderer {
       const attacking = f.state === "chase" || f.state === "windup" || f.focus !== null;
       this.decal(v, "ring", ringId[f.stance], 0, 0);
       this.decal(v, "icon", attacking ? "icon_stance_attack" : iconId[f.stance], 0, -h / sc - 34);
+      this.decal(v, "job", jd ? jd.icon_asset_id : null, 16, -h / sc - 34);
       if (sel) g.ellipse(sp.x, sp.y, TILE_W * 0.4, TILE_H * 0.4).stroke({ color: 0xffffff, width: 3, alpha: 0.9 });
       g.rect(sp.x - 18, sp.y - h - 6, 36, 5).fill(0x000000);
       g.rect(sp.x - 17, sp.y - h - 5, 34 * Math.max(0, f.hp / def.stats.hp), 3).fill(0x57c7ff);

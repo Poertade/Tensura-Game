@@ -1555,7 +1555,60 @@
         "x": 0.5,
         "y": 0.8
       },
-      "placeholder_color": "#8a6a3a"
+      "placeholder_color": "#8a6a3a",
+      "file": "vila/construcoes/chest.png"
+    },
+    {
+      "id": "icon_job_lumberjack",
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#9be7ff",
+      "file": "vila/icones/job_lumberjack.png"
+    },
+    {
+      "id": "icon_job_miner",
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#9be7ff",
+      "file": "vila/icones/job_miner.png"
+    },
+    {
+      "id": "icon_job_artisan",
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#9be7ff",
+      "file": "vila/icones/job_artisan.png"
+    },
+    {
+      "id": "icon_job_healer",
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#9be7ff",
+      "file": "vila/icones/job_healer.png"
     }
   ]
 }

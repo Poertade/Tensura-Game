@@ -128,7 +128,7 @@ export interface BuildingDef {
   cost: ItemStack[]; provides_station?: string; housing?: { capacity: number }; blocks_movement: boolean; storage?: boolean;
 }
 export interface JobDef {
-  id: string; name_key: string; description_key: string; kind: "gather" | "craft" | "heal";
+  id: string; name_key: string; description_key: string; icon_asset_id: string; kind: "gather" | "craft" | "heal";
   tool?: "axe" | "pickaxe"; radius?: number; work_seconds?: number; power?: number; carry_capacity?: number; recipe_ids?: string[]; heal_per_second?: number;
 }
 export interface RecipeDef { id: string; station: string; inputs: ItemStack[]; output: ItemStack }

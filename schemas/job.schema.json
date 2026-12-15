@@ -7,7 +7,8 @@
     "id",
     "name_key",
     "description_key",
-    "kind"
+    "kind",
+    "icon_asset_id"
   ],
   "properties": {
     "id": {
@@ -70,6 +71,10 @@
       "description": "heal: PV por segundo.",
       "type": "number",
       "exclusiveMinimum": 0
+    },
+    "icon_asset_id": {
+      "type": "string",
+      "x-ref": "assets"
     }
   },
   "allOf": [
