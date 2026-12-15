@@ -41,3 +41,10 @@
 3. **Eventos por região** (bando de goblins atacando a estrada, mascate ambulante, tempestade no planalto).
 4. **Bioma de pântano e cavernas** (nova região por dado: `ground`, `features`, recursos e inimigos).
 5. **Viagem rápida** entre pontos de fogueira que o jogador constrói (nova construção) e a porta da cidade.
+
+## Marco: salvar e mapa (Fase 7)
+1. **Marcadores no mapa:** o jogador fixa pontos (casa, recurso raro) com nome, salvos no save.
+2. **Mundo persistente opcional:** guardar inimigos mortos e recursos coletados (hoje voltam ao carregar).
+3. **Saves na nuvem entre amigos:** exportar/importar por link curto em vez de arquivo.
+4. **Prévia do save:** miniatura do mapa explorado em cada slot.
+5. **Migração de versão de save:** funções `v1→v2` para não perder saves quando os dados mudarem muito.

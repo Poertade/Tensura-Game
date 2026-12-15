@@ -12,6 +12,13 @@ import { followerName } from "./sim/followers.ts";
 import { regionAt } from "./sim/worldgen.ts";
 import { customize } from "./ui/customize.ts";
 import { pickRace } from "./ui/raceSelect.ts";
+import { showTitle } from "./ui/title.ts";
+import { PauseMenu } from "./ui/menu.ts";
+import { MapUi } from "./ui/map.ts";
+import { loadSlot, writeSlot } from "./ui/saves.ts";
+import type { GameState } from "./sim/types.ts";
+
+const PENDING_LOAD = "tensura.load";
 
 const STEP = 1 / 60;
 
@@ -20,8 +27,15 @@ async function main(): Promise<void> {
   const renderer = new Renderer();
   await renderer.init();
   const input = new Input(gameData, renderer.app.canvas);
-  const raceId = await pickRace();
-  const state = createState(gameData, raceId, await customize(raceId));
+  // Carregar durante o jogo recarrega a pagina com o slot pendente (o renderer nao precisa trocar de estado).
+  const pending = sessionStorage.getItem(PENDING_LOAD);
+  sessionStorage.removeItem(PENDING_LOAD);
+  let loaded: GameState | null = null;
+  if (pending) { try { loaded = loadSlot(pending); } catch { /* cai na tela inicial */ } }
+  if (!loaded && !new URLSearchParams(location.search).get("race")) loaded = await showTitle();
+  let state: GameState;
+  if (loaded) state = loaded;
+  else { const raceId = await pickRace(); state = createState(gameData, raceId, await customize(raceId)); }
   const hud = new Hud(() => state);
   const village = new VillageUi(() => state);
   const naming = new NamingUi(() => state, (r) => {
@@ -30,14 +44,31 @@ async function main(): Promise<void> {
   });
   const dialogue = new DialogueUi(() => state, (uid) => naming.start({ kind: "npc", uid }));
   const followers = new FollowersUi(() => state, { busy: () => dialogue.isOpen || naming.isOpen, dialogue: (uid) => dialogue.start(uid), naming: (ref) => naming.start(ref) });
-  if (import.meta.env.DEV) (window as any).__tensura = { state }; // ganchos para testes no navegador
-  let acc = 0, lastRegion = "";
+  const menu = new PauseMenu(() => state, {
+    load: (slot) => { sessionStorage.setItem(PENDING_LOAD, slot); location.reload(); },
+    toTitle: () => { writeSlot("auto", state); location.reload(); },
+  });
+  const mapUi = new MapUi(() => state);
+  if (import.meta.env.DEV) (window as any).__tensura = { get state() { return state; } }; // ganchos para testes no navegador
+  let acc = 0, lastRegion = "", saveTimer = 0, escModal = false;
+  const autosave = () => { saveTimer = 0; if (!writeSlot("auto", state)) followers.toast(t("ui.menu.save_failed")); };
+  addEventListener("pagehide", () => writeSlot("auto", state));
+  addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") writeSlot("auto", state); });
+  // Esc que fechou um dialogo/nomeacao nao deve abrir o menu no mesmo quadro.
+  addEventListener("keydown", (e) => { if (e.code === "Escape") escModal = dialogue.isOpen || naming.isOpen; }, true);
 
   renderer.app.ticker.add((tk) => {
     const frame = Math.min(0.1, tk.deltaMS / 1000);
     acc += frame;
     while (acc >= STEP) {
-      if (dialogue.isOpen || naming.isOpen) { input.read(renderer.screenToWorld(input.mouseX, input.mouseY)); acc = 0; break; } // jogo pausado
+      if (input.peek("menu")) {
+        if (mapUi.fullOpen) mapUi.closeFull();
+        else if (menu.isOpen) menu.close();
+        else if (!escModal && !dialogue.isOpen && !naming.isOpen && village.selected === null) menu.open();
+        escModal = false;
+      }
+      if (input.peek("world_map") && !menu.isOpen && !dialogue.isOpen && !naming.isOpen) mapUi.toggleFull();
+      if (dialogue.isOpen || naming.isOpen || menu.isOpen || mapUi.fullOpen) { input.read(renderer.screenToWorld(input.mouseX, input.mouseY)); acc = 0; break; } // jogo pausado
       if (input.peek("toggle_skills")) hud.toggleSkills();
       if (input.peek("followers_menu")) followers.toggle();
       if (input.peek("interact")) followers.interact();
@@ -68,7 +99,9 @@ async function main(): Promise<void> {
     }, village.ghostAt(aimNow.x, aimNow.y), { selected: followers.selected });
     const region = regionAt(gameData.maps[gameData.balance.start_map], state.player.x, state.player.y);
     if (region && region.id !== lastRegion) { if (lastRegion) followers.toast(t("ui.region.enter", { name: t(region.name_key) })); lastRegion = region.id; }
+    if (!menu.isOpen && (saveTimer += frame) >= gameData.balance.save.autosave_seconds) autosave();
     hud.update();
+    mapUi.update();
     village.update();
     followers.update();
   });

@@ -48,6 +48,13 @@
   },
   "world": {
     "active_radius": 26,
-    "load_chunks_per_frame": 4
+    "load_chunks_per_frame": 4,
+    "map_cell": 4,
+    "reveal_radius": 14,
+    "minimap_radius": 24
+  },
+  "save": {
+    "autosave_seconds": 30,
+    "slots": 3
   }
 }

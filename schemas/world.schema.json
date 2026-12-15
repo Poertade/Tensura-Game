@@ -113,6 +113,11 @@
           "tall": {
             "type": "boolean",
             "description": "Sprite mais alto que o tile (bloco de rocha): ordenado por profundidade, bloqueia a vista atras."
+          },
+          "map_color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "Cor do tile no minimapa."
           }
         }
       }

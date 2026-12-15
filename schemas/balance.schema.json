@@ -18,7 +18,8 @@
     "gather",
     "naming",
     "followers",
-    "world"
+    "world",
+    "save"
   ],
   "properties": {
     "resistance_base": {
@@ -257,7 +258,10 @@
       "additionalProperties": false,
       "required": [
         "active_radius",
-        "load_chunks_per_frame"
+        "load_chunks_per_frame",
+        "map_cell",
+        "reveal_radius",
+        "minimap_radius"
       ],
       "properties": {
         "active_radius": {
@@ -268,6 +272,40 @@
         "load_chunks_per_frame": {
           "type": "integer",
           "minimum": 1
+        },
+        "map_cell": {
+          "description": "Lado (tiles) de cada celula da nevoa de exploracao.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "reveal_radius": {
+          "description": "Raio (tiles) revelado ao redor do jogador.",
+          "type": "number",
+          "minimum": 1
+        },
+        "minimap_radius": {
+          "description": "Raio (tiles) mostrado no minimapa.",
+          "type": "number",
+          "minimum": 4
+        }
+      }
+    },
+    "save": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "autosave_seconds",
+        "slots"
+      ],
+      "properties": {
+        "autosave_seconds": {
+          "type": "number",
+          "minimum": 5
+        },
+        "slots": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
         }
       }
     }

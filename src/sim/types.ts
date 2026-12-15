@@ -82,5 +82,7 @@ export interface GameState {
   permLoss: { mp: number; ap: number };
   /** Tiles bloqueados por construcoes e nos solidos (chave "tx,ty"). */
   blocked: Set<string>;
+  /** Nevoa do mapa: 1 = celula (balance.world.map_cell tiles) ja explorada. */
+  explored: Uint8Array;
   events: SimEvent[];
 }

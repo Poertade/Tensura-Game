@@ -11,7 +11,8 @@ export interface Balance {
   hotbar_slots: number; default_race: string;
   naming: { cost_multiplier: Record<NamingKind, number>; permanent_loss_chance: Record<NamingKind, number>; permanent_loss_fraction: number; default_hp_threshold: number };
   followers: { max: number; interact_range: number; follow_distance: number; leash: number; engage_radius: number; hold_radius: number; regen_fraction: number; home_regen_multiplier: number; revive_seconds: number; revive_hp_fraction: number; focus_range: number; select_range: number };
-  world: { active_radius: number; load_chunks_per_frame: number };
+  world: { active_radius: number; load_chunks_per_frame: number; map_cell: number; reveal_radius: number; minimap_radius: number };
+  save: { autosave_seconds: number; slots: number };
   station_radius: number; build_range: number; gather: { bare_hand_power: number; heavy_multiplier: number }; player_respawn_seconds: number; start_map: string;
 }
 export interface PlayerDef {
@@ -56,7 +57,7 @@ export interface AssetDef {
 }
 export interface MapDef {
   id: string; chunk_size: number;
-  tile_types: Record<string, { asset_id: string; variant_asset_ids?: string[]; walkable: boolean; layers?: number; tall?: boolean; decorations?: { asset_ids: string[]; min: number; max: number }[] }>;
+  tile_types: Record<string, { asset_id: string; variant_asset_ids?: string[]; walkable: boolean; layers?: number; tall?: boolean; map_color?: string; decorations?: { asset_ids: string[]; min: number; max: number }[] }>;
   legend: Record<string, string>;
   chunks: { cx: number; cy: number; rows: string[] }[];
   resource_nodes: { resource_id: string; x: number; y: number }[];

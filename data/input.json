@@ -95,6 +95,12 @@
     ],
     "followers_menu": [
       "KeyP"
+    ],
+    "menu": [
+      "Escape"
+    ],
+    "world_map": [
+      "KeyM"
     ]
   }
 }
