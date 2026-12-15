@@ -3,6 +3,7 @@ import type { Appearance, Block, GameData, MapDef, SkillDef, StatId } from "../d
 import { curveAt, resistanceMultiplier } from "./numbers.ts";
 import type { Enemy, GameState, InputState } from "./types.ts";
 import { moveWithCollision } from "./world.ts";
+import { newExplored, revealAround } from "./explore.ts";
 import { hitNode, spawnNodes, tickNodes } from "./village.ts";
 import { damageFollower, resetFollowers, spawnNpcs, stepFollowers, unitDef } from "./followers.ts";
 
@@ -106,13 +107,14 @@ export function createState(
     enemies: [], respawn: [], ep: new Decimal(0), epTotal: new Decimal(0), levels, events: [],
     learned: [], hotbar: Array(data.balance.hotbar_slots).fill(null), cooldowns: {}, warnings: [],
     inventory: {}, toolWear: {}, nodes: [], buildings: [], blocked: new Set(),
-    npcs: [], followers: [], permLoss: { mp: 0, ap: 0 },
+    npcs: [], followers: [], permLoss: { mp: 0, ap: 0 }, explored: newExplored(map, data.balance.world.map_cell),
   };
   spawnEnemies(state, data);
   for (const b of map.buildings ?? []) state.buildings.push({ uid: state.nextUid++, buildingId: b.building_id, tx: b.tx, ty: b.ty, fixed: true });
   spawnNodes(state, data, map);
   spawnNpcs(state, data, map);
   for (const id of data.races[raceId].starting_skills) grantSkill(state, data, id);
+  revealAround(state, data, map);
   return state;
 }
 
@@ -407,6 +409,7 @@ export function step(state: GameState, input: InputState, dt: number, data: Game
     return;
   }
 
+  revealAround(state, data, map);
   const ps = data.player.stats;
   p.mp = Math.min(p.maxMp, p.mp + ps.mp_regen * dt);
   p.ap = Math.min(p.maxAp, p.ap + ps.ap_regen * dt);

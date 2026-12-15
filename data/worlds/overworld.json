@@ -35,7 +35,8 @@
           "min": 0,
           "max": 1
         }
-      ]
+      ],
+      "map_color": "#3f6b3a"
     },
     "forest_floor": {
       "asset_id": "tile_forest_1",
@@ -65,7 +66,8 @@
           "min": 0,
           "max": 2
         }
-      ]
+      ],
+      "map_color": "#25402a"
     },
     "gravel": {
       "asset_id": "tile_gravel_1",
@@ -77,7 +79,8 @@
         "tile_gravel_5",
         "tile_gravel_6"
       ],
-      "walkable": true
+      "walkable": true,
+      "map_color": "#6b5f56"
     },
     "rock": {
       "asset_id": "tile_rock_1",
@@ -86,7 +89,8 @@
         "tile_rock_2"
       ],
       "walkable": false,
-      "layers": 2
+      "layers": 2,
+      "map_color": "#7a7a85"
     },
     "water_shallow": {
       "asset_id": "tile_water_shallow_1",
@@ -96,7 +100,8 @@
         "tile_water_shallow_3",
         "tile_water_shallow_4"
       ],
-      "walkable": true
+      "walkable": true,
+      "map_color": "#3b6a8a"
     },
     "water_deep": {
       "asset_id": "tile_water_deep_1",
@@ -106,7 +111,8 @@
         "tile_water_deep_3",
         "tile_water_deep_4"
       ],
-      "walkable": false
+      "walkable": false,
+      "map_color": "#1f3350"
     },
     "road": {
       "asset_id": "tile_road_1",
@@ -115,7 +121,8 @@
         "tile_road_2",
         "tile_road_3"
       ],
-      "walkable": true
+      "walkable": true,
+      "map_color": "#8c7a5e"
     },
     "plaza": {
       "asset_id": "tile_plaza_1",
@@ -123,7 +130,8 @@
       "variant_asset_ids": [
         "tile_plaza_1",
         "tile_plaza_2"
-      ]
+      ],
+      "map_color": "#9a96a3"
     },
     "rock_block": {
       "asset_id": "tile_rock_block_1",
@@ -134,7 +142,8 @@
         "tile_rock_block_4"
       ],
       "walkable": false,
-      "tall": true
+      "tall": true,
+      "map_color": "#8a8a96"
     }
   },
   "legend": {

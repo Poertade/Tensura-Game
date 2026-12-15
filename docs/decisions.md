@@ -81,3 +81,10 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - Floresta, rocha e água: opções 1 e 2 aprovadas como variações (`tile_forest_*`, `tile_gravel_*`, `tile_water_*`, `tile_rock_block_*`). Cidade (estrada, praça, lampiões, barris, caixas, placa): opção 1. Odo e Sela: ambos os esboços como variantes (sprite + retrato).
 - Nova flag `tall` em tipos de tile (bloco alto, desenhado na camada de entidades com ordenação por profundidade) e tipo `rock_block` (não caminhável) nas regiões; a muralha da cidade segue usando `rock`.
 - Limitações da arte: transições entre terrenos só em borda reta; blocos altos ainda não ficam translúcidos ao ocultar o jogador.
+
+## 2026-12-15 (Fase 7: salvar jogo + mapa)
+- Save no `localStorage` (`tensura.save.auto|1|2|3`), envelope `{savedAt, save}`; `src/sim/save.ts` (serializa/desserializa, puro e testado) e `src/ui/saves.ts` (armazenamento). Autosave a cada `balance.save.autosave_seconds` (30 s), ao fechar/ocultar a aba e ao "Voltar ao início". Exportar/importar = arquivo JSON do envelope.
+- O save guarda: raça/aparência, EP, níveis, skills/barra, inventário/desgaste, construções do jogador, NPCs, subordinados (focos/alvos zerados), perdas permanentes, posição, vida/recursos e névoa. Inimigos e recursos coletados voltam ao estado inicial (decisão do usuário: "tudo do estado", sem mundo persistente). Ids desconhecidos são descartados ao carregar (compatível com mudanças de dados).
+- Carregar dentro do jogo grava `sessionStorage.tensura.load` e recarrega a página (evita trocar o estado vivo do renderer). `?race=<id>` continua pulando a tela inicial (desenvolvimento).
+- Menu de pausa (Esc; pausa a simulação). Esc cancela a construção primeiro e fecha diálogo/nomeação sem abrir o menu.
+- Névoa: grade de células de `balance.world.map_cell` (4 tiles) revelada num raio `reveal_radius` (14) em `GameState.explored`. Minimapa (canto) e mapa do mundo (M, pausa o jogo) girados 45° como a câmera; cor do tile vem de `map_color` nos tipos de tile (dados).
