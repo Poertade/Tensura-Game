@@ -96,7 +96,9 @@ export class Renderer {
 
   private nodeView(n: GameState["nodes"][number]): View {
     const def = gameData.resources[n.resourceId], key = `n${n.uid}`;
-    const asset = gameData.assets[n.respawn > 0 && def.depleted_asset_id ? def.depleted_asset_id : def.asset_id];
+    const variant = def.variants?.[n.uid % def.variants.length];
+    const depleted = n.respawn > 0;
+    const asset = gameData.assets[depleted ? (variant?.depleted_asset_id ?? def.depleted_asset_id ?? def.asset_id) : (variant?.asset_id ?? def.asset_id)];
     let v = this.views.get(key);
     if (v && v.asset !== asset) { v.c.destroy({ children: true }); this.views.delete(key); v = undefined; }
     if (!v) {

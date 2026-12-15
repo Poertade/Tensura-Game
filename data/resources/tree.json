@@ -12,5 +12,16 @@
     }
   ],
   "respawn_seconds": 120,
-  "blocks_movement": true
+  "blocks_movement": true,
+  "depleted_asset_id": "tree_stump",
+  "variants": [
+    {
+      "asset_id": "tree",
+      "depleted_asset_id": "tree_stump"
+    },
+    {
+      "asset_id": "tree_b",
+      "depleted_asset_id": "tree_stump_b"
+    }
+  ]
 }

@@ -12,5 +12,13 @@
     }
   ],
   "respawn_seconds": 40,
-  "blocks_movement": false
+  "blocks_movement": false,
+  "variants": [
+    {
+      "asset_id": "loose_stones"
+    },
+    {
+      "asset_id": "loose_stones_b"
+    }
+  ]
 }

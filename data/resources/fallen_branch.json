@@ -12,5 +12,13 @@
     }
   ],
   "respawn_seconds": 40,
-  "blocks_movement": false
+  "blocks_movement": false,
+  "variants": [
+    {
+      "asset_id": "fallen_branch"
+    },
+    {
+      "asset_id": "fallen_branch_b"
+    }
+  ]
 }
