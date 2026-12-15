@@ -7,7 +7,7 @@ import { BTN_CSS, PANEL_CSS, el, hud, setEnabled } from "./dom.ts";
 /** Janela de dialogo em arvore (data/dialogues). O jogo pausa enquanto ela esta aberta. */
 export class DialogueUi {
   private box = el("div", `${PANEL_CSS};left:50%;bottom:90px;transform:translateX(-50%);width:560px;display:none;font-size:14px`, hud());
-  private npcUid = 0; private npcId = ""; private node = "";
+  private variant = 0; private npcUid = 0; private npcId = ""; private node = "";
   isOpen = false;
 
   /** onAgreed: chamado ao fechar quando o NPC sem nome aceitou servir (abre a nomeacao). */
@@ -18,7 +18,7 @@ export class DialogueUi {
   start(npcUid: number): void {
     const n = this.state().npcs.find((x) => x.uid === npcUid);
     if (!n) return;
-    this.npcUid = npcUid; this.npcId = n.npcId;
+    this.npcUid = npcUid; this.npcId = n.npcId; this.variant = n.variant;
     this.node = gameData.dialogues[gameData.npcs[n.npcId].dialogue_id].start;
     this.isOpen = true; this.box.style.display = "block"; this.render();
   }
@@ -33,7 +33,8 @@ export class DialogueUi {
     const npc = gameData.npcs[this.npcId], dlg = gameData.dialogues[npc.dialogue_id], node = dlg.nodes[this.node];
     this.box.replaceChildren();
     const head = el("div", "display:flex;gap:12px;align-items:flex-start", this.box);
-    const asset = npc.portrait_asset_id ? gameData.assets[npc.portrait_asset_id] : undefined;
+    const pid = npc.variants?.[this.variant]?.portrait_asset_id ?? npc.portrait_asset_id;
+    const asset = pid ? gameData.assets[pid] : undefined;
     const url = asset?.file ? urlOf(asset.file) : undefined;
     if (url) { const img = el("img", "width:72px;height:72px;image-rendering:pixelated;border-radius:8px", head) as HTMLImageElement; img.src = url; }
     else el("div", `width:72px;height:72px;flex:none;border-radius:8px;background:${asset?.placeholder_color ?? "#555"}`, head);

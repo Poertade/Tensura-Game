@@ -1,6 +1,6 @@
 import { Application, Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
 import { gameData, t } from "../data/loader.ts";
-import { followerName, unitDef } from "../sim/followers.ts";
+import { followerName, unitAssetId, unitDef } from "../sim/followers.ts";
 import type { AssetDef } from "../data/types.ts";
 import type { GameState, SimEvent } from "../sim/types.ts";
 import type { Ghost } from "../ui/village.ts";
@@ -25,7 +25,7 @@ function screenDir(angle: number): Dir {
   return "w";
 }
 
-interface View { c: Container; sprite: Sprite | null; asset: AssetDef; label?: Text; layers?: { sprite: Sprite | null; asset: AssetDef; node: Container }[] }
+interface View { c: Container; sprite: Sprite | null; asset: AssetDef; label?: Text; ring?: { sprite: Sprite | null; id: string }; icon?: { sprite: Sprite | null; id: string }; layers?: { sprite: Sprite | null; asset: AssetDef; node: Container }[] }
 interface Floating { text: Text; life: number; vy: number }
 
 export class Renderer {
@@ -217,19 +217,30 @@ export class Renderer {
     v.label.position.set(0, y);
   }
 
+  /** Sprite auxiliar (anel de postura, icone) dentro da vista; troca de asset quando muda. O anel fica atras do corpo. */
+  private decal(v: View, slot: "ring" | "icon", assetId: string, x: number, y: number): void {
+    const cur = v[slot];
+    if (cur?.id === assetId) return;
+    cur?.sprite?.destroy();
+    const asset = gameData.assets[assetId], sprite = this.makeSprite(asset);
+    if (sprite) { sprite.position.set(x, y); v.c.addChildAt(sprite, slot === "ring" ? 1 : v.c.children.length); }
+    v[slot] = { sprite, id: assetId };
+  }
+
   /** NPCs e subordinados: sprite, rotulo, anel de postura, barra de PV, selecao e ordens. */
   private units(state: GameState, g: Graphics, alive: Set<string>, ui: { selected: Set<number> }): void {
     for (const n of state.npcs) {
-      const def = gameData.npcs[n.npcId], asset = gameData.assets[def.asset_id], key = `m${n.uid}`; alive.add(key);
+      const def = gameData.npcs[n.npcId], asset = gameData.assets[unitAssetId(def, n.variant)], key = `m${n.uid}`; alive.add(key);
       const v = this.view(key, asset) as View & { label?: Text };
       const sp = toScreen(n.x, n.y), h = asset.size.h * asset.anchor.y * (def.scale ?? 1);
       v.c.position.set(sp.x, sp.y); v.c.zIndex = n.x + n.y; v.c.scale.set(def.scale ?? 1);
       this.label(v, t(def.name_key), -h - 4);
       if (!n.agreed || def.named) g.poly([sp.x, sp.y - h - 36, sp.x + 6, sp.y - h - 26, sp.x, sp.y - h - 16, sp.x - 6, sp.y - h - 26]).fill(0xffd35f);
     }
-    const ringCol = { follow: 0x5fd4ff, hold: 0xffd35f, home: 0x8be28b };
+    const ringId = { follow: "mark_ally", hold: "mark_neutral", home: "mark_ally" };
+    const iconId = { follow: "icon_stance_follow", hold: "icon_stance_hold", home: "icon_stance_hold" };
     for (const f of state.followers) {
-      const def = unitDef(gameData, f.defId), asset = gameData.assets[def.asset_id], key = `f${f.uid}`; alive.add(key);
+      const def = unitDef(gameData, f.defId), asset = gameData.assets[unitAssetId(def, f.variant)], key = `f${f.uid}`; alive.add(key);
       const v = this.view(key, asset) as View & { label?: Text };
       const sp = toScreen(f.x, f.y), sc = def.scale ?? 1, h = asset.size.h * asset.anchor.y * sc;
       if (v.sprite && asset.directions) v.sprite.texture = this.texFor(asset, screenDir(f.facing))!;
@@ -237,7 +248,10 @@ export class Renderer {
       v.c.alpha = f.state === "down" ? 0.3 : 1; v.c.tint = f.state === "windup" ? 0xffd0a0 : 0xffffff;
       this.label(v, followerName(f, t, gameData), -h - 14);
       const sel = ui.selected.has(f.uid);
-      g.ellipse(sp.x, sp.y, TILE_W * 0.36, TILE_H * 0.36).stroke({ color: sel ? 0xffffff : ringCol[f.stance], width: sel ? 3 : 2, alpha: 0.9 });
+      const attacking = f.state === "chase" || f.state === "windup" || f.focus !== null;
+      this.decal(v, "ring", ringId[f.stance], 0, 0);
+      this.decal(v, "icon", attacking ? "icon_stance_attack" : iconId[f.stance], 0, -h / sc - 34);
+      if (sel) g.ellipse(sp.x, sp.y, TILE_W * 0.4, TILE_H * 0.4).stroke({ color: 0xffffff, width: 3, alpha: 0.9 });
       g.rect(sp.x - 18, sp.y - h - 6, 36, 5).fill(0x000000);
       g.rect(sp.x - 17, sp.y - h - 5, 34 * Math.max(0, f.hp / def.stats.hp), 3).fill(0x57c7ff);
       if (sel && f.stance === "hold") {

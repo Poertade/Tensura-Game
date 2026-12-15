@@ -50,7 +50,7 @@ export interface Enemy {
 
 export type Stance = "follow" | "hold" | "home";
 export interface Follower {
-  uid: number; defId: string; name: string | null; nameKey: string | null;
+  variant: number; uid: number; defId: string; name: string | null; nameKey: string | null;
   x: number; y: number; hp: number; facing: number;
   stance: Stance; anchorX: number; anchorY: number;
   /** Inimigo marcado como alvo prioritario (ordem de foco). */
@@ -59,7 +59,7 @@ export interface Follower {
   /** uid do inimigo atacado. */
   target: number; timer: number; cooldown: number;
 }
-export interface Npc { uid: number; npcId: string; x: number; y: number; facing: number; agreed: boolean }
+export interface Npc { variant: number; uid: number; npcId: string; x: number; y: number; facing: number; agreed: boolean }
 
 export interface ResourceNode { uid: number; resourceId: string; x: number; y: number; hp: number; respawn: number; cycle: number }
 export interface Building { uid: number; buildingId: string; tx: number; ty: number }

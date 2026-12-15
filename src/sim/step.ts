@@ -110,7 +110,7 @@ export function createState(
   };
   spawnEnemies(state, data);
   spawnNodes(state, data, map);
-  spawnNpcs(state, map);
+  spawnNpcs(state, data, map);
   for (const id of data.races[raceId].starting_skills) grantSkill(state, data, id);
   return state;
 }
