@@ -3,6 +3,7 @@ import { homePoint, unitDef } from "./followers.ts";
 import { breakNode } from "./village.ts";
 import type { Building, Follower, GameState, WorkState } from "./types.ts";
 import { findPath } from "./path.ts";
+import { timeOfDay } from "./time.ts";
 import { moveWithCollision } from "./world.ts";
 
 const dist = (ax: number, ay: number, bx: number, by: number) => Math.hypot(ax - bx, ay - by);
@@ -80,6 +81,11 @@ export function stepWorker(s: GameState, data: GameData, f: Follower, dt: number
 
   if (job.kind === "heal") { heal(s, data, f, job, dt); w.status = "ok"; return false; }
 
+  if (timeOfDay(s, data).isNight) { // noite: o morador recolhe (volta ao comportamento de postura, "em casa")
+    if (w.phase === "crafting" && w.recipe) for (const i of data.recipes[w.recipe].inputs) storageAdd(s, i.item_id, i.count);
+    w.phase = "idle"; w.target = 0; w.status = "night";
+    return false;
+  }
   if (s.enemies.some((e) => e.state !== "dead" && dist(e.x, e.y, f.x, f.y) <= data.balance.jobs.danger_radius)) {
     if (w.phase === "crafting" && w.recipe) for (const i of data.recipes[w.recipe].inputs) storageAdd(s, i.item_id, i.count); // devolve o material
     w.phase = "idle"; w.target = 0; w.status = "danger";

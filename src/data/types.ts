@@ -13,6 +13,8 @@ export interface Balance {
   followers: { max: number; interact_range: number; follow_distance: number; leash: number; engage_radius: number; hold_radius: number; regen_fraction: number; home_regen_multiplier: number; revive_seconds: number; revive_hp_fraction: number; focus_range: number; select_range: number };
   world: { active_radius: number; load_chunks_per_frame: number; map_cell: number; reveal_radius: number; minimap_radius: number };
   save: { autosave_seconds: number; slots: number };
+  time: { day_seconds: number; start_fraction: number };
+  events: { max_active: number };
   jobs: { danger_radius: number; arrive_margin: number; player_range: number };
   station_radius: number; build_range: number; gather: { bare_hand_power: number; heavy_multiplier: number }; player_respawn_seconds: number; start_map: string;
 }
@@ -131,12 +133,18 @@ export interface JobDef {
   id: string; name_key: string; description_key: string; icon_asset_id: string; kind: "gather" | "craft" | "heal";
   tool?: "axe" | "pickaxe"; radius?: number; work_seconds?: number; power?: number; carry_capacity?: number; recipe_ids?: string[]; heal_per_second?: number;
 }
+export interface DayCycleDef { night: { start: number; end: number }; tint: { at: number; color: string }[] }
+export interface EventDef {
+  id: string; announce_key: string; when: "night" | "day" | "any"; regions?: string[]; interval_seconds: number; chance: number;
+  min_night?: number; scale_per_night?: number; max_scale?: number; target: "village" | "player"; spawn_distance: { min: number; max: number };
+  groups: { enemy_id: string; min: number; max: number; min_night?: number }[];
+}
 export interface RecipeDef { id: string; station: string; inputs: ItemStack[]; output: ItemStack }
 export interface InputDef { bindings: Record<string, string[]> }
 
 export interface GameData {
   balance: Balance; player: PlayerDef; upgrades: UpgradeDef[]; assets: Record<string, AssetDef>;
   enemies: Record<string, EnemyDef>; worlds: Record<string, WorldDef>; stamps: Record<string, StampDef>; npcs: Record<string, NpcDef>; dialogues: Record<string, DialogueDef>; skills: Record<string, SkillDef>; races: Record<string, RaceDef>;
-  items: Record<string, ItemDef>; resources: Record<string, ResourceDef>; buildings: Record<string, BuildingDef>; recipes: Record<string, RecipeDef>; jobs: Record<string, JobDef>; appearance: AppearanceDef; maps: Record<string, MapDef>; input: InputDef;
+  items: Record<string, ItemDef>; resources: Record<string, ResourceDef>; buildings: Record<string, BuildingDef>; recipes: Record<string, RecipeDef>; jobs: Record<string, JobDef>; events: Record<string, EventDef>; daycycle: DayCycleDef; appearance: AppearanceDef; maps: Record<string, MapDef>; input: InputDef;
   text: Record<string, string>;
 }

@@ -96,3 +96,10 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - Locomoção dos trabalhadores usa A* em tiles (`src/sim/path.ts`) com abandono de alvo travado.
 - Arte: o baú usa placeholder (caixa marrom); pendente esboço do Artista (baú e ícones de trabalho) para aprovação.
 - Arte da Fase 8 aprovada: baú = opção 1 (madeira com cintas de ferro); ícones de trabalho = opção 2 (emblema redondo). Ícone do trabalho aparece ao lado do ícone de postura sobre o morador (`JobDef.icon_asset_id`).
+
+## 2026-12-15 (Fase 9: dia/noite e eventos)
+- Hora do dia é derivada de `state.time` (`balance.time.day_seconds` = 480 s por dia, `start_fraction`); noite definida em `data/daycycle.json` (início 0,75, fim 0,2, atravessa a virada do dia) junto com os pontos de cor da iluminação. A tela é multiplicada pela cor (camada `multiply` acima do mundo, abaixo do DOM). Relógio sob o minimapa.
+- Eventos são dados (`data/events/*.json`): `when` (night/day/any), `regions` opcionais, `interval_seconds` + `chance` sorteados de forma determinística (hash por evento e segundo), grupos de inimigos com `min_night`, escala por noite (`scale_per_night`, `max_scale`), alvo `village` (centro das construções do jogador; sem construções, o jogador) ou `player`. Limite global `balance.events.max_active`.
+- Inimigos de evento nascem em modo perseguição, sem ponto de respawn (`spawnIndex = -1`), e marcham ao ponto do evento quando não há alvo no raio; ondas da noite somem ao amanhecer, emboscadas diurnas ficam. Eventos entregues: `night_raid` (goblins, + hobgoblin a partir da noite 3), `plateau_ambush`, `forest_ambush`.
+- Moradores com trabalho de coleta/artesanato recolhem para casa à noite (status "descansando"); o curandeiro continua. Rebrote de recursos segue pelos temporizadores já existentes (`respawn_seconds`), sem mudança.
+- Não há luz de lampiões/tochas ainda (a noite escurece tudo igualmente).

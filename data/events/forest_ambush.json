@@ -1,0 +1,22 @@
+{
+  "id": "forest_ambush",
+  "announce_key": "event.forest_ambush.announce",
+  "when": "any",
+  "regions": [
+    "floresta_sombria"
+  ],
+  "interval_seconds": 75,
+  "chance": 0.4,
+  "target": "player",
+  "spawn_distance": {
+    "min": 9,
+    "max": 13
+  },
+  "groups": [
+    {
+      "enemy_id": "goblin_scout",
+      "min": 3,
+      "max": 4
+    }
+  ]
+}

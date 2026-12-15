@@ -1,4 +1,5 @@
 import { gameData, t } from "../data/loader.ts";
+import { timeOfDay } from "../sim/time.ts";
 import { exploredDims, isExplored, mapBounds } from "../sim/explore.ts";
 import type { GameState } from "../sim/types.ts";
 import { tileTypeAt } from "../sim/world.ts";
@@ -26,6 +27,7 @@ export class MapUi {
   private mini = el("canvas", "right:16px;top:12px;border:1px solid #6b5a8a;border-radius:10px;background:#0b0910", hud()) as HTMLCanvasElement;
   private full = el("div", "left:0;top:0;right:0;bottom:0;background:#000b;display:none;align-items:center;justify-content:center;pointer-events:auto;z-index:15", hud());
   private fullCanvas: HTMLCanvasElement;
+  private clock = el("div", "right:16px;top:196px;width:176px;text-align:center;font-size:13px;font-weight:600;text-shadow:0 0 3px #000", hud());
   private tick = 0;
   fullOpen = false;
 
@@ -73,6 +75,8 @@ export class MapUi {
   }
 
   update(): void {
+    const td = timeOfDay(this.state(), gameData), pad = (n: number) => String(n).padStart(2, "0");
+    this.clock.textContent = `${td.isNight ? "☾" : "☀"} ${t("ui.time.clock", { day: td.day, hh: pad(td.hour), mm: pad(td.minute) })}`;
     this.syncFog();
     if (this.fullOpen) this.draw(this.fullCanvas, null);
     else if (++this.tick % 6 === 0) this.draw(this.mini, gameData.balance.world.minimap_radius);

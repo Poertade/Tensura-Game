@@ -5,6 +5,7 @@ import type { AssetDef, MapDef } from "../data/types.ts";
 import type { GameState, SimEvent } from "../sim/types.ts";
 import type { Ghost } from "../ui/village.ts";
 import { tileTypeAt } from "../sim/world.ts";
+import { timeOfDay, tintAt } from "../sim/time.ts";
 import { decorFor } from "./decor.ts";
 import { TILE_H, TILE_W, toScreen, toWorld } from "./iso.ts";
 
@@ -45,6 +46,8 @@ export class Renderer {
   private chunks = new Map<string, ChunkView>();
   private firstFrame = true;
   private ghost: Container | null = null;
+  /** Iluminacao do ciclo dia/noite: retangulo de tela inteira que multiplica as cores. */
+  private light = new Graphics();
 
   async init(): Promise<void> {
     await this.app.init({ resizeTo: window, background: 0x0d0b10, antialias: true });
@@ -53,6 +56,8 @@ export class Renderer {
     this.floor.sortableChildren = true;
     this.world.addChild(this.floor, this.fx, this.entities, this.floats);
     this.app.stage.addChild(this.world);
+    this.light.blendMode = "multiply";
+    this.app.stage.addChild(this.light);
     for (const a of Object.values(gameData.assets)) {
       for (const file of [a.file, ...Object.values(a.directions ?? {})]) {
         const url = file ? urlOf(file) : undefined;
@@ -314,6 +319,7 @@ export class Renderer {
 
   render(state: GameState, dt: number, fmtKill: (ep: SimEvent & { type: "kill" }) => string, fmtEvent: (e: SimEvent) => string | null, ghost: Ghost | null = null, ui: { selected: Set<number> } = { selected: new Set() }): void {
     const map = gameData.maps[gameData.balance.start_map];
+    this.light.clear().rect(0, 0, this.app.screen.width, this.app.screen.height).fill(tintAt(gameData, timeOfDay(state, gameData).fraction));
     this.streamChunks(map, state.player.x, state.player.y, this.firstFrame);
     this.firstFrame = false;
     const near = (x: number, y: number) => Math.abs(x - state.player.x) + Math.abs(y - state.player.y) <= 56; // dentro do que cabe na tela
