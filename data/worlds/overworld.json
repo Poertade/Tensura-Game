@@ -41,7 +41,11 @@
       "asset_id": "tile_forest_1",
       "variant_asset_ids": [
         "tile_forest_1",
-        "tile_forest_2"
+        "tile_forest_2",
+        "tile_forest_3",
+        "tile_forest_4",
+        "tile_forest_5",
+        "tile_forest_6"
       ],
       "walkable": true,
       "decorations": [
@@ -67,7 +71,11 @@
       "asset_id": "tile_gravel_1",
       "variant_asset_ids": [
         "tile_gravel_1",
-        "tile_gravel_2"
+        "tile_gravel_2",
+        "tile_gravel_3",
+        "tile_gravel_4",
+        "tile_gravel_5",
+        "tile_gravel_6"
       ],
       "walkable": true
     },
@@ -84,7 +92,9 @@
       "asset_id": "tile_water_shallow_1",
       "variant_asset_ids": [
         "tile_water_shallow_1",
-        "tile_water_shallow_2"
+        "tile_water_shallow_2",
+        "tile_water_shallow_3",
+        "tile_water_shallow_4"
       ],
       "walkable": true
     },
@@ -92,7 +102,9 @@
       "asset_id": "tile_water_deep_1",
       "variant_asset_ids": [
         "tile_water_deep_1",
-        "tile_water_deep_2"
+        "tile_water_deep_2",
+        "tile_water_deep_3",
+        "tile_water_deep_4"
       ],
       "walkable": false
     },
@@ -100,13 +112,29 @@
       "asset_id": "tile_road_1",
       "variant_asset_ids": [
         "tile_road_1",
-        "tile_road_2"
+        "tile_road_2",
+        "tile_road_3"
       ],
       "walkable": true
     },
     "plaza": {
       "asset_id": "tile_plaza_1",
-      "walkable": true
+      "walkable": true,
+      "variant_asset_ids": [
+        "tile_plaza_1",
+        "tile_plaza_2"
+      ]
+    },
+    "rock_block": {
+      "asset_id": "tile_rock_block_1",
+      "variant_asset_ids": [
+        "tile_rock_block_1",
+        "tile_rock_block_2",
+        "tile_rock_block_3",
+        "tile_rock_block_4"
+      ],
+      "walkable": false,
+      "tall": true
     }
   },
   "legend": {
@@ -117,7 +145,8 @@
     "w": "water_shallow",
     "W": "water_deep",
     "=": "road",
-    "p": "plaza"
+    "p": "plaza",
+    "R": "rock_block"
   },
   "player_spawn": {
     "x": 30.5,
@@ -231,7 +260,7 @@
           "min": 0.68
         },
         {
-          "tile": "rock",
+          "tile": "rock_block",
           "scale": 0.13,
           "salt": 2,
           "min": 0.78
@@ -345,7 +374,7 @@
       ],
       "features": [
         {
-          "tile": "rock",
+          "tile": "rock_block",
           "scale": 0.11,
           "salt": 4,
           "min": 0.7

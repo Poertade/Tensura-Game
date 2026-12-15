@@ -76,3 +76,8 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - **Cidade Cinzalto (neutra):** estampa desenhada a mão (`data/stamps/cinzalto.json`): muralha, dois portões ligados por estrada à clareira inicial e ao planalto, praça, casas e forja **fixas** (a forja serve de estação; casas fixas não dão vaga de moradia), cenário (postes, barris, caixotes, placas) e 2 NPCs: Odo (escambo) e Sela (informações). Sem moeda: o comércio é troca de itens por diálogo (Q26).
 - **Desempenho:** o renderer carrega só os chunks que cruzam a tela (mais margem) e descarta os distantes (até `world.load_chunks_per_frame` por quadro); só desenha recursos, inimigos e construções próximos; inimigos parados além de `world.active_radius` não são simulados. Índice de chunks em cache (`tileTypeAt`).
 - **Ainda sem:** persistência/salvamento, mini-mapa, viagem rápida, mais inimigos por região.
+
+## 2026-12-15 (Fase 6: arte aprovada do mundo)
+- Floresta, rocha e água: opções 1 e 2 aprovadas como variações (`tile_forest_*`, `tile_gravel_*`, `tile_water_*`, `tile_rock_block_*`). Cidade (estrada, praça, lampiões, barris, caixas, placa): opção 1. Odo e Sela: ambos os esboços como variantes (sprite + retrato).
+- Nova flag `tall` em tipos de tile (bloco alto, desenhado na camada de entidades com ordenação por profundidade) e tipo `rock_block` (não caminhável) nas regiões; a muralha da cidade segue usando `rock`.
+- Limitações da arte: transições entre terrenos só em borda reta; blocos altos ainda não ficam translúcidos ao ocultar o jogador.

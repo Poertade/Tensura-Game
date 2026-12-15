@@ -109,6 +109,10 @@
                 }
               }
             }
+          },
+          "tall": {
+            "type": "boolean",
+            "description": "Sprite mais alto que o tile (bloco de rocha): ordenado por profundidade, bloqueia a vista atras."
           }
         }
       }
