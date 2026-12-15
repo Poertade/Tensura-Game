@@ -2,9 +2,10 @@ import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { buildGameData, makeT } from "../src/data/build.ts";
-import { createState, step, buyUpgrade, upgradeInfo, EMPTY_INPUT } from "../src/sim/step.ts";
+import { createState, step, buyUpgrade, upgradeInfo, learnSkill, learnStatus, epGain, EMPTY_INPUT } from "../src/sim/step.ts";
 import { resistanceMultiplier, curveAt, formatNumber } from "../src/sim/numbers.ts";
 import Decimal from "break_infinity.js";
+import { skillParams } from "../src/sim/describe.ts";
 
 const root = join(import.meta.dirname, "..");
 function loadFiles(): Record<string, any> {
@@ -71,12 +72,15 @@ describe("simulacao", () => {
     }
     expect(s.enemies.find((x) => x.uid === e.uid)).toBeUndefined();
     const def = data.enemies[e.defId];
-    expect(s.ep.toNumber()).toBe(def.ep_value * data.balance.ep_kill_fraction);
-    const cost = upgradeInfo(s, data, "hp").cost;
-    expect(buyUpgrade(s, data, "hp")).toBe(s.ep.add(cost).gte(cost));
+    expect(s.ep.toNumber()).toBeCloseTo(def.ep_value * data.balance.ep.kill_rate);
+    expect(s.epTotal.toNumber()).toBe(s.ep.toNumber());
+    const affordable = s.ep.gte(upgradeInfo(s, data, "hp").cost);
+    expect(buyUpgrade(s, data, "hp")).toBe(affordable);
     const before = s.player.maxHp;
     s.ep = new Decimal(1000);
+    const total = s.epTotal.toNumber();
     expect(buyUpgrade(s, data, "hp")).toBe(true);
+    expect(s.epTotal.toNumber()).toBe(total); // gastar nao reduz o EP total
     expect(s.player.maxHp).toBeGreaterThan(before);
   });
   it("inimigo persegue e fere o jogador; morrer reinicia", () => {
@@ -95,6 +99,83 @@ describe("simulacao", () => {
     expect(s.enemies.length).toBe(0);
     run(s, data.maps[data.balance.start_map].spawns[0].respawn_seconds + 0.5, { aimX: 0, aimY: 0, moveX: 0 });
     expect(s.enemies.length).toBe(1);
+  });
+});
+
+describe("EP (regra da wiki)", () => {
+  it("3% do EP do alvo, menos 1 ponto por multiplo, ate -90%", () => {
+    const b = { ...data, balance: { ...data.balance, ep: { kill_rate: 0.03, reduction_step: 0.01, max_reduction: 0.9 } } };
+    expect(epGain(b, new Decimal(0), 1000).toNumber()).toBeCloseTo(30);
+    expect(epGain(b, new Decimal(3000), 1000).toNumber()).toBeCloseTo(29.1); // exemplo da wiki
+    expect(epGain(b, new Decimal(1e9), 1000).toNumber()).toBeCloseTo(3); // teto de reducao
+  });
+});
+
+describe("skills", () => {
+  const cast = (s: ReturnType<typeof createState>, slot: number, aim = {}) =>
+    step(s, { ...EMPTY_INPUT, slotPressed: slot, ...aim }, DT, data);
+
+  it("aprender gasta EP carteira, respeita requisitos e preenche a barra", () => {
+    const s = createState(data);
+    expect(learnStatus(s, data, "dragon_skin")).toBe("no_ep");
+    s.ep = new Decimal(10000);
+    expect(learnStatus(s, data, "abyssal_devourer")).toBe("locked");
+    expect(learnSkill(s, data, "predator")).toBe(true);
+    expect(s.hotbar[0]).toBe("predator");
+    expect(s.ep.toNumber()).toBe(10000 - data.skills.predator.learn_cost_ep);
+    expect(learnSkill(s, data, "predator")).toBe(false);
+    expect(learnSkill(s, data, "abyssal_devourer")).toBe(true);
+    expect(s.hotbar[1]).toBe("abyssal_devourer");
+    learnSkill(s, data, "dragon_skin"); // passiva nao ocupa slot
+    expect(s.hotbar[2]).toBeNull();
+  });
+  it("Predador: dano em cone, gasta magicula, devolve magicula e tem recarga", () => {
+    const s = createState(data);
+    s.ep = new Decimal(1000); learnSkill(s, data, "predator");
+    const e = s.enemies[0]; e.hp = 1000;
+    s.player.x = e.x - 1; s.player.y = e.y; s.player.mp = 50;
+    cast(s, 1, { aimX: e.x, aimY: e.y });
+    const sk = data.skills.predator;
+    expect(e.hp).toBe(1000 - 30);
+    expect(s.player.mp).toBeCloseTo(50 - 20 + 15, 0); // custo 20, ganho 50% de 30
+    const mp = s.player.mp;
+    cast(s, 1, { aimX: e.x, aimY: e.y }); // em recarga
+    expect(e.hp).toBe(970);
+    expect(s.cooldowns.predator).toBeGreaterThan(sk.cooldown! - 0.1);
+    expect(s.player.mp).toBeGreaterThanOrEqual(mp);
+  });
+  it("sem magicula nao conjura", () => {
+    const s = createState(data);
+    s.ep = new Decimal(1000); learnSkill(s, data, "predator");
+    s.player.mp = 5; const e = s.enemies[0]; s.player.x = e.x - 1; s.player.y = e.y; e.hp = 100;
+    cast(s, 1, { aimX: e.x, aimY: e.y });
+    expect(e.hp).toBe(100);
+  });
+  it("passivas: Pele de Dragao reduz dano fisico; Autorregeneracao cura; Sentido de Perigo avisa", () => {
+    const s = createState(data);
+    s.ep = new Decimal(1000);
+    for (const id of ["dragon_skin", "self_regeneration", "danger_sense"]) learnSkill(s, data, id);
+    const e = s.enemies[0];
+    s.player.x = e.x - 0.9; s.player.y = e.y;
+    s.player.hp = 50;
+    let warned = false, minHp = 50;
+    for (let i = 0; i < 60 * 3; i++) {
+      step(s, { ...EMPTY_INPUT, aimX: e.x, aimY: e.y }, DT, data);
+      if (s.warnings.length) warned = true;
+      if (s.events.some((x) => x.type === "hit" && x.target === "player")) {
+        const hit = s.events.find((x) => x.type === "hit" && x.target === "player") as any;
+        expect(hit.amount).toBeCloseTo(data.enemies.goblin_scout.attacks[0].damage * 0.5); // 1 ponto
+        minHp = Math.min(minHp, s.player.hp);
+      }
+    }
+    expect(warned).toBe(true);
+    expect(minHp).toBeLessThan(50);
+  });
+  it("descricoes das skills nao deixam placeholders sem preencher", () => {
+    const t = makeT(data);
+    for (const sk of Object.values(data.skills)) {
+      expect(t(sk.description_key, skillParams(sk, t))).not.toMatch(/\{\w+\}/);
+    }
   });
 });
 

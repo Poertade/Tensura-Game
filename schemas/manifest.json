@@ -35,6 +35,11 @@
       "name": "maps",
       "glob": "data/maps/*.json",
       "schema": "map.schema.json"
+    },
+    {
+      "name": "skills",
+      "glob": "data/skills/*.json",
+      "schema": "skill.schema.json"
     }
   ],
   "text": {

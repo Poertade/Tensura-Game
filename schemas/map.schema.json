@@ -3,40 +3,142 @@
   "title": "Mapa dividido em chunks (carregaveis no futuro)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "chunk_size", "tile_types", "legend", "chunks", "player_spawn", "spawns"],
+  "required": [
+    "id",
+    "chunk_size",
+    "tile_types",
+    "legend",
+    "chunks",
+    "player_spawn",
+    "spawns"
+  ],
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-    "chunk_size": { "type": "integer", "minimum": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "chunk_size": {
+      "type": "integer",
+      "minimum": 1
+    },
     "tile_types": {
       "type": "object",
       "additionalProperties": {
-        "type": "object", "additionalProperties": false, "required": ["asset_id", "walkable"],
-        "properties": { "asset_id": { "type": "string", "x-ref": "assets" }, "walkable": { "type": "boolean" } }
-      }
-    },
-    "legend": { "description": "Caractere -> id em tile_types.", "type": "object", "additionalProperties": { "type": "string" } },
-    "chunks": {
-      "type": "array", "minItems": 1,
-      "items": {
-        "type": "object", "additionalProperties": false, "required": ["cx", "cy", "rows"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "walkable"
+        ],
         "properties": {
-          "cx": { "type": "integer" }, "cy": { "type": "integer" },
-          "rows": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+          "asset_id": {
+            "type": "string",
+            "x-ref": "assets"
+          },
+          "walkable": {
+            "type": "boolean"
+          },
+          "variant_asset_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "x-ref": "assets"
+            },
+            "description": "Se presente, escolhe por hash do tile entre estes assets."
+          },
+          "layers": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Blocos empilhados acima do chao (paredes); cada camada sobe (altura do asset - 32) px."
+          }
         }
       }
     },
-    "player_spawn": { "$ref": "#/definitions/point" },
+    "legend": {
+      "description": "Caractere -> id em tile_types.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "chunks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cx",
+          "cy",
+          "rows"
+        ],
+        "properties": {
+          "cx": {
+            "type": "integer"
+          },
+          "cy": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "player_spawn": {
+      "$ref": "#/definitions/point"
+    },
     "spawns": {
       "type": "array",
       "items": {
-        "type": "object", "additionalProperties": false, "required": ["enemy_id", "x", "y", "respawn_seconds"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "enemy_id",
+          "x",
+          "y",
+          "respawn_seconds"
+        ],
         "properties": {
-          "enemy_id": { "type": "string", "x-ref": "enemies" },
-          "x": { "type": "number" }, "y": { "type": "number" },
-          "respawn_seconds": { "type": "number", "minimum": 0 }
+          "enemy_id": {
+            "type": "string",
+            "x-ref": "enemies"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "respawn_seconds": {
+            "type": "number",
+            "minimum": 0
+          }
         }
       }
     }
   },
-  "definitions": { "point": { "type": "object", "additionalProperties": false, "required": ["x", "y"], "properties": { "x": { "type": "number" }, "y": { "type": "number" } } } }
+  "definitions": {
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    }
+  }
 }

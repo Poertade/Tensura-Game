@@ -1,8 +1,113 @@
 {
   "assets": [
-    { "id": "player", "size": { "w": 64, "h": 96 }, "anchor": { "x": 0.5, "y": 1 }, "placeholder_color": "#4aa3d9" },
-    { "id": "goblin_scout", "size": { "w": 48, "h": 64 }, "anchor": { "x": 0.5, "y": 1 }, "placeholder_color": "#6aa84f" },
-    { "id": "tile_grass", "size": { "w": 64, "h": 32 }, "anchor": { "x": 0.5, "y": 0.5 }, "placeholder_color": "#3f5a3a" },
-    { "id": "tile_rock", "size": { "w": 64, "h": 32 }, "anchor": { "x": 0.5, "y": 0.5 }, "placeholder_color": "#5b5b66" }
+    {
+      "id": "player",
+      "size": {
+        "w": 64,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9583
+      },
+      "directions": {
+        "s": "personagem/player_s.png",
+        "e": "personagem/player_e.png",
+        "n": "personagem/player_n.png",
+        "w": "personagem/player_w.png"
+      },
+      "placeholder_color": "#4aa3d9"
+    },
+    {
+      "id": "goblin_scout",
+      "size": {
+        "w": 64,
+        "h": 64
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "file": "inimigos/goblin_scout.png",
+      "placeholder_color": "#6aa84f"
+    },
+    {
+      "id": "tile_grass_1",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "tile/tile_grass_1.png",
+      "placeholder_color": "#3f5a3a"
+    },
+    {
+      "id": "tile_grass_2",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "tile/tile_grass_2.png",
+      "placeholder_color": "#3f5a3a"
+    },
+    {
+      "id": "tile_grass_3",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "tile/tile_grass_3.png",
+      "placeholder_color": "#3f5a3a"
+    },
+    {
+      "id": "tile_rock_1",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "tile/tile_rock_1.png",
+      "placeholder_color": "#5b5b66"
+    },
+    {
+      "id": "tile_rock_2",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "tile/tile_rock_2.png",
+      "placeholder_color": "#5b5b66"
+    },
+    {
+      "id": "tile_grass_rock_edge",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "file": "tile/tile_grass_rock_edge.png",
+      "placeholder_color": "#5b5b66"
+    }
   ]
 }

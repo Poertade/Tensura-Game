@@ -1,15 +1,36 @@
 import Decimal from "break_infinity.js";
-import type { GameData, MapDef } from "../data/types.ts";
+import type { Block, GameData, MapDef, SkillDef } from "../data/types.ts";
 import { curveAt, resistanceMultiplier } from "./numbers.ts";
 import type { Enemy, GameState, InputState } from "./types.ts";
 import { moveWithCollision } from "./world.ts";
 
 export const EMPTY_INPUT: InputState = {
   moveX: 0, moveY: 0, aimX: 0, aimY: 0, run: false, sneak: false, light: false, heavy: false,
-  dodgePressed: false, buyHpPressed: false,
+  dodgePressed: false, buyHpPressed: false, slotPressed: 0,
 };
 
 const currentMap = (data: GameData): MapDef => data.maps[data.balance.start_map];
+
+// ---------- estatisticas efetivas (passivas + buffs temporizados) ----------
+export interface Effective { resist: Record<string, number>; speed: number; damage: number }
+
+export function effectiveStats(state: GameState, data: GameData): Effective {
+  const e: Effective = { resist: {}, speed: 1, damage: 1 };
+  const apply = (stat: string, mode: "add" | "mult", value: number) => {
+    if (stat.startsWith("resistance.")) {
+      const k = stat.slice("resistance.".length);
+      e.resist[k] = (e.resist[k] ?? 0) + value;
+    } else if (stat === "speed") e.speed = mode === "mult" ? e.speed * value : e.speed + value;
+    else if (stat === "damage") e.damage = mode === "mult" ? e.damage * value : e.damage + value;
+  };
+  for (const id of state.learned) {
+    const sk = data.skills[id];
+    if (sk?.activation !== "passive") continue;
+    for (const b of sk.blocks) if (b.type === "buff") apply(b.stat, b.mode, b.value);
+  }
+  for (const b of state.player.buffs) apply(b.stat, b.mode, b.value);
+  return e;
+}
 
 export function maxHpFor(data: GameData, levels: Record<string, number>): number {
   let hp = data.player.stats.hp;
@@ -17,6 +38,17 @@ export function maxHpFor(data: GameData, levels: Record<string, number>): number
   return hp;
 }
 
+// ---------- EP ----------
+/** Ganho ao matar (regra da wiki, parametrizada): mob_ep * taxa * (1 - min(max, passo * floor(ep_total / mob_ep))). */
+export function epGain(data: GameData, epTotal: Decimal, mobEp: number): Decimal {
+  if (mobEp <= 0) return new Decimal(0);
+  const { kill_rate, reduction_step, max_reduction } = data.balance.ep;
+  const multiples = Math.floor(epTotal.div(mobEp).toNumber());
+  const reduction = Math.min(max_reduction, reduction_step * multiples);
+  return new Decimal(mobEp).mul(kill_rate * (1 - reduction));
+}
+
+// ---------- criacao ----------
 function spawnEnemies(state: GameState, data: GameData): void {
   const map = currentMap(data);
   state.enemies = [];
@@ -38,19 +70,22 @@ export function createState(data: GameData): GameState {
   const map = currentMap(data);
   const levels = Object.fromEntries(data.upgrades.map((u) => [u.id, 0]));
   const maxHp = maxHpFor(data, levels);
+  const ps = data.player.stats;
   const state: GameState = {
     time: 0, nextUid: 1,
     player: {
       x: map.player_spawn.x, y: map.player_spawn.y, facing: 0, hp: maxHp, maxHp,
+      mp: ps.mp, maxMp: ps.mp, ap: ps.ap, maxAp: ps.ap, buffs: [],
       dodgeTimer: 0, dodgeCooldown: 0, dodgeDx: 0, dodgeDy: 0, attackCooldown: 0, pending: null, deadTimer: 0,
     },
-    enemies: [], respawn: [], ep: new Decimal(0), levels, events: [],
+    enemies: [], respawn: [], ep: new Decimal(0), epTotal: new Decimal(0), levels, events: [],
+    learned: [], hotbar: Array(data.balance.hotbar_slots).fill(null), cooldowns: {}, warnings: [],
   };
   spawnEnemies(state, data);
   return state;
 }
 
-/** Custo do proximo nivel e ganho que ele traz. */
+// ---------- compras ----------
 export function upgradeInfo(state: GameState, data: GameData, id: string) {
   const u = data.upgrades.find((x) => x.id === id)!;
   const level = state.levels[id] ?? 0;
@@ -67,37 +102,141 @@ export function buyUpgrade(state: GameState, data: GameData, id: string): boolea
   return true;
 }
 
+export type LearnStatus = "learned" | "locked" | "no_ep" | "ok";
+export function learnStatus(state: GameState, data: GameData, id: string): LearnStatus {
+  const sk = data.skills[id];
+  if (state.learned.includes(id)) return "learned";
+  if ((sk.requires?.skills ?? []).some((r) => !state.learned.includes(r))) return "locked";
+  return state.ep.gte(sk.learn_cost_ep) ? "ok" : "no_ep";
+}
+
+/** Aprende a skill; ativas entram no primeiro slot livre da barra. */
+export function learnSkill(state: GameState, data: GameData, id: string): boolean {
+  if (learnStatus(state, data, id) !== "ok") return false;
+  const sk = data.skills[id];
+  state.ep = state.ep.sub(sk.learn_cost_ep);
+  state.learned.push(id);
+  if (sk.activation === "active") {
+    const free = state.hotbar.indexOf(null);
+    if (free >= 0) state.hotbar[free] = id;
+  }
+  return true;
+}
+
+// ---------- dano ----------
 const angleDiff = (a: number, b: number) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
 
 function killEnemy(state: GameState, data: GameData, e: Enemy): void {
   e.state = "dead";
   const def = data.enemies[e.defId];
-  const ep = new Decimal(def.ep_value).mul(data.balance.ep_kill_fraction);
+  const ep = epGain(data, state.epTotal, def.ep_value);
   state.ep = state.ep.add(ep);
+  state.epTotal = state.epTotal.add(ep);
   state.respawn[e.spawnIndex] = currentMap(data).spawns[e.spawnIndex].respawn_seconds;
   state.events.push({ type: "kill", x: e.x, y: e.y, ep });
 }
 
-function resolvePlayerAttack(state: GameState, data: GameData): void {
+/** Aplica dano a um inimigo (com resistencia) e devolve o dano efetivo. */
+function damageEnemy(state: GameState, data: GameData, e: Enemy, amount: number, type: string, penetration = 0): number {
+  const def = data.enemies[e.defId];
+  const dmg = amount * resistanceMultiplier(def.resistance_points?.[type] ?? 0, penetration, data.balance);
+  e.hp -= dmg;
+  state.events.push({ type: "hit", x: e.x, y: e.y, amount: dmg, target: "enemy" });
+  if (e.hp <= 0) killEnemy(state, data, e);
+  return dmg;
+}
+
+function enemiesInShape(state: GameState, data: GameData, angle: number, radius: number, arcDeg: number): Enemy[] {
+  const p = state.player;
+  return state.enemies.filter((e) => {
+    if (e.state === "dead") return false;
+    const r = data.enemies[e.defId].stats.radius;
+    const dx = e.x - p.x, dy = e.y - p.y, dist = Math.hypot(dx, dy);
+    if (dist > radius + r) return false;
+    return arcDeg >= 360 || dist < r || angleDiff(Math.atan2(dy, dx), angle) <= (arcDeg * Math.PI) / 360;
+  });
+}
+
+function resolvePlayerAttack(state: GameState, data: GameData, eff: Effective): void {
   const p = state.player, pend = p.pending!;
   const atk = data.player.attacks[pend.kind];
   state.events.push({ type: "swing", x: p.x, y: p.y, angle: pend.angle, range: atk.range, arc: atk.arc_degrees, kind: pend.kind });
-  for (const e of state.enemies) {
-    if (e.state === "dead") continue;
-    const def = data.enemies[e.defId];
-    const dx = e.x - p.x, dy = e.y - p.y, dist = Math.hypot(dx, dy);
-    if (dist > atk.range + def.stats.radius) continue;
-    const inArc = dist < def.stats.radius || angleDiff(Math.atan2(dy, dx), pend.angle) <= (atk.arc_degrees * Math.PI) / 360;
-    if (!inArc) continue;
-    const dmg = atk.damage * resistanceMultiplier(def.resistance_points?.[atk.type] ?? 0, 0, data.balance);
-    e.hp -= dmg;
-    state.events.push({ type: "hit", x: e.x, y: e.y, amount: dmg, target: "enemy" });
-    if (e.hp <= 0) killEnemy(state, data, e);
+  for (const e of enemiesInShape(state, data, pend.angle, atk.range, atk.arc_degrees)) {
+    damageEnemy(state, data, e, atk.damage * eff.damage, atk.type);
   }
   p.pending = null;
 }
 
-function stepPlayer(state: GameState, input: InputState, dt: number, data: GameData, map: MapDef): void {
+// ---------- skills ----------
+function runBlock(state: GameState, data: GameData, sk: SkillDef, b: Block, ctx: { dealt: number }, eff: Effective): void {
+  const p = state.player;
+  switch (b.type) {
+    case "area": {
+      const arc = b.shape === "circle" ? 360 : b.arc_degrees ?? 90;
+      state.events.push({ type: "swing", x: p.x, y: p.y, angle: p.facing, range: b.radius, arc, kind: "skill" });
+      for (const e of enemiesInShape(state, data, p.facing, b.radius, arc)) {
+        for (const fx of b.effects) ctx.dealt += damageEnemy(state, data, e, fx.amount * eff.damage, fx.damage_type, fx.penetration ?? 0);
+      }
+      break;
+    }
+    case "buff":
+      if (b.duration) {
+        p.buffs = p.buffs.filter((x) => !(x.skillId === sk.id && x.stat === b.stat));
+        p.buffs.push({ skillId: sk.id, stat: b.stat, mode: b.mode, value: b.value, remaining: b.duration });
+      }
+      break;
+    case "heal":
+      p.hp = Math.min(p.maxHp, p.hp + (b.amount ?? ctx.dealt * (b.of_damage_dealt ?? 0)));
+      break;
+    case "resource_gain": {
+      const gain = b.amount ?? ctx.dealt * (b.of_damage_dealt ?? 0);
+      if (b.resource === "mp") p.mp = Math.min(p.maxMp, p.mp + gain);
+      else p.ap = Math.min(p.maxAp, p.ap + gain);
+      break;
+    }
+    case "sense":
+      break;
+  }
+}
+
+/** Usa a skill do slot (1-9). Devolve true se foi conjurada. */
+export function castSlot(state: GameState, data: GameData, slot: number, eff: Effective): boolean {
+  const id = state.hotbar[slot - 1];
+  if (!id) return false;
+  const sk = data.skills[id];
+  if (sk.activation !== "active" || (state.cooldowns[id] ?? 0) > 0) return false;
+  const p = state.player;
+  if (sk.cost) {
+    const have = sk.cost.resource === "mp" ? p.mp : sk.cost.resource === "ap" ? p.ap : p.hp;
+    if (have < sk.cost.amount || (sk.cost.resource === "hp" && have <= sk.cost.amount)) return false;
+    if (sk.cost.resource === "mp") p.mp -= sk.cost.amount;
+    else if (sk.cost.resource === "ap") p.ap -= sk.cost.amount;
+    else p.hp -= sk.cost.amount;
+  }
+  state.cooldowns[id] = sk.cooldown ?? 0;
+  const ctx = { dealt: 0 };
+  for (const b of sk.blocks) runBlock(state, data, sk, b, ctx, eff);
+  return true;
+}
+
+function tickPassives(state: GameState, data: GameData, dt: number): void {
+  const p = state.player;
+  let senseRange = 0;
+  for (const id of state.learned) {
+    const sk = data.skills[id];
+    if (sk.activation !== "passive") continue;
+    for (const b of sk.blocks) {
+      if (b.type === "heal" && b.per_second && b.amount) p.hp = Math.min(p.maxHp, p.hp + b.amount * dt);
+      if (b.type === "sense") senseRange = Math.max(senseRange, b.range);
+    }
+  }
+  state.warnings = senseRange > 0
+    ? state.enemies.filter((e) => e.state === "windup" && Math.hypot(e.x - p.x, e.y - p.y) <= senseRange).map((e) => e.uid)
+    : [];
+}
+
+// ---------- jogador ----------
+function stepPlayer(state: GameState, input: InputState, dt: number, data: GameData, map: MapDef, eff: Effective): void {
   const p = state.player, ps = data.player.stats, upt = data.balance.units_per_tile;
   p.dodgeCooldown = Math.max(0, p.dodgeCooldown - dt);
   p.attackCooldown = Math.max(0, p.attackCooldown - dt);
@@ -121,10 +260,12 @@ function stepPlayer(state: GameState, input: InputState, dt: number, data: GameD
     [p.x, p.y] = moveWithCollision(map, p.x, p.y, p.dodgeDx * step, p.dodgeDy * step, ps.radius);
     p.dodgeTimer -= dt;
   } else if (len > 0) {
-    const mult = input.sneak ? ps.sneak_multiplier : input.run ? ps.run_multiplier : 1;
+    const mult = (input.sneak ? ps.sneak_multiplier : input.run ? ps.run_multiplier : 1) * eff.speed;
     const step = (ps.speed / upt) * mult * dt;
     [p.x, p.y] = moveWithCollision(map, p.x, p.y, wx * step, wy * step, ps.radius);
   }
+
+  if (input.slotPressed > 0 && p.dodgeTimer <= 0) castSlot(state, data, input.slotPressed, eff);
 
   if (p.dodgeTimer <= 0 && p.pending === null && p.attackCooldown <= 0 && (input.light || input.heavy)) {
     const kind = input.heavy ? "heavy" : "light";
@@ -134,11 +275,11 @@ function stepPlayer(state: GameState, input: InputState, dt: number, data: GameD
   }
   if (p.pending) {
     p.pending.timer -= dt;
-    if (p.pending.timer <= 0) resolvePlayerAttack(state, data);
+    if (p.pending.timer <= 0) resolvePlayerAttack(state, data, eff);
   }
 }
 
-function stepEnemy(state: GameState, e: Enemy, input: InputState, dt: number, data: GameData, map: MapDef): void {
+function stepEnemy(state: GameState, e: Enemy, input: InputState, dt: number, data: GameData, map: MapDef, eff: Effective): void {
   const p = state.player, def = data.enemies[e.defId], atk = def.attacks[0], upt = data.balance.units_per_tile;
   e.cooldown = Math.max(0, e.cooldown - dt);
   const dx = p.x - e.x, dy = p.y - e.y, dist = Math.hypot(dx, dy);
@@ -161,7 +302,8 @@ function stepEnemy(state: GameState, e: Enemy, input: InputState, dt: number, da
       e.state = "chase";
       e.cooldown = Math.max(0, atk.cooldown - atk.windup);
       if (dist <= atk.range + data.player.stats.radius && p.dodgeTimer <= 0) {
-        const dmg = atk.damage * resistanceMultiplier(data.player.resistance_points?.[atk.type] ?? 0, 0, data.balance);
+        const points = (data.player.resistance_points?.[atk.type] ?? 0) + (eff.resist[atk.type] ?? 0);
+        const dmg = atk.damage * resistanceMultiplier(points, 0, data.balance);
         p.hp -= dmg;
         state.events.push({ type: "hit", x: p.x, y: p.y, amount: dmg, target: "player" });
         if (p.hp <= 0) {
@@ -182,17 +324,26 @@ export function step(state: GameState, input: InputState, dt: number, data: Game
   if (p.hp <= 0) {
     p.deadTimer -= dt;
     if (p.deadTimer <= 0) {
-      p.hp = p.maxHp; p.x = map.player_spawn.x; p.y = map.player_spawn.y;
-      p.pending = null; p.dodgeTimer = 0;
+      p.hp = p.maxHp; p.mp = p.maxMp; p.ap = p.maxAp; p.x = map.player_spawn.x; p.y = map.player_spawn.y;
+      p.pending = null; p.dodgeTimer = 0; p.buffs = []; state.cooldowns = {};
       spawnEnemies(state, data);
     }
     return;
   }
 
+  const ps = data.player.stats;
+  p.mp = Math.min(p.maxMp, p.mp + ps.mp_regen * dt);
+  p.ap = Math.min(p.maxAp, p.ap + ps.ap_regen * dt);
+  for (const id of Object.keys(state.cooldowns)) state.cooldowns[id] = Math.max(0, state.cooldowns[id] - dt);
+  for (const b of p.buffs) b.remaining -= dt;
+  p.buffs = p.buffs.filter((b) => b.remaining > 0);
+  tickPassives(state, data, dt);
+  const eff = effectiveStats(state, data);
+
   if (input.buyHpPressed) buyUpgrade(state, data, "hp");
-  stepPlayer(state, input, dt, data, map);
+  stepPlayer(state, input, dt, data, map, eff);
   if (p.hp <= 0) return;
-  for (const e of state.enemies) if (e.state !== "dead") stepEnemy(state, e, input, dt, data, map);
+  for (const e of state.enemies) if (e.state !== "dead") stepEnemy(state, e, input, dt, data, map, eff);
   state.enemies = state.enemies.filter((e) => e.state !== "dead");
   state.respawn.forEach((t, i) => {
     if (t > 0 && (state.respawn[i] = t - dt) <= 0) spawnOne(state, data, i);

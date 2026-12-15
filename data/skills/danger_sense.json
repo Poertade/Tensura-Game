@@ -1,0 +1,20 @@
+{
+  "id": "danger_sense",
+  "name_key": "skill.danger_sense.name",
+  "description_key": "skill.danger_sense.desc",
+  "category": "extra",
+  "origin": "mod",
+  "tags": [
+    "sense",
+    "stealth",
+    "passive"
+  ],
+  "activation": "passive",
+  "learn_cost_ep": 60,
+  "blocks": [
+    {
+      "type": "sense",
+      "range": 7
+    }
+  ]
+}

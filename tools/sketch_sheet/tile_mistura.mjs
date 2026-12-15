@@ -24,7 +24,7 @@ const ell = (cx, cy, rx, ry, a) => `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFi
 const f1 = (n) => n.toFixed(1);
 
 // Tres variacoes da mistura. Todas: topo pintado (manchas, sem contorno interno forte) + bloco com laterais (+10 px).
-const STYLES = [
+export const STYLES = [
   { name: 'A. Pintado com bloco leve: contorno so nas laterais e no pe do bloco, topo sem linha, brilho na borda de luz',
     depth: 10, topLine: 0.0, sideSw: 1.1, outline: 'ink', blade: 'curve', lip: false, stoneDetail: 'cracks' },
   { name: 'B. Pintado com bloco marcado: contorno de tinta completo, borda de grama caindo sobre a lateral, lajes na pedra',
@@ -75,7 +75,7 @@ function pebble(R, x, y, style) {
 }
 
 // Um tile (topo em ox,oy). nb = tipos dos vizinhos {ne,nw,sw,se} ('grass'|'stone'|undefined)
-function tile(style, kind, variant, ox, oy, nb = {}) {
+export function tile(style, kind, variant, ox, oy, nb = {}) {
   const R = rng(2000 + variant * 91 + (kind === 'stone' ? 700 : 0) + style.name.charCodeAt(0));
   const d = style.depth;
   const grass = kind === 'grass';
@@ -170,12 +170,15 @@ function tile(style, kind, variant, ox, oy, nb = {}) {
     const mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
     let nx = cx - mx, ny = cy - my; const nl = Math.hypot(nx, ny); nx /= nl; ny /= nl;
     if (grass) {
-      // grama encosta em pedra: faixa de terra/cascalho junto da aresta
-      inner.push(`<path d="M${A[0]} ${A[1]}L${B[0]} ${B[1]}" stroke="${C.plum}" stroke-width="7" opacity="0.5" transform="translate(${f1(nx * 1.5)} ${f1(ny * 1.5)})"/>`);
-      inner.push(`<path d="M${A[0]} ${A[1]}L${B[0]} ${B[1]}" stroke="${C.earthL}" stroke-width="3.5" opacity="0.7" transform="translate(${f1(nx * 1.6)} ${f1(ny * 1.6)})"/>`);
-      for (let k = 0; k < 4; k++) {
-        const t = 0.12 + (k + R() * 0.6) * 0.22;
-        inner.push(pebble(R, A[0] + (B[0] - A[0]) * t + nx * (2.5 + R() * 2), A[1] + (B[1] - A[1]) * t + ny * (2.5 + R() * 2), style));
+      // grama encosta em pedra: faixa de terra/cascalho junto da aresta (style.thinEdge = faixa fina, so no export)
+      const th = style.thinEdge;
+      inner.push(`<path d="M${A[0]} ${A[1]}L${B[0]} ${B[1]}" stroke="${C.plum}" stroke-width="${th ? 3 : 7}" opacity="0.5" transform="translate(${f1(nx * (th ? 0.7 : 1.5))} ${f1(ny * (th ? 0.7 : 1.5))})"/>`);
+      inner.push(`<path d="M${A[0]} ${A[1]}L${B[0]} ${B[1]}" stroke="${C.earthL}" stroke-width="${th ? 1.6 : 3.5}" opacity="0.7" transform="translate(${f1(nx * (th ? 0.8 : 1.6))} ${f1(ny * (th ? 0.8 : 1.6))})"/>`);
+      for (let k = 0; k < (th ? 3 : 4); k++) {
+        const t = 0.12 + (k + R() * 0.6) * (th ? 0.28 : 0.22);
+        const off = th ? 0.9 + R() * 0.8 : 2.5 + R() * 2;
+        const pb = pebble(R, A[0] + (B[0] - A[0]) * t + nx * off, A[1] + (B[1] - A[1]) * t + ny * off, style);
+        inner.push(th ? `<g transform="translate(${f1(A[0] + (B[0] - A[0]) * t + nx * off)} ${f1(A[1] + (B[1] - A[1]) * t + ny * off)}) scale(0.6) translate(${f1(-(A[0] + (B[0] - A[0]) * t + nx * off))} ${f1(-(A[1] + (B[1] - A[1]) * t + ny * off))})">${pb}</g>` : pb);
       }
     } else {
       // pedra encosta em grama: grama invade a pedra (franja irregular) e sombra suave
@@ -234,26 +237,30 @@ function sheetSvg(style) {
   return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><!-- tile 64x32 + lateral ${style.depth}px; fileira: grama x3, pedra x2, transicao pedra/grama; abaixo: bloco 3x3 montado. Ancora do tile: centro do losango (32,16) -->${g.join('')}</svg>`, w: W, h: H };
 }
 
-mkdirSync(OUT, { recursive: true });
-const items = STYLES.map((s, i) => ({ n: i + 1, name: s.name, ...sheetSvg(s) }));
-for (const it of items) writeFileSync(join(OUT, `opcao_${it.n}.svg`), it.svg);
+async function main() {
+  mkdirSync(OUT, { recursive: true });
+  const items = STYLES.map((s, i) => ({ n: i + 1, name: s.name, ...sheetSvg(s) }));
+  for (const it of items) writeFileSync(join(OUT, `opcao_${it.n}.svg`), it.svg);
 
-const sc = 3;
-const cards = items.map((it) => {
-  const b64 = Buffer.from(it.svg).toString('base64');
-  return `<div class="card"><div class="n">${it.n}</div><div class="t">${it.name}</div>
-    <div class="row"><img src="data:image/svg+xml;base64,${b64}" width="${it.w * sc}" height="${it.h * sc}">
-    <div class="one"><img src="data:image/svg+xml;base64,${b64}" width="${it.w}" height="${it.h}"><div class="cap">tamanho real 1x</div></div></div></div>`;
-}).join('');
-const html = `<html><body style="margin:0;background:#8a8f99;font-family:sans-serif"><div style="padding:16px;width:fit-content">
-  <h2 style="color:#14121c;margin:0 0 12px">Tile (mistura de 1 e 2): grama sombria e pedra, 64x32 + lateral 10 px</h2>
-  <div style="display:flex;flex-direction:column;gap:14px">${cards}</div></div>
-  <style>.card{background:#a7abb4;border:2px solid #14121c;padding:10px;position:relative}.n{position:absolute;top:-2px;left:-2px;background:#14121c;color:#fff;font:bold 22px sans-serif;padding:2px 12px}.t{margin:0 0 8px 44px;font:13px sans-serif;color:#14121c;min-height:18px}.row{display:flex;gap:20px;align-items:flex-end}.cap{font:11px sans-serif;color:#14121c}</style></body></html>`;
+  const sc = 3;
+  const cards = items.map((it) => {
+    const b64 = Buffer.from(it.svg).toString('base64');
+    return `<div class="card"><div class="n">${it.n}</div><div class="t">${it.name}</div>
+      <div class="row"><img src="data:image/svg+xml;base64,${b64}" width="${it.w * sc}" height="${it.h * sc}">
+      <div class="one"><img src="data:image/svg+xml;base64,${b64}" width="${it.w}" height="${it.h}"><div class="cap">tamanho real 1x</div></div></div></div>`;
+  }).join('');
+  const html = `<html><body style="margin:0;background:#8a8f99;font-family:sans-serif"><div style="padding:16px;width:fit-content">
+    <h2 style="color:#14121c;margin:0 0 12px">Tile (mistura de 1 e 2): grama sombria e pedra, 64x32 + lateral 10 px</h2>
+    <div style="display:flex;flex-direction:column;gap:14px">${cards}</div></div>
+    <style>.card{background:#a7abb4;border:2px solid #14121c;padding:10px;position:relative}.n{position:absolute;top:-2px;left:-2px;background:#14121c;color:#fff;font:bold 22px sans-serif;padding:2px 12px}.t{margin:0 0 8px 44px;font:13px sans-serif;color:#14121c;min-height:18px}.row{display:flex;gap:20px;align-items:flex-end}.cap{font:11px sans-serif;color:#14121c}</style></body></html>`;
 
-const { chromium } = require('playwright');
-const browser = await chromium.launch();
-const page = await browser.newPage({ deviceScaleFactor: 1 });
-await page.setContent(html);
-await page.locator('body > div').screenshot({ path: join(OUT, 'folha.png') });
-await browser.close();
-console.log('ok', pathToFileURL(OUT).href);
+  const { chromium } = require('playwright');
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ deviceScaleFactor: 1 });
+  await page.setContent(html);
+  await page.locator('body > div').screenshot({ path: join(OUT, 'folha.png') });
+  await browser.close();
+  console.log('ok', pathToFileURL(OUT).href);
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

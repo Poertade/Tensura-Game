@@ -59,6 +59,9 @@
     ],
     "buy_hp": [
       "KeyH"
+    ],
+    "toggle_skills": [
+      "KeyK"
     ]
   }
 }

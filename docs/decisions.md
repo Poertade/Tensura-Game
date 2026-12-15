@@ -18,3 +18,12 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - **Mapa:** já dividido em chunks (`chunk_size` em `data/maps/*.json`), carregamento sob demanda fica para a fase do mapa grande.
 - **Dados novos:** `player.json`, `upgrades.json` (curvas `exponential`/`linear` em `schemas/curve.schema.json`), `maps/`. Textos com placeholders `{nome}`; teste garante que toda chave `t("...")` do código existe.
 - **Recarga a quente:** `src/data/loader.ts` mantém um objeto único atualizado via HMR do Vite.
+
+## 2026-12-15 (Fase 2: skills)
+- **Aprovado pelo usuário:** personagem = opção 1 (capa longa), goblin batedor = opção 2 (encapuzado), tile = mistura opção B (contorno marcado). Arte final em `assets/approved/`, registrada em `data/assets.json` (`directions` s/e/n/w para o personagem).
+- **EP (regra da wiki, em `balance.json > ep`):** ganho = `ep_value * 0.03 * (1 - min(0.9, 0.01 * floor(ep_total / ep_value)))`. `ep` é a carteira gastável; `ep_total` nunca cai ao gastar. Por isso o `ep_value` do goblin passou a 400 (ganho inicial 12 EP, igual ao de antes).
+- **Escala própria de custos** (não os números do mod): aprender skill custa EP (`learn_cost_ep`), uso custa magicula/aura/PV (`cost`). Valores provisórios, ajustar em `data/skills/`.
+- **Skills = dados:** `schemas/skill.schema.json` com blocos `area` (circle/cone, com efeitos `damage`), `buff`, `heal`, `resource_gain`, `sense`. Mais blocos (`projectile`, `status`, `summon`, `shield`...) entram com as magias. Descrições usam `{placeholders}` preenchidos a partir dos blocos (`src/sim/describe.ts`).
+- **Skills de exemplo (uma por categoria):** Pele de Dragão (intrínseca), Autorregeneração (comum), Sentido de Perigo (extra), Predador (única), Devorador Abissal (lendária, **original do jogo**, requer Predador).
+- **Barra 1-9:** skills ativas entram no primeiro slot livre ao aprender. Reordenar/arrastar fica para depois. Magicula e aura regeneram devagar (`player.json`).
+- **Pontos ainda abertos:** perda de EP ao morrer (`epDeathPenalty` do mod) não implementada; conversão magicula→aura (Battlewill) ainda não existe como skill.

@@ -1,0 +1,39 @@
+{
+  "id": "predator",
+  "name_key": "skill.predator.name",
+  "description_key": "skill.predator.desc",
+  "category": "unique",
+  "origin": "mod",
+  "tags": [
+    "plunder",
+    "dark",
+    "melee"
+  ],
+  "activation": "active",
+  "learn_cost_ep": 150,
+  "blocks": [
+    {
+      "type": "area",
+      "shape": "cone",
+      "radius": 2.2,
+      "arc_degrees": 120,
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 30,
+          "damage_type": "dark"
+        }
+      ]
+    },
+    {
+      "type": "resource_gain",
+      "resource": "mp",
+      "of_damage_dealt": 0.5
+    }
+  ],
+  "cost": {
+    "resource": "mp",
+    "amount": 20
+  },
+  "cooldown": 2
+}
