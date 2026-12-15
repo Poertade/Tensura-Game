@@ -1,0 +1,11 @@
+{
+  "id": "axe",
+  "name_key": "item.axe.name",
+  "kind": "tool",
+  "icon_asset_id": "icon_axe",
+  "tool": {
+    "kind": "axe",
+    "power": 2,
+    "durability": 20
+  }
+}

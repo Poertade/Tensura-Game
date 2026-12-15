@@ -1,0 +1,6 @@
+{
+  "id": "plank",
+  "name_key": "item.plank.name",
+  "kind": "material",
+  "icon_asset_id": "icon_plank"
+}

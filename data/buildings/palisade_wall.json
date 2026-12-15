@@ -1,0 +1,17 @@
+{
+  "id": "palisade_wall",
+  "name_key": "building.palisade_wall.name",
+  "description_key": "building.palisade_wall.desc",
+  "asset_id": "palisade_wall",
+  "footprint": {
+    "w": 1,
+    "h": 1
+  },
+  "cost": [
+    {
+      "item_id": "wood",
+      "count": 2
+    }
+  ],
+  "blocks_movement": true
+}

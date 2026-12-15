@@ -1,0 +1,16 @@
+{
+  "id": "loose_stones",
+  "name_key": "resource.loose_stones.name",
+  "asset_id": "loose_stones",
+  "tool": "none",
+  "hp": 1,
+  "drops": [
+    {
+      "item_id": "stone",
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "respawn_seconds": 40,
+  "blocks_movement": false
+}

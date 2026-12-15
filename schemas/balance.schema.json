@@ -12,7 +12,10 @@
     "start_map",
     "ep",
     "hotbar_slots",
-    "default_race"
+    "default_race",
+    "station_radius",
+    "build_range",
+    "gather"
   ],
   "properties": {
     "resistance_base": {
@@ -77,6 +80,34 @@
     "default_race": {
       "type": "string",
       "x-ref": "races"
+    },
+    "station_radius": {
+      "description": "Distancia maxima (tiles) do jogador a uma construcao para usar sua estacao.",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "build_range": {
+      "description": "Distancia maxima (tiles) do jogador ao ponto de construcao.",
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "gather": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bare_hand_power",
+        "heavy_multiplier"
+      ],
+      "properties": {
+        "bare_hand_power": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "heavy_multiplier": {
+          "type": "number",
+          "minimum": 1
+        }
+      }
     }
   }
 }

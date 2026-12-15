@@ -1,0 +1,11 @@
+{
+  "id": "pickaxe",
+  "name_key": "item.pickaxe.name",
+  "kind": "tool",
+  "icon_asset_id": "icon_pickaxe",
+  "tool": {
+    "kind": "pickaxe",
+    "power": 2,
+    "durability": 20
+  }
+}

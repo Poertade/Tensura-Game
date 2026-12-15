@@ -3,6 +3,7 @@ import type { Appearance, Block, GameData, MapDef, SkillDef, StatId } from "../d
 import { curveAt, resistanceMultiplier } from "./numbers.ts";
 import type { Enemy, GameState, InputState } from "./types.ts";
 import { moveWithCollision } from "./world.ts";
+import { hitNode, spawnNodes, tickNodes } from "./village.ts";
 
 export const EMPTY_INPUT: InputState = {
   moveX: 0, moveY: 0, aimX: 0, aimY: 0, run: false, sneak: false, light: false, heavy: false,
@@ -94,8 +95,10 @@ export function createState(
     },
     enemies: [], respawn: [], ep: new Decimal(0), epTotal: new Decimal(0), levels, events: [],
     learned: [], hotbar: Array(data.balance.hotbar_slots).fill(null), cooldowns: {}, warnings: [],
+    inventory: {}, toolWear: {}, nodes: [], buildings: [], blocked: new Set(),
   };
   spawnEnemies(state, data);
+  spawnNodes(state, data, map);
   for (const id of data.races[raceId].starting_skills) grantSkill(state, data, id);
   return state;
 }
@@ -194,6 +197,13 @@ function resolvePlayerAttack(state: GameState, data: GameData, eff: Effective): 
   for (const e of enemiesInShape(state, data, pend.angle, atk.range, atk.arc_degrees)) {
     damageEnemy(state, data, e, atk.damage * eff.damage, atk.type);
   }
+  for (const n of state.nodes) {
+    if (n.respawn > 0) continue;
+    const dx = n.x - p.x, dy = n.y - p.y, dist = Math.hypot(dx, dy);
+    if (dist > atk.range + 0.5) continue;
+    if (dist > 0.5 && angleDiff(Math.atan2(dy, dx), pend.angle) > (atk.arc_degrees * Math.PI) / 360) continue;
+    hitNode(state, data, n, pend.kind === "heavy");
+  }
   p.pending = null;
 }
 
@@ -287,12 +297,12 @@ function stepPlayer(state: GameState, input: InputState, dt: number, data: GameD
 
   if (p.dodgeTimer > 0) {
     const step = Math.min(dt, p.dodgeTimer) * (data.player.dodge.distance / data.player.dodge.duration);
-    [p.x, p.y] = moveWithCollision(map, p.x, p.y, p.dodgeDx * step, p.dodgeDy * step, ps.radius);
+    [p.x, p.y] = moveWithCollision(map, p.x, p.y, p.dodgeDx * step, p.dodgeDy * step, ps.radius, state.blocked);
     p.dodgeTimer -= dt;
   } else if (len > 0) {
     const mult = (input.sneak ? ps.sneak_multiplier : input.run ? ps.run_multiplier : 1) * eff.speed;
     const step = (ps.speed / upt) * mult * dt;
-    [p.x, p.y] = moveWithCollision(map, p.x, p.y, wx * step, wy * step, ps.radius);
+    [p.x, p.y] = moveWithCollision(map, p.x, p.y, wx * step, wy * step, ps.radius, state.blocked);
   }
 
   if (input.slotPressed > 0 && p.dodgeTimer <= 0) castSlot(state, data, input.slotPressed, eff);
@@ -324,7 +334,7 @@ function stepEnemy(state: GameState, e: Enemy, input: InputState, dt: number, da
       e.state = "windup"; e.timer = atk.windup;
     } else if (dist > atk.range * 0.8) {
       const step = (def.stats.speed / upt) * dt;
-      [e.x, e.y] = moveWithCollision(map, e.x, e.y, (dx / dist) * step, (dy / dist) * step, def.stats.radius);
+      [e.x, e.y] = moveWithCollision(map, e.x, e.y, (dx / dist) * step, (dy / dist) * step, def.stats.radius, state.blocked);
     }
   } else if (e.state === "windup") {
     e.timer -= dt;
@@ -368,6 +378,7 @@ export function step(state: GameState, input: InputState, dt: number, data: Game
   for (const b of p.buffs) b.remaining -= dt;
   p.buffs = p.buffs.filter((b) => b.remaining > 0);
   tickPassives(state, data, dt);
+  tickNodes(state, data, dt);
   const eff = effectiveStats(state, data);
 
   if (input.buyUpgrade) buyUpgrade(state, data, input.buyUpgrade);

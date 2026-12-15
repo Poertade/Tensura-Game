@@ -2,6 +2,7 @@ import { Application, Assets, Container, Graphics, Sprite, Text, Texture } from 
 import { gameData } from "../data/loader.ts";
 import type { AssetDef } from "../data/types.ts";
 import type { GameState, SimEvent } from "../sim/types.ts";
+import type { Ghost } from "../ui/village.ts";
 import { tileTypeAt } from "../sim/world.ts";
 import { decorFor } from "./decor.ts";
 import { TILE_H, TILE_W, toScreen, toWorld } from "./iso.ts";
@@ -39,6 +40,7 @@ export class Renderer {
   private swings: { x: number; y: number; angle: number; range: number; arc: number; life: number; kind: string }[] = [];
   private cam = { x: 0, y: 0 };
   private builtMap = "";
+  private ghost: Container | null = null;
 
   async init(): Promise<void> {
     await this.app.init({ resizeTo: window, background: 0x0d0b10, antialias: true });
@@ -79,6 +81,41 @@ export class Renderer {
     g.ellipse(0, 0, w * 0.4, h * 0.1).fill({ color: 0x000000, alpha: 0.35 });
     g.roundRect(-w * a.anchor.x + w * 0.1, -h * a.anchor.y, w * 0.8, h * 0.9, 8).fill(color(a.placeholder_color));
     return g;
+  }
+
+  /** Placeholder de construcao: caixa isometrica com a pegada (w x h tiles) na cor do manifesto. */
+  private boxPlaceholder(a: AssetDef, fw: number, fh: number, alpha = 1): Graphics {
+    const g = new Graphics(), col = color(a.placeholder_color);
+    const P = (x: number, y: number, z = 0) => { const p = toScreen(x, y); return [p.x, p.y - z]; };
+    const H = Math.max(18, a.size.h * 0.45), x0 = -fw / 2, y0 = -fh / 2, x1 = fw / 2, y1 = fh / 2;
+    g.poly([...P(x0, y1), ...P(x1, y1), ...P(x1, y1, H), ...P(x0, y1, H)]).fill({ color: col, alpha }).stroke({ color: 0, alpha: 0.35 * alpha, width: 1 });
+    g.poly([...P(x1, y0), ...P(x1, y1), ...P(x1, y1, H), ...P(x1, y0, H)]).fill({ color: col, alpha }).stroke({ color: 0, alpha: 0.5 * alpha, width: 1 });
+    g.poly([...P(x0, y0, H), ...P(x1, y0, H), ...P(x1, y1, H), ...P(x0, y1, H)]).fill({ color: col, alpha: alpha * 0.85 }).stroke({ color: 0xffffff, alpha: 0.2 * alpha, width: 1 });
+    return g;
+  }
+
+  private nodeView(n: GameState["nodes"][number]): View {
+    const def = gameData.resources[n.resourceId], key = `n${n.uid}`;
+    const asset = gameData.assets[n.respawn > 0 && def.depleted_asset_id ? def.depleted_asset_id : def.asset_id];
+    let v = this.views.get(key);
+    if (v && v.asset !== asset) { v.c.destroy({ children: true }); this.views.delete(key); v = undefined; }
+    if (!v) {
+      const c = new Container(); const sprite = this.makeSprite(asset);
+      c.addChild(sprite ?? this.placeholder(asset));
+      this.entities.addChild(c); v = { c, sprite, asset }; this.views.set(key, v);
+    }
+    return v;
+  }
+
+  private buildingView(b: GameState["buildings"][number]): View {
+    const def = gameData.buildings[b.buildingId], key = `b${b.uid}`, asset = gameData.assets[def.asset_id];
+    let v = this.views.get(key);
+    if (!v) {
+      const c = new Container(); const sprite = this.makeSprite(asset);
+      c.addChild(sprite ?? this.boxPlaceholder(asset, def.footprint.w, def.footprint.h));
+      this.entities.addChild(c); v = { c, sprite, asset }; this.views.set(key, v);
+    }
+    return v;
   }
 
   private tuftPlaceholder(a: AssetDef): Graphics {
@@ -177,13 +214,14 @@ export class Renderer {
     this.floating.push({ text: t, life: 0.9, vy });
   }
 
-  render(state: GameState, dt: number, fmtKill: (ep: SimEvent & { type: "kill" }) => string): void {
+  render(state: GameState, dt: number, fmtKill: (ep: SimEvent & { type: "kill" }) => string, fmtEvent: (e: SimEvent) => string | null, ghost: Ghost | null = null): void {
     if (this.builtMap !== gameData.balance.start_map) this.buildFloor();
 
     for (const e of state.events) {
       if (e.type === "hit") this.spawnFloat(String(Math.round(e.amount)), e.x, e.y, e.target === "enemy" ? 0xffe27a : 0xff6b6b);
       else if (e.type === "kill") this.spawnFloat(fmtKill(e), e.x, e.y, 0x9be7ff, -55);
       else if (e.type === "swing") this.swings.push({ ...e, life: 0.15 });
+      else { const txt = fmtEvent(e); if (txt && "x" in e) this.spawnFloat(txt, e.x, e.y, e.type === "gather" ? 0xb8f0a0 : 0xffb347, -45); }
     }
 
     const p = state.player;
@@ -219,6 +257,19 @@ export class Renderer {
         g.poly([sp.x, sp.y - h - 34, sp.x + 8, sp.y - h - 18, sp.x - 8, sp.y - h - 18]).fill(0xff3b3b);
       }
     }
+    for (const n of state.nodes) {
+      const key = `n${n.uid}`, def = gameData.resources[n.resourceId];
+      const v = this.nodeView(n); alive.add(key);
+      const sp = toScreen(n.x, n.y);
+      v.c.position.set(sp.x, sp.y); v.c.zIndex = n.x + n.y;
+      v.c.visible = n.respawn <= 0 || !!def.depleted_asset_id;
+      v.c.alpha = n.hp < def.hp && n.respawn <= 0 ? 0.65 + 0.35 * (n.hp / def.hp) : 1;
+    }
+    for (const b of state.buildings) {
+      const def = gameData.buildings[b.buildingId], v = this.buildingView(b); alive.add(`b${b.uid}`);
+      const cx = b.tx + def.footprint.w / 2, cy = b.ty + def.footprint.h / 2, sp = toScreen(cx, cy);
+      v.c.position.set(sp.x, sp.y); v.c.zIndex = cx + cy + (def.footprint.w + def.footprint.h - 2) / 2;
+    }
     for (const [key, v] of this.views) if (!alive.has(key)) { v.c.destroy({ children: true }); this.views.delete(key); }
 
     this.swings = this.swings.filter((s) => (s.life -= dt) > 0);
@@ -232,6 +283,22 @@ export class Renderer {
       }
       const col = s.kind === "heavy" ? 0xffb347 : s.kind === "skill" ? 0xb06bff : 0xffffff;
       g.poly(pts).fill({ color: col, alpha: 0.35 * (s.life / 0.15) });
+    }
+
+    this.ghost?.destroy(); this.ghost = null;
+    if (ghost) {
+      const def = gameData.buildings[ghost.buildingId], asset = gameData.assets[def.asset_id];
+      const cx = ghost.tx + def.footprint.w / 2, cy = ghost.ty + def.footprint.h / 2, sp = toScreen(cx, cy);
+      const c = new Container(); c.position.set(sp.x, sp.y); c.zIndex = 10000;
+      const ok = ghost.status === "ok", col = ok ? 0x57e07a : 0xe05757, g2 = new Graphics();
+      const P = (x: number, y: number) => { const q = toScreen(x, y); return [q.x, q.y]; };
+      g2.poly([...P(-def.footprint.w / 2, -def.footprint.h / 2), ...P(def.footprint.w / 2, -def.footprint.h / 2), ...P(def.footprint.w / 2, def.footprint.h / 2), ...P(-def.footprint.w / 2, def.footprint.h / 2)]).fill({ color: col, alpha: 0.4 }).stroke({ color: col, width: 2 });
+      c.addChild(g2);
+      const sprite = this.makeSprite(asset);
+      const body: Container = sprite ?? this.boxPlaceholder(asset, def.footprint.w, def.footprint.h, 0.6);
+      body.alpha = 0.6; if (sprite) sprite.tint = col;
+      c.addChild(body);
+      this.entities.addChild(c); this.ghost = c;
     }
 
     this.floating = this.floating.filter((f) => {

@@ -57,6 +57,26 @@
       "name": "races",
       "glob": "data/races/*.json",
       "schema": "race.schema.json"
+    },
+    {
+      "name": "items",
+      "glob": "data/items/*.json",
+      "schema": "item.schema.json"
+    },
+    {
+      "name": "resources",
+      "glob": "data/resources/*.json",
+      "schema": "resource.schema.json"
+    },
+    {
+      "name": "buildings",
+      "glob": "data/buildings/*.json",
+      "schema": "building.schema.json"
+    },
+    {
+      "name": "recipes",
+      "glob": "data/recipes/*.json",
+      "schema": "recipe.schema.json"
     }
   ],
   "text": {

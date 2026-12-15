@@ -20,6 +20,9 @@ export type SimEvent =
   | { type: "hit"; x: number; y: number; amount: number; target: "enemy" | "player" }
   | { type: "kill"; x: number; y: number; ep: Decimal }
   | { type: "swing"; x: number; y: number; angle: number; range: number; arc: number; kind: "light" | "heavy" | "skill" }
+  | { type: "gather"; x: number; y: number; itemId: string; count: number }
+  | { type: "need_tool"; x: number; y: number; tool: "axe" | "pickaxe" }
+  | { type: "tool_broke"; x: number; y: number; itemId: string }
   | { type: "player_died" };
 
 export interface PendingAttack { kind: "light" | "heavy"; timer: number; angle: number }
@@ -40,6 +43,9 @@ export interface Enemy {
   timer: number; cooldown: number; facing: number;
 }
 
+export interface ResourceNode { uid: number; resourceId: string; x: number; y: number; hp: number; respawn: number; cycle: number }
+export interface Building { uid: number; buildingId: string; tx: number; ty: number }
+
 export interface GameState {
   time: number; nextUid: number; raceId: string; appearance: Appearance;
   player: Player; enemies: Enemy[];
@@ -50,5 +56,10 @@ export interface GameState {
   learned: string[]; hotbar: (string | null)[]; cooldowns: Record<string, number>;
   /** uids de inimigos preparando ataque dentro do alcance de Sentido de Perigo. */
   warnings: number[];
+  /** Inventario sem limite: item -> quantidade. toolWear: usos restantes da ferramenta em uso (por item). */
+  inventory: Record<string, number>; toolWear: Record<string, number>;
+  nodes: ResourceNode[]; buildings: Building[];
+  /** Tiles bloqueados por construcoes e nos solidos (chave "tx,ty"). */
+  blocked: Set<string>;
   events: SimEvent[];
 }

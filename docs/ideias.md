@@ -20,3 +20,10 @@
 3. **Evolução muda a aparência:** ao evoluir de raça (Goblin → Hobgoblin), o jogo oferece camadas novas, só com dados e arte.
 4. **Sprite próprio do Slime (blob)** como forma inicial, evoluindo para humanoide, como no anime.
 5. **Salvar o personagem:** guardar raça, aparência e progresso no navegador (primeiro passo de um sistema de save).
+
+## Marco: vila e construção (Fase 4)
+1. **Baú de depósito** na vila: guardar itens e alimentar receitas de estações próximas automaticamente.
+2. **Durabilidade visível** das ferramentas e opção de reparo na bancada.
+3. **Rotação e arrastar** para erguer trechos de paliçada em linha de uma vez.
+4. **Mutirão de coleta:** futuros moradores com a profissão "lenhador"/"minerador" reutilizando os mesmos nós e receitas.
+5. **Ciclo dia/noite** que faz os recursos rebrotarem e torna a paliçada útil contra ondas.

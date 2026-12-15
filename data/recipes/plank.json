@@ -1,0 +1,14 @@
+{
+  "id": "plank",
+  "station": "workbench",
+  "inputs": [
+    {
+      "item_id": "wood",
+      "count": 2
+    }
+  ],
+  "output": {
+    "item_id": "plank",
+    "count": 1
+  }
+}

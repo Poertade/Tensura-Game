@@ -1,13 +1,5 @@
 import type { MapDef } from "../data/types.ts";
-
-/** Hash determinista (mulberry32) -> [0,1): a mesma posicao sempre gera a mesma decoracao. */
-export function rand(tx: number, ty: number, salt: number): number {
-  let a = (Math.imul(tx, 73856093) ^ Math.imul(ty, 19349663) ^ Math.imul(salt + 1, 83492791)) >>> 0;
-  a = (a + 0x6d2b79f5) >>> 0;
-  let t = Math.imul(a ^ (a >>> 15), 1 | a);
-  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-}
+import { rand } from "../sim/rng.ts";
 
 export interface Decor { assetId: string; x: number; y: number }
 

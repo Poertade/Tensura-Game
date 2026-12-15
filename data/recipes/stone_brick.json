@@ -1,0 +1,14 @@
+{
+  "id": "stone_brick",
+  "station": "forge",
+  "inputs": [
+    {
+      "item_id": "stone",
+      "count": 3
+    }
+  ],
+  "output": {
+    "item_id": "stone_brick",
+    "count": 1
+  }
+}

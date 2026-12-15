@@ -1,0 +1,6 @@
+{
+  "id": "stone_brick",
+  "name_key": "item.stone_brick.name",
+  "kind": "material",
+  "icon_asset_id": "icon_stone_brick"
+}

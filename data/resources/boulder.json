@@ -1,0 +1,16 @@
+{
+  "id": "boulder",
+  "name_key": "resource.boulder.name",
+  "asset_id": "boulder",
+  "tool": "pickaxe",
+  "hp": 8,
+  "drops": [
+    {
+      "item_id": "stone",
+      "min": 3,
+      "max": 5
+    }
+  ],
+  "respawn_seconds": 150,
+  "blocks_movement": true
+}

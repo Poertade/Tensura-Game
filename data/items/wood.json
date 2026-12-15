@@ -1,0 +1,6 @@
+{
+  "id": "wood",
+  "name_key": "item.wood.name",
+  "kind": "resource",
+  "icon_asset_id": "icon_wood"
+}

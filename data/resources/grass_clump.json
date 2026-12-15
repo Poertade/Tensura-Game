@@ -1,0 +1,16 @@
+{
+  "id": "grass_clump",
+  "name_key": "resource.grass_clump.name",
+  "asset_id": "grass_clump",
+  "tool": "none",
+  "hp": 1,
+  "drops": [
+    {
+      "item_id": "fiber",
+      "min": 1,
+      "max": 3
+    }
+  ],
+  "respawn_seconds": 30,
+  "blocks_movement": false
+}

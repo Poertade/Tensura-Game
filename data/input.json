@@ -68,6 +68,15 @@
     ],
     "buy_ap": [
       "KeyL"
+    ],
+    "build_menu": [
+      "KeyB"
+    ],
+    "crafting_menu": [
+      "KeyC"
+    ],
+    "cancel_build": [
+      "Escape"
     ]
   }
 }

@@ -1,0 +1,6 @@
+{
+  "id": "fiber",
+  "name_key": "item.fiber.name",
+  "kind": "resource",
+  "icon_asset_id": "icon_fiber"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "tree",
+  "name_key": "resource.tree.name",
+  "asset_id": "tree",
+  "tool": "axe",
+  "hp": 6,
+  "drops": [
+    {
+      "item_id": "wood",
+      "min": 3,
+      "max": 5
+    }
+  ],
+  "respawn_seconds": 120,
+  "blocks_movement": true
+}

@@ -492,6 +492,198 @@
         "n": "personagem/camadas/hair_pigtails_front_n.png",
         "w": "personagem/camadas/hair_pigtails_front_w.png"
       }
+    },
+    {
+      "id": "tree",
+      "size": {
+        "w": 64,
+        "h": 96
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "placeholder_color": "#2f5a3a"
+    },
+    {
+      "id": "boulder",
+      "size": {
+        "w": 64,
+        "h": 48
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "placeholder_color": "#6b6a7c"
+    },
+    {
+      "id": "fallen_branch",
+      "size": {
+        "w": 32,
+        "h": 24
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "placeholder_color": "#7a5440"
+    },
+    {
+      "id": "loose_stones",
+      "size": {
+        "w": 32,
+        "h": 24
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "placeholder_color": "#8a8a9a"
+    },
+    {
+      "id": "grass_clump",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "placeholder_color": "#7a9a5a"
+    },
+    {
+      "id": "workbench",
+      "size": {
+        "w": 64,
+        "h": 64
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "placeholder_color": "#7a5440"
+    },
+    {
+      "id": "house",
+      "size": {
+        "w": 128,
+        "h": 128
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "placeholder_color": "#5a4a6b"
+    },
+    {
+      "id": "forge",
+      "size": {
+        "w": 128,
+        "h": 112
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "placeholder_color": "#4a4a58"
+    },
+    {
+      "id": "palisade_wall",
+      "size": {
+        "w": 64,
+        "h": 64
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "placeholder_color": "#6a4a35"
+    },
+    {
+      "id": "icon_wood",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#7a5440"
+    },
+    {
+      "id": "icon_stone",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#8a8a9a"
+    },
+    {
+      "id": "icon_fiber",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#7a9a5a"
+    },
+    {
+      "id": "icon_plank",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#a07850"
+    },
+    {
+      "id": "icon_stone_brick",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#6b6a7c"
+    },
+    {
+      "id": "icon_axe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#c4d0e4"
+    },
+    {
+      "id": "icon_pickaxe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#c4d0e4"
     }
   ]
 }
