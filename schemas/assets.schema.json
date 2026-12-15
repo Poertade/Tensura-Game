@@ -3,21 +3,72 @@
   "title": "Manifesto de assets (unica forma de o jogo carregar arte)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["assets"],
+  "required": [
+    "assets"
+  ],
   "properties": {
     "assets": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "file", "size", "anchor"],
+        "required": [
+          "id",
+          "size",
+          "anchor"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-          "file": { "type": "string", "description": "Caminho em assets/approved/. Omitido = placeholder." },
-          "size": { "type": "object", "required": ["w", "h"], "additionalProperties": false, "properties": { "w": { "type": "integer", "minimum": 1 }, "h": { "type": "integer", "minimum": 1 } } },
-          "anchor": { "type": "object", "required": ["x", "y"], "additionalProperties": false, "properties": { "x": { "type": "number" }, "y": { "type": "number" } } },
-          "frames": { "type": "integer", "minimum": 1 },
-          "placeholder_color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "file": {
+            "type": "string",
+            "description": "Caminho em assets/approved/. Omitido = placeholder."
+          },
+          "size": {
+            "type": "object",
+            "required": [
+              "w",
+              "h"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "w": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "h": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "anchor": {
+            "type": "object",
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "description": "Fracao do tamanho (0..1) onde fica o ponto de ancoragem; pes = x 0.5, y 1."
+          },
+          "frames": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "placeholder_color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
         }
       }
     }

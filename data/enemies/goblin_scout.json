@@ -1,8 +1,9 @@
 {
   "id": "goblin_scout",
   "name_key": "enemy.goblin_scout.name",
-  "stats": { "hp": 40, "speed": 80 },
-  "attacks": [{ "id": "club_swing", "damage": 6, "type": "physical" }],
+  "asset_id": "goblin_scout",
+  "stats": { "hp": 40, "speed": 80, "aggro_radius": 6, "radius": 0.3 },
+  "attacks": [{ "id": "club_swing", "damage": 6, "type": "physical", "range": 1.1, "windup": 0.4, "cooldown": 1.2 }],
   "resistance_points": { "physical": 0, "fire": 1 },
   "ep_value": 12
 }

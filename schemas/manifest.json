@@ -1,12 +1,43 @@
 {
   "$comment": "Mapeia arquivos de dados para schemas. Para um novo tipo de dado: criar o schema e adicionar uma linha aqui.",
+  "shared": [
+    "curve.schema.json"
+  ],
   "singles": [
-    { "file": "data/balance.json", "schema": "balance.schema.json" },
-    { "file": "data/input.json", "schema": "input.schema.json" },
-    { "file": "data/assets.json", "schema": "assets.schema.json" }
+    {
+      "file": "data/balance.json",
+      "schema": "balance.schema.json"
+    },
+    {
+      "file": "data/input.json",
+      "schema": "input.schema.json"
+    },
+    {
+      "file": "data/assets.json",
+      "schema": "assets.schema.json"
+    },
+    {
+      "file": "data/player.json",
+      "schema": "player.schema.json"
+    },
+    {
+      "file": "data/upgrades.json",
+      "schema": "upgrades.schema.json"
+    }
   ],
   "collections": [
-    { "name": "enemies", "glob": "data/enemies/*.json", "schema": "enemy.schema.json" }
+    {
+      "name": "enemies",
+      "glob": "data/enemies/*.json",
+      "schema": "enemy.schema.json"
+    },
+    {
+      "name": "maps",
+      "glob": "data/maps/*.json",
+      "schema": "map.schema.json"
+    }
   ],
-  "text": { "dir": "data/text/pt-BR" }
+  "text": {
+    "dir": "data/text/pt-BR"
+  }
 }

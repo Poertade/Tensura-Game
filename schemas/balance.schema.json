@@ -3,11 +3,14 @@
   "title": "Balanceamento global",
   "type": "object",
   "additionalProperties": false,
-  "required": ["resistance_base"],
+  "required": ["resistance_base", "resistance_min", "resistance_max", "units_per_tile", "ep_kill_fraction", "player_respawn_seconds", "start_map"],
   "properties": {
-    "resistance_base": {
-      "description": "Dano final = dano x resistance_base ^ pontos de resistencia.",
-      "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1
-    }
+    "resistance_base": { "description": "Dano final = dano x resistance_base ^ pontos efetivos.", "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+    "resistance_min": { "description": "Menor valor de pontos (fraqueza).", "type": "integer", "maximum": 0 },
+    "resistance_max": { "description": "Teto de pontos.", "type": "integer", "minimum": 0 },
+    "units_per_tile": { "description": "Velocidades nos dados sao em unidades/s; 1 tile = units_per_tile unidades.", "type": "number", "exclusiveMinimum": 0 },
+    "ep_kill_fraction": { "description": "Fracao do ep_value do inimigo recebida ao matar (PROVISORIO ate a pesquisa de EP).", "type": "number", "minimum": 0 },
+    "player_respawn_seconds": { "type": "number", "minimum": 0 },
+    "start_map": { "type": "string", "x-ref": "maps" }
   }
 }

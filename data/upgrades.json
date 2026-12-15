@@ -1,0 +1,9 @@
+{
+  "upgrades": [
+    {
+      "id": "hp", "name_key": "upgrade.hp.name", "stat": "hp",
+      "cost": { "kind": "exponential", "base": 10, "growth": 1.15 },
+      "gain": { "kind": "linear", "base": 0, "step": 10 }
+    }
+  ]
+}

@@ -9,5 +9,12 @@
   "ui.input.sneak": "Modo furtivo",
   "ui.input.attack_light": "Golpe básico",
   "ui.input.attack_heavy": "Golpe pesado",
-  "ui.input.inventory": "Inventário"
+  "ui.input.inventory": "Inventário",
+  "ui.input.buy_hp": "Comprar PV",
+  "ui.hud.hp": "PV {hp}/{max}",
+  "ui.hud.ep": "EP {ep}",
+  "ui.hud.buy": "{name} nv {level} (+{gain}) — custa {cost} EP",
+  "ui.hud.dead": "Você caiu... voltando em {seconds}s",
+  "ui.hud.help": "WASD mover · Espaço esquivar · Ctrl correr · Shift furtivo · Botão esquerdo golpe básico · Botão direito golpe pesado · H comprar PV",
+  "ui.hud.kill": "+{ep} EP"
 }

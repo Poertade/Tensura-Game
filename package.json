@@ -6,17 +6,24 @@
   "description": "Jogo privado inspirado em Tensei Shitara Slime Datta Ken (incremental + RPG de ação + city builder).",
   "scripts": {
     "prepare": "git config core.hooksPath .githooks || true",
+    "dev": "vite",
+    "build": "vite build",
     "validate:data": "tsx tools/validate_data/cli.ts",
     "agent-msg": "tsx tools/agent_msg/cli.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check": "npm run validate:data && npm run typecheck && npm run test"
+    "check": "npm run validate:data && npm run typecheck && npm run test && npm run build"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "ajv": "^8.17.1",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",
+    "vite": "^5.4.21",
     "vitest": "^2.1.0"
+  },
+  "dependencies": {
+    "break_infinity.js": "^2.2.0",
+    "pixi.js": "^8.23.0"
   }
 }
