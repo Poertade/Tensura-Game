@@ -30,5 +30,12 @@
   "ui.storage.prompt": "F: abrir o baú",
   "ui.job.assigned": "{name}: {job}",
   "ui.job.cleared": "{name} parou de trabalhar",
-  "ui.job.no_station": "Aguardando: falta a bancada ou forja"
+  "ui.job.no_station": "Aguardando: falta a bancada ou forja",
+  "event.night_raid.announce": "Goblins rondam a vila na escuridão!",
+  "event.plateau_ambush.announce": "Emboscada no planalto!",
+  "event.forest_ambush.announce": "Algo se move entre as árvores…",
+  "ui.time.clock": "Dia {day} · {hh}:{mm}",
+  "ui.time.night": "Noite",
+  "ui.time.day": "Dia",
+  "ui.job.night": "Descansando: é noite"
 }

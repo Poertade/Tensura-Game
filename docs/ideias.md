@@ -55,3 +55,10 @@
 3. **Novos trabalhos por dados:** fazendeiro, caçador, guarda de torre (reaproveitando `gather`/`craft`/`heal`).
 4. **Prioridades e filas do artesão** (lista de receitas com metas de estoque no baú).
 5. **Ícone/animação de trabalho** sobre a cabeça e itens carregados visíveis nas costas.
+
+## Marco: dia/noite e eventos (Fase 9)
+1. **Luz local:** lampiões, tochas e janelas das casas iluminam um raio à noite (máscara sobre a camada escura).
+2. **Eventos de visitante:** mascate ambulante ou viajante que aparece por tempo limitado em certas regiões/horas.
+3. **Clima por região** (tempestade no planalto, névoa na floresta) usando o mesmo sistema de eventos e tint.
+4. **Torre de guarda/atalaia:** construção que avisa e atrai o foco das ondas; moradores "guarda" patrulham à noite.
+5. **Recompensas de noite:** inimigos noturnos soltam itens raros ou dão EP extra, incentivando enfrentar a onda.

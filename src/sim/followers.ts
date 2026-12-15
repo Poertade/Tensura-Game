@@ -147,7 +147,7 @@ export function nameTarget(state: GameState, data: GameData, ref: TargetRef, kin
     [x, y] = [e.x, e.y];
     // sai do mundo como inimigo; o ponto de nascimento repovoa depois
     state.enemies = state.enemies.filter((o) => o !== e);
-    state.respawn[e.spawnIndex] = currentRespawn(data, e.spawnIndex);
+    if (e.spawnIndex >= 0) state.respawn[e.spawnIndex] = currentRespawn(data, e.spawnIndex);
   } else {
     const n = state.npcs.find((o) => o.uid === ref.uid)!;
     [x, y] = [n.x, n.y]; variant = n.variant;

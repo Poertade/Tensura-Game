@@ -1,0 +1,40 @@
+{
+  "night": {
+    "start": 0.75,
+    "end": 0.2
+  },
+  "tint": [
+    {
+      "at": 0,
+      "color": "#5a6a9a"
+    },
+    {
+      "at": 0.2,
+      "color": "#5a6a9a"
+    },
+    {
+      "at": 0.3,
+      "color": "#ffd9b0"
+    },
+    {
+      "at": 0.4,
+      "color": "#ffffff"
+    },
+    {
+      "at": 0.65,
+      "color": "#ffffff"
+    },
+    {
+      "at": 0.75,
+      "color": "#ffb87a"
+    },
+    {
+      "at": 0.83,
+      "color": "#4a5a8a"
+    },
+    {
+      "at": 1,
+      "color": "#5a6a9a"
+    }
+  ]
+}

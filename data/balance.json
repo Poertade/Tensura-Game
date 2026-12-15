@@ -61,5 +61,12 @@
     "danger_radius": 7,
     "arrive_margin": 0.9,
     "player_range": 3
+  },
+  "time": {
+    "day_seconds": 480,
+    "start_fraction": 0.35
+  },
+  "events": {
+    "max_active": 10
   }
 }

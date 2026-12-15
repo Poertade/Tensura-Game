@@ -88,6 +88,7 @@ async function main(): Promise<void> {
       const inp = input.read(aim);
       if (building) { inp.light = false; inp.heavy = false; }
       step(state, inp, STEP, gameData);
+      for (const ev of state.events) if (ev.type === "event_started") followers.toast(t(gameData.events[ev.eventId].announce_key));
       acc -= STEP;
     }
     const aimNow = renderer.screenToWorld(input.mouseX, input.mouseY);

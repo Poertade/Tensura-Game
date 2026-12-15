@@ -20,7 +20,9 @@
     "followers",
     "world",
     "save",
-    "jobs"
+    "jobs",
+    "time",
+    "events"
   ],
   "properties": {
     "resistance_base": {
@@ -332,6 +334,41 @@
         "player_range": {
           "description": "Distancia maxima do jogador ao bau para abrir o deposito.",
           "type": "number",
+          "minimum": 1
+        }
+      }
+    },
+    "time": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "day_seconds",
+        "start_fraction"
+      ],
+      "properties": {
+        "day_seconds": {
+          "description": "Duracao de um dia completo (s).",
+          "type": "number",
+          "minimum": 10
+        },
+        "start_fraction": {
+          "description": "Hora do dia ao comecar (0-1).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "events": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_active"
+      ],
+      "properties": {
+        "max_active": {
+          "description": "Maximo de inimigos de eventos vivos ao mesmo tempo.",
+          "type": "integer",
           "minimum": 1
         }
       }

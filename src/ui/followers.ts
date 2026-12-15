@@ -124,7 +124,7 @@ export class FollowersUi {
     }
     const status = noHome ? "ui.job.needs_home" : !jd ? null
       : jd.kind === "heal" ? null
-      : f.work?.status === "danger" ? "ui.job.danger" : f.work?.status === "no_chest" ? "ui.job.no_chest"
+      : f.work?.status === "night" ? "ui.job.night" : f.work?.status === "danger" ? "ui.job.danger" : f.work?.status === "no_chest" ? "ui.job.no_chest"
       : f.work?.status === "no_materials" ? "ui.job.no_materials" : f.work?.status === "no_station" ? "ui.job.no_station" : "ui.job.working";
     if (status) el("div", "width:100%;font-size:12px;opacity:.75", row).textContent = t(status, { job: jd ? t(jd.name_key) : "" });
   }

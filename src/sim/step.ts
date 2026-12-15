@@ -4,6 +4,7 @@ import { curveAt, resistanceMultiplier } from "./numbers.ts";
 import type { Enemy, GameState, InputState } from "./types.ts";
 import { moveWithCollision } from "./world.ts";
 import { newExplored, revealAround } from "./explore.ts";
+import { stepEvents } from "./events.ts";
 import { hitNode, spawnNodes, tickNodes } from "./village.ts";
 import { damageFollower, resetFollowers, spawnNpcs, stepFollowers, unitDef } from "./followers.ts";
 
@@ -107,7 +108,7 @@ export function createState(
     enemies: [], respawn: [], ep: new Decimal(0), epTotal: new Decimal(0), levels, events: [],
     learned: [], hotbar: Array(data.balance.hotbar_slots).fill(null), cooldowns: {}, warnings: [],
     inventory: {}, toolWear: {}, nodes: [], buildings: [], blocked: new Set(),
-    npcs: [], followers: [], permLoss: { mp: 0, ap: 0 }, explored: newExplored(map, data.balance.world.map_cell), storage: {},
+    npcs: [], followers: [], permLoss: { mp: 0, ap: 0 }, explored: newExplored(map, data.balance.world.map_cell), storage: {}, eventTimers: {},
   };
   spawnEnemies(state, data);
   for (const b of map.buildings ?? []) state.buildings.push({ uid: state.nextUid++, buildingId: b.building_id, tx: b.tx, ty: b.ty, fixed: true });
@@ -178,7 +179,7 @@ function killEnemy(state: GameState, data: GameData, e: Enemy): void {
   const ep = epGain(data, state.epTotal, def.ep_value);
   state.ep = state.ep.add(ep);
   state.epTotal = state.epTotal.add(ep);
-  state.respawn[e.spawnIndex] = currentMap(data).spawns[e.spawnIndex].respawn_seconds;
+  if (e.spawnIndex >= 0) state.respawn[e.spawnIndex] = currentMap(data).spawns[e.spawnIndex].respawn_seconds;
   state.events.push({ type: "kill", x: e.x, y: e.y, ep });
 }
 
@@ -349,13 +350,23 @@ function stepEnemy(state: GameState, e: Enemy, input: InputState, dt: number, da
   };
   const cur = cands.find((c) => c.id === e.target);
 
+  /** Inimigo de evento sem alvo ao alcance marcha ate o ponto do evento; la chegando, fica parado. */
+  const march = (): boolean => {
+    if (!e.goal) return false;
+    const gd = Math.hypot(e.goal.x - e.x, e.goal.y - e.y);
+    if (gd < 3) { e.goal = undefined; return false; }
+    const step = (def.stats.speed / upt) * dt;
+    e.state = "chase"; e.target = -1; e.facing = Math.atan2(e.goal.y - e.y, e.goal.x - e.x);
+    [e.x, e.y] = moveWithCollision(map, e.x, e.y, ((e.goal.x - e.x) / gd) * step, ((e.goal.y - e.y) / gd) * step, def.stats.radius, state.blocked);
+    return true;
+  };
   if (e.state === "idle") {
     const c = nearest((x) => def.stats.aggro_radius * x.mult);
-    if (c) { e.state = "chase"; e.target = c.id; }
+    if (c) { e.state = "chase"; e.target = c.id; } else march();
   } else if (e.state === "chase") {
     if (!cur || distTo(cur) > def.stats.aggro_radius * 1.5) {
       const c = nearest((x) => def.stats.aggro_radius * x.mult);
-      if (!c) { e.state = "idle"; return; }
+      if (!c) { if (!march()) e.state = "idle"; return; }
       e.target = c.id; return;
     }
     const dx = cur.x - e.x, dy = cur.y - e.y, dist = Math.hypot(dx, dy);
@@ -423,6 +434,7 @@ export function step(state: GameState, input: InputState, dt: number, data: Game
   if (input.buyUpgrade) buyUpgrade(state, data, input.buyUpgrade);
   stepPlayer(state, input, dt, data, map, eff);
   if (p.hp <= 0) return;
+  stepEvents(state, data, dt, map);
   stepFollowers(state, data, dt, map);
   const act = data.balance.world.active_radius;
   for (const e of state.enemies) if (e.state !== "dead" && (e.state !== "idle" || Math.abs(e.x - p.x) <= act && Math.abs(e.y - p.y) <= act)) stepEnemy(state, e, input, dt, data, map, eff);

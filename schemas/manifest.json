@@ -35,6 +35,10 @@
         "hair_colors": "hair_colors",
         "skin_tones": "skin_tones"
       }
+    },
+    {
+      "file": "data/daycycle.json",
+      "schema": "daycycle.schema.json"
     }
   ],
   "collections": [
@@ -92,6 +96,11 @@
       "name": "jobs",
       "glob": "data/jobs/*.json",
       "schema": "job.schema.json"
+    },
+    {
+      "name": "events",
+      "glob": "data/events/*.json",
+      "schema": "event.schema.json"
     },
     {
       "name": "stamps",

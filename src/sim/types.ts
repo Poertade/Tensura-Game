@@ -26,6 +26,7 @@ export type SimEvent =
   | { type: "follower_down"; x: number; y: number }
   | { type: "follower_back"; x: number; y: number }
   | { type: "perm_loss"; x: number; y: number; stat: "mp" | "ap"; fraction: number }
+  | { type: "event_started"; eventId: string }
   | { type: "player_died" };
 
 export interface PendingAttack { kind: "light" | "heavy"; timer: number; angle: number }
@@ -46,6 +47,8 @@ export interface Enemy {
   timer: number; cooldown: number; facing: number;
   /** Alvo atual: 0 = jogador, outro valor = uid de subordinado. */
   target: number;
+  /** Inimigo de evento: id do evento, e ponto para onde marcha enquanto nao ha alvo ao alcance. */
+  eventId?: string; goal?: { x: number; y: number };
 }
 
 export type Stance = "follow" | "hold" | "home";
@@ -62,7 +65,7 @@ export interface Follower {
   target: number; timer: number; cooldown: number;
 }
 /** Estado da maquina de trabalho: alvo = uid do no/construcao; avoid = alvos que travaram o caminho. */
-export interface WorkState { phase: "idle" | "to_node" | "working" | "to_chest" | "to_station" | "crafting"; target: number; timer: number; stuck: number; avoid: number[]; recipe?: string; path?: { x: number; y: number }[]; pathKey?: string; status: "ok" | "danger" | "no_chest" | "no_materials" | "no_station" }
+export interface WorkState { phase: "idle" | "to_node" | "working" | "to_chest" | "to_station" | "crafting"; target: number; timer: number; stuck: number; avoid: number[]; recipe?: string; path?: { x: number; y: number }[]; pathKey?: string; status: "ok" | "night" | "danger" | "no_chest" | "no_materials" | "no_station" }
 export interface Npc { variant: number; uid: number; npcId: string; x: number; y: number; facing: number; agreed: boolean }
 
 export interface ResourceNode { uid: number; resourceId: string; x: number; y: number; hp: number; respawn: number; cycle: number }
@@ -90,5 +93,7 @@ export interface GameState {
   explored: Uint8Array;
   /** Deposito da vila (itens guardados nos baus). */
   storage: Record<string, number>;
+  /** Segundos restantes ate o proximo sorteio de cada evento. */
+  eventTimers: Record<string, number>;
   events: SimEvent[];
 }

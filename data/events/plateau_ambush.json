@@ -1,0 +1,27 @@
+{
+  "id": "plateau_ambush",
+  "announce_key": "event.plateau_ambush.announce",
+  "when": "any",
+  "regions": [
+    "planalto_rochoso"
+  ],
+  "interval_seconds": 90,
+  "chance": 0.35,
+  "target": "player",
+  "spawn_distance": {
+    "min": 10,
+    "max": 14
+  },
+  "groups": [
+    {
+      "enemy_id": "goblin_scout",
+      "min": 2,
+      "max": 2
+    },
+    {
+      "enemy_id": "hobgoblin",
+      "min": 1,
+      "max": 1
+    }
+  ]
+}

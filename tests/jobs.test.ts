@@ -21,6 +21,7 @@ function loadFiles(): Record<string, any> {
 }
 const data = buildGameData(loadFiles());
 data.balance.start_map = "start_area"; // mapa fixo de teste
+data.balance.time.day_seconds = 1e7; // sempre de dia (o ciclo tem testes proprios)
 const DT = 1 / 60;
 const run = (s: ReturnType<typeof createState>, secs: number) => { for (let i = 0; i < secs / DT; i++) step(s, { ...EMPTY_INPUT }, DT, data); };
 
