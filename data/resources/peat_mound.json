@@ -13,5 +13,15 @@
   ],
   "respawn_seconds": 90,
   "blocks_movement": false,
-  "depleted_asset_id": "peat_dug"
+  "depleted_asset_id": "peat_dug",
+  "variants": [
+    {
+      "asset_id": "peat_mound",
+      "depleted_asset_id": "peat_dug"
+    },
+    {
+      "asset_id": "peat_mound_b",
+      "depleted_asset_id": "peat_dug_b"
+    }
+  ]
 }

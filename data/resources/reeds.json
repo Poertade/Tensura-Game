@@ -13,5 +13,15 @@
   ],
   "respawn_seconds": 40,
   "blocks_movement": false,
-  "depleted_asset_id": "reeds_stub"
+  "depleted_asset_id": "reeds_stub",
+  "variants": [
+    {
+      "asset_id": "reeds",
+      "depleted_asset_id": "reeds_stub"
+    },
+    {
+      "asset_id": "reeds_b",
+      "depleted_asset_id": "reeds_stub_b"
+    }
+  ]
 }

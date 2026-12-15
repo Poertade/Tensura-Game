@@ -118,4 +118,4 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - Conteúdo por bioma: pântano = juncos (mão) e monte de turfa (mão), lodo do pântano (domável) e sapo gigante; cavernas = veio de minério e aglomerado de cristal (picareta), morcego (domável) e golem de pedra (resistência física 2).
 - Itens novos (`reed`, `peat`, `ore`, `crystal`) só se vendem ao Odo por marcos (preço melhor com Cinzalto amigável). Sem receitas nem usos novos: a Fase 11 não cria sistemas.
 - Teste novo garante que todas as regiões são alcançáveis a pé a partir do início e que recursos e inimigos novos só nascem em suas regiões.
-- Arte: tiles, recursos, inimigos e ícones dos biomas usam placeholder até a aprovação dos esboços.
+- Arte da Fase 11 aprovada: tiles do pântano = opção 2 (gráfica); tiles da caverna e recursos = ambas as opções como variações (cave_floor 1–8, cave_block 1–6, recursos `*_b`); criaturas = opção 1; ícones = opção 1 (sem moldura).

@@ -1633,7 +1633,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#3d4a30"
+      "placeholder_color": "#3d4a30",
+      "file": "mundo/tile_swamp_floor_1.png"
     },
     {
       "id": "tile_swamp_floor_2",
@@ -1645,7 +1646,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#3d4a30"
+      "placeholder_color": "#3d4a30",
+      "file": "mundo/tile_swamp_floor_2.png"
     },
     {
       "id": "tile_swamp_floor_3",
@@ -1657,7 +1659,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#3d4a30"
+      "placeholder_color": "#3d4a30",
+      "file": "mundo/tile_swamp_floor_3.png"
     },
     {
       "id": "tile_swamp_floor_4",
@@ -1669,7 +1672,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#3d4a30"
+      "placeholder_color": "#3d4a30",
+      "file": "mundo/tile_swamp_floor_4.png"
     },
     {
       "id": "tile_mud_1",
@@ -1681,7 +1685,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#4a3a2a"
+      "placeholder_color": "#4a3a2a",
+      "file": "mundo/tile_mud_1.png"
     },
     {
       "id": "tile_mud_2",
@@ -1693,7 +1698,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#4a3a2a"
+      "placeholder_color": "#4a3a2a",
+      "file": "mundo/tile_mud_2.png"
     },
     {
       "id": "tile_mud_3",
@@ -1705,7 +1711,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#4a3a2a"
+      "placeholder_color": "#4a3a2a",
+      "file": "mundo/tile_mud_3.png"
     },
     {
       "id": "tile_bog_water_1",
@@ -1717,7 +1724,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#2f4a47"
+      "placeholder_color": "#2f4a47",
+      "file": "mundo/tile_bog_water_1.png"
     },
     {
       "id": "tile_bog_water_2",
@@ -1729,7 +1737,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#2f4a47"
+      "placeholder_color": "#2f4a47",
+      "file": "mundo/tile_bog_water_2.png"
     },
     {
       "id": "tile_bog_water_3",
@@ -1741,7 +1750,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#2f4a47"
+      "placeholder_color": "#2f4a47",
+      "file": "mundo/tile_bog_water_3.png"
     },
     {
       "id": "tile_cave_floor_1",
@@ -1753,7 +1763,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#3a3640"
+      "placeholder_color": "#3a3640",
+      "file": "mundo/tile_cave_floor_1.png"
     },
     {
       "id": "tile_cave_floor_2",
@@ -1765,7 +1776,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#3a3640"
+      "placeholder_color": "#3a3640",
+      "file": "mundo/tile_cave_floor_2.png"
     },
     {
       "id": "tile_cave_floor_3",
@@ -1777,7 +1789,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#3a3640"
+      "placeholder_color": "#3a3640",
+      "file": "mundo/tile_cave_floor_3.png"
     },
     {
       "id": "tile_cave_floor_4",
@@ -1789,7 +1802,8 @@
         "x": 0.5,
         "y": 0.381
       },
-      "placeholder_color": "#3a3640"
+      "placeholder_color": "#3a3640",
+      "file": "mundo/tile_cave_floor_4.png"
     },
     {
       "id": "tile_cave_block_1",
@@ -1801,7 +1815,8 @@
         "x": 0.5,
         "y": 0.58
       },
-      "placeholder_color": "#2a2630"
+      "placeholder_color": "#2a2630",
+      "file": "mundo/tile_cave_block_1.png"
     },
     {
       "id": "tile_cave_block_2",
@@ -1813,7 +1828,8 @@
         "x": 0.5,
         "y": 0.58
       },
-      "placeholder_color": "#2a2630"
+      "placeholder_color": "#2a2630",
+      "file": "mundo/tile_cave_block_2.png"
     },
     {
       "id": "tile_cave_block_3",
@@ -1825,7 +1841,8 @@
         "x": 0.5,
         "y": 0.58
       },
-      "placeholder_color": "#2a2630"
+      "placeholder_color": "#2a2630",
+      "file": "mundo/tile_cave_block_3.png"
     },
     {
       "id": "reeds",
@@ -1837,7 +1854,8 @@
         "x": 0.5,
         "y": 0.9
       },
-      "placeholder_color": "#7a9a5a"
+      "placeholder_color": "#7a9a5a",
+      "file": "vila/recursos/reeds.png"
     },
     {
       "id": "reeds_stub",
@@ -1849,7 +1867,8 @@
         "x": 0.5,
         "y": 0.9
       },
-      "placeholder_color": "#5a6a44"
+      "placeholder_color": "#5a6a44",
+      "file": "vila/recursos/reeds_stub.png"
     },
     {
       "id": "peat_mound",
@@ -1861,7 +1880,8 @@
         "x": 0.5,
         "y": 0.7
       },
-      "placeholder_color": "#4a3524"
+      "placeholder_color": "#4a3524",
+      "file": "vila/recursos/peat_mound.png"
     },
     {
       "id": "peat_dug",
@@ -1873,7 +1893,8 @@
         "x": 0.5,
         "y": 0.7
       },
-      "placeholder_color": "#33261a"
+      "placeholder_color": "#33261a",
+      "file": "vila/recursos/peat_dug.png"
     },
     {
       "id": "ore_vein",
@@ -1885,7 +1906,8 @@
         "x": 0.5,
         "y": 0.8
       },
-      "placeholder_color": "#7a6a8a"
+      "placeholder_color": "#7a6a8a",
+      "file": "vila/recursos/ore_vein.png"
     },
     {
       "id": "ore_vein_depleted",
@@ -1897,7 +1919,8 @@
         "x": 0.5,
         "y": 0.8
       },
-      "placeholder_color": "#4a4452"
+      "placeholder_color": "#4a4452",
+      "file": "vila/recursos/ore_vein_depleted.png"
     },
     {
       "id": "crystal_cluster",
@@ -1909,7 +1932,8 @@
         "x": 0.5,
         "y": 0.85
       },
-      "placeholder_color": "#7ac8d8"
+      "placeholder_color": "#7ac8d8",
+      "file": "vila/recursos/crystal_cluster.png"
     },
     {
       "id": "crystal_broken",
@@ -1921,7 +1945,8 @@
         "x": 0.5,
         "y": 0.85
       },
-      "placeholder_color": "#4a7078"
+      "placeholder_color": "#4a7078",
+      "file": "vila/recursos/crystal_broken.png"
     },
     {
       "id": "bog_slime",
@@ -1933,7 +1958,8 @@
         "x": 0.5,
         "y": 0.9375
       },
-      "placeholder_color": "#6a9a5a"
+      "placeholder_color": "#6a9a5a",
+      "file": "inimigos/bog_slime.png"
     },
     {
       "id": "giant_frog",
@@ -1945,7 +1971,8 @@
         "x": 0.5,
         "y": 0.9375
       },
-      "placeholder_color": "#5a8a4a"
+      "placeholder_color": "#5a8a4a",
+      "file": "inimigos/giant_frog.png"
     },
     {
       "id": "cave_bat",
@@ -1957,7 +1984,8 @@
         "x": 0.5,
         "y": 0.9375
       },
-      "placeholder_color": "#5a4a6a"
+      "placeholder_color": "#5a4a6a",
+      "file": "inimigos/cave_bat.png"
     },
     {
       "id": "stone_golem",
@@ -1969,7 +1997,8 @@
         "x": 0.5,
         "y": 0.95
       },
-      "placeholder_color": "#7a7a86"
+      "placeholder_color": "#7a7a86",
+      "file": "inimigos/stone_golem.png"
     },
     {
       "id": "icon_reed",
@@ -1981,7 +2010,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#7a9a5a"
+      "placeholder_color": "#7a9a5a",
+      "file": "vila/icones/icon_reed.png"
     },
     {
       "id": "icon_peat",
@@ -1993,7 +2023,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#4a3524"
+      "placeholder_color": "#4a3524",
+      "file": "vila/icones/icon_peat.png"
     },
     {
       "id": "icon_ore",
@@ -2005,7 +2036,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#7a6a8a"
+      "placeholder_color": "#7a6a8a",
+      "file": "vila/icones/icon_ore.png"
     },
     {
       "id": "icon_crystal",
@@ -2017,7 +2049,203 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#7ac8d8"
+      "placeholder_color": "#7ac8d8",
+      "file": "vila/icones/icon_crystal.png"
+    },
+    {
+      "id": "tile_cave_floor_5",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#3a3640",
+      "file": "mundo/tile_cave_floor_5.png"
+    },
+    {
+      "id": "tile_cave_floor_6",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#3a3640",
+      "file": "mundo/tile_cave_floor_6.png"
+    },
+    {
+      "id": "tile_cave_floor_7",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#3a3640",
+      "file": "mundo/tile_cave_floor_7.png"
+    },
+    {
+      "id": "tile_cave_floor_8",
+      "size": {
+        "w": 64,
+        "h": 42
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.381
+      },
+      "placeholder_color": "#3a3640",
+      "file": "mundo/tile_cave_floor_8.png"
+    },
+    {
+      "id": "tile_cave_block_4",
+      "size": {
+        "w": 64,
+        "h": 62
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.58
+      },
+      "placeholder_color": "#2a2630",
+      "file": "mundo/tile_cave_block_4.png"
+    },
+    {
+      "id": "tile_cave_block_5",
+      "size": {
+        "w": 64,
+        "h": 62
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.58
+      },
+      "placeholder_color": "#2a2630",
+      "file": "mundo/tile_cave_block_5.png"
+    },
+    {
+      "id": "tile_cave_block_6",
+      "size": {
+        "w": 64,
+        "h": 62
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.58
+      },
+      "placeholder_color": "#2a2630",
+      "file": "mundo/tile_cave_block_6.png"
+    },
+    {
+      "id": "reeds_b",
+      "size": {
+        "w": 32,
+        "h": 40
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "placeholder_color": "#7a9a5a",
+      "file": "vila/recursos/reeds_b.png"
+    },
+    {
+      "id": "reeds_stub_b",
+      "size": {
+        "w": 32,
+        "h": 40
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "placeholder_color": "#5a6a44",
+      "file": "vila/recursos/reeds_stub_b.png"
+    },
+    {
+      "id": "peat_mound_b",
+      "size": {
+        "w": 32,
+        "h": 24
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "placeholder_color": "#4a3524",
+      "file": "vila/recursos/peat_mound_b.png"
+    },
+    {
+      "id": "peat_dug_b",
+      "size": {
+        "w": 32,
+        "h": 24
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "placeholder_color": "#33261a",
+      "file": "vila/recursos/peat_dug_b.png"
+    },
+    {
+      "id": "ore_vein_b",
+      "size": {
+        "w": 64,
+        "h": 48
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "placeholder_color": "#7a6a8a",
+      "file": "vila/recursos/ore_vein_b.png"
+    },
+    {
+      "id": "ore_vein_depleted_b",
+      "size": {
+        "w": 64,
+        "h": 48
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "placeholder_color": "#4a4452",
+      "file": "vila/recursos/ore_vein_depleted_b.png"
+    },
+    {
+      "id": "crystal_cluster_b",
+      "size": {
+        "w": 48,
+        "h": 48
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.85
+      },
+      "placeholder_color": "#7ac8d8",
+      "file": "vila/recursos/crystal_cluster_b.png"
+    },
+    {
+      "id": "crystal_broken_b",
+      "size": {
+        "w": 48,
+        "h": 48
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.85
+      },
+      "placeholder_color": "#4a7078",
+      "file": "vila/recursos/crystal_broken_b.png"
     }
   ]
 }
