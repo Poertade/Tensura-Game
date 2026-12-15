@@ -1,6 +1,6 @@
 import { gameData, t } from "../data/loader.ts";
 import { urlOf } from "../render/assetUrls.ts";
-import { applyEffects, optionAvailable } from "../sim/dialogue.ts";
+import { applyEffects, optionAvailable, startNode } from "../sim/dialogue.ts";
 import type { GameState } from "../sim/types.ts";
 import { BTN_CSS, PANEL_CSS, el, hud, setEnabled } from "./dom.ts";
 
@@ -19,7 +19,7 @@ export class DialogueUi {
     const n = this.state().npcs.find((x) => x.uid === npcUid);
     if (!n) return;
     this.npcUid = npcUid; this.npcId = n.npcId; this.variant = n.variant;
-    this.node = gameData.dialogues[gameData.npcs[n.npcId].dialogue_id].start;
+    this.node = startNode(this.state(), gameData, gameData.dialogues[gameData.npcs[n.npcId].dialogue_id]);
     this.isOpen = true; this.box.style.display = "block"; this.render();
   }
 

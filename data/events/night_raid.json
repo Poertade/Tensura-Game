@@ -23,5 +23,15 @@
       "max": 1,
       "min_night": 3
     }
+  ],
+  "dawn_reputation": [
+    {
+      "faction_id": "cinzalto",
+      "amount": 2
+    },
+    {
+      "faction_id": "travelers",
+      "amount": 2
+    }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "id": "goblins",
+  "name_key": "faction.goblins.name",
+  "description_key": "faction.goblins.desc",
+  "start": 0,
+  "kill_penalty": 2,
+  "strike_penalty": 4,
+  "rivals": [
+    {
+      "faction_id": "cinzalto",
+      "kill_bonus": 1
+    }
+  ]
+}

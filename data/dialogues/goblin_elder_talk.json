@@ -44,6 +44,30 @@
           ]
         },
         {
+          "text_key": "dlg.elder.o_offer",
+          "next": "offered",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "fiber",
+              "count": 3
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "fiber",
+              "count": 3
+            },
+            {
+              "type": "change_reputation",
+              "faction_id": "goblins",
+              "amount": 4
+            }
+          ]
+        },
+        {
           "text_key": "dlg.elder.o_bye"
         }
       ]
@@ -55,6 +79,34 @@
           "text_key": "dlg.elder.o_ok"
         }
       ]
+    },
+    "offered": {
+      "text_key": "dlg.elder.offered",
+      "options": [
+        {
+          "text_key": "dlg.elder.o_ok"
+        }
+      ]
+    },
+    "refuse": {
+      "text_key": "dlg.elder.refuse",
+      "options": [
+        {
+          "text_key": "dlg.elder.o_bye"
+        }
+      ]
     }
-  }
+  },
+  "start_if": [
+    {
+      "node": "refuse",
+      "requires": [
+        {
+          "type": "reputation_max",
+          "faction_id": "goblins",
+          "value": -50
+        }
+      ]
+    }
+  ]
 }

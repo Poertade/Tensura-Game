@@ -15,6 +15,7 @@ export interface Balance {
   save: { autosave_seconds: number; slots: number };
   time: { day_seconds: number; start_fraction: number };
   events: { max_active: number };
+  reputation: { min: number; max: number; friendly: number; hostile: number; hostile_aggro_multiplier: number };
   jobs: { danger_radius: number; arrive_margin: number; player_range: number };
   station_radius: number; build_range: number; gather: { bare_hand_power: number; heavy_multiplier: number }; player_respawn_seconds: number; start_map: string;
 }
@@ -30,6 +31,7 @@ export interface EnemyDef {
   id: string; name_key: string; asset_id: string; tags?: string[];
   stats: { hp: number; speed: number; aggro_radius: number; radius: number };
   attacks: EnemyAttack[]; resistance_points?: Record<string, number>; ep_value: number;
+  faction?: string;
   tamable?: { hp_threshold: number }; evolves_to?: string; evolve_ep_cost?: number; scale?: number;
 }
 export interface NpcDef extends EnemyDef { dialogue_id: string; named: boolean; portrait_asset_id?: string; variants?: { asset_id: string; portrait_asset_id?: string }[] }
@@ -39,12 +41,13 @@ export type NamingKind = "subdue" | "evolve" | "endow";
 export type DialogueCond =
   | { type: "ep_total_min"; value: number } | { type: "race"; race_id: string }
   | { type: "has_item"; item_id: string; count: number } | { type: "free_housing"; count: number }
-  | { type: "building_count"; building_id: string; count: number };
+  | { type: "building_count"; building_id: string; count: number }
+  | { type: "reputation_min" | "reputation_max"; faction_id: string; value: number };
 export type DialogueEffect =
   | { type: "agree_to_serve" } | { type: "join_village" }
-  | { type: "give_item" | "take_item"; item_id: string; count: number } | { type: "give_ep"; amount: number };
+  | { type: "give_item" | "take_item"; item_id: string; count: number } | { type: "give_ep"; amount: number } | { type: "change_reputation"; faction_id: string; amount: number };
 export interface DialogueOption { text_key: string; next?: string; requires?: DialogueCond[]; hint_key?: string; effects?: DialogueEffect[] }
-export interface DialogueDef { id: string; start: string; nodes: Record<string, { text_key: string; options: DialogueOption[] }> }
+export interface DialogueDef { id: string; start: string; start_if?: { node: string; requires: DialogueCond[] }[]; nodes: Record<string, { text_key: string; options: DialogueOption[] }> }
 export type StatId = "hp" | "mp" | "ap";
 export interface RaceDef {
   id: string; name_key: string; description_key: string; tags?: string[];
@@ -137,7 +140,13 @@ export interface DayCycleDef { night: { start: number; end: number }; tint: { at
 export interface EventDef {
   id: string; announce_key: string; when: "night" | "day" | "any"; regions?: string[]; interval_seconds: number; chance: number;
   min_night?: number; scale_per_night?: number; max_scale?: number; target: "village" | "player"; spawn_distance: { min: number; max: number };
-  groups: { enemy_id: string; min: number; max: number; min_night?: number }[];
+  groups?: { enemy_id: string; min: number; max: number; min_night?: number }[];
+  spawn_npc?: { npc_id: string; max_alive: number }; requires_reputation?: { faction_id: string; min: number };
+  dawn_reputation?: { faction_id: string; amount: number }[];
+}
+export interface FactionDef {
+  id: string; name_key: string; description_key: string; start: number; kill_penalty?: number; strike_penalty?: number;
+  rivals?: { faction_id: string; kill_bonus: number }[];
 }
 export interface RecipeDef { id: string; station: string; inputs: ItemStack[]; output: ItemStack }
 export interface InputDef { bindings: Record<string, string[]> }
@@ -145,6 +154,6 @@ export interface InputDef { bindings: Record<string, string[]> }
 export interface GameData {
   balance: Balance; player: PlayerDef; upgrades: UpgradeDef[]; assets: Record<string, AssetDef>;
   enemies: Record<string, EnemyDef>; worlds: Record<string, WorldDef>; stamps: Record<string, StampDef>; npcs: Record<string, NpcDef>; dialogues: Record<string, DialogueDef>; skills: Record<string, SkillDef>; races: Record<string, RaceDef>;
-  items: Record<string, ItemDef>; resources: Record<string, ResourceDef>; buildings: Record<string, BuildingDef>; recipes: Record<string, RecipeDef>; jobs: Record<string, JobDef>; events: Record<string, EventDef>; daycycle: DayCycleDef; appearance: AppearanceDef; maps: Record<string, MapDef>; input: InputDef;
+  items: Record<string, ItemDef>; resources: Record<string, ResourceDef>; buildings: Record<string, BuildingDef>; recipes: Record<string, RecipeDef>; jobs: Record<string, JobDef>; events: Record<string, EventDef>; factions: Record<string, FactionDef>; daycycle: DayCycleDef; appearance: AppearanceDef; maps: Record<string, MapDef>; input: InputDef;
   text: Record<string, string>;
 }

@@ -101,6 +101,9 @@
     ],
     "world_map": [
       "KeyM"
+    ],
+    "reputation": [
+      "KeyR"
     ]
   }
 }

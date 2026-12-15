@@ -62,3 +62,10 @@
 3. **Clima por região** (tempestade no planalto, névoa na floresta) usando o mesmo sistema de eventos e tint.
 4. **Torre de guarda/atalaia:** construção que avisa e atrai o foco das ondas; moradores "guarda" patrulham à noite.
 5. **Recompensas de noite:** inimigos noturnos soltam itens raros ou dão EP extra, incentivando enfrentar a onda.
+
+## Marco: facções e reputação (Fase 10)
+1. **Missões de entrega e caça** (quadro de avisos na estalagem) com recompensa em marcos e reputação.
+2. **Guardas de Cinzalto** hostis a quem tem reputação negativa, e que defendem o portão contra as ondas.
+3. **Loja dinâmica:** preços que mudam por reputação de forma contínua, estoque limitado que se renova.
+4. **Aliado do clã goblin:** reputação máxima libera goblins selvagens como moradores sem nomeação e uma skill de clã.
+5. **Mais facções da série** (ex.: Floresta de Jura) com diplomacia entre elas e eventos de guerra.

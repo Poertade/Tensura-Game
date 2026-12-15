@@ -69,6 +69,29 @@
           }
         }
       }
+    },
+    "start_if": {
+      "description": "Pontos de entrada alternativos, testados em ordem antes de 'start'.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "node",
+          "requires"
+        ],
+        "properties": {
+          "node": {
+            "type": "string"
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/cond"
+            }
+          }
+        }
+      }
     }
   },
   "definitions": {
@@ -84,7 +107,9 @@
             "race",
             "has_item",
             "free_housing",
-            "building_count"
+            "building_count",
+            "reputation_min",
+            "reputation_max"
           ]
         },
         "value": {
@@ -105,6 +130,10 @@
         "count": {
           "type": "integer",
           "minimum": 1
+        },
+        "faction_id": {
+          "type": "string",
+          "x-ref": "factions"
         }
       },
       "additionalProperties": false
@@ -121,7 +150,8 @@
             "join_village",
             "give_item",
             "take_item",
-            "give_ep"
+            "give_ep",
+            "change_reputation"
           ]
         },
         "item_id": {
@@ -133,8 +163,11 @@
           "minimum": 1
         },
         "amount": {
-          "type": "number",
-          "minimum": 0
+          "type": "number"
+        },
+        "faction_id": {
+          "type": "string",
+          "x-ref": "factions"
         }
       },
       "additionalProperties": false

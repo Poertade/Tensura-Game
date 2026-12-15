@@ -15,7 +15,7 @@ export interface SaveData {
   player: { x: number; y: number; facing: number; hp: number; mp: number; ap: number; deadTimer: number };
   ep: string; epTotal: string; levels: Record<string, number>;
   learned: string[]; hotbar: (string | null)[]; cooldowns: Record<string, number>;
-  inventory: Record<string, number>; toolWear: Record<string, number>; storage?: Record<string, number>; eventTimers?: Record<string, number>;
+  inventory: Record<string, number>; toolWear: Record<string, number>; storage?: Record<string, number>; eventTimers?: Record<string, number>; reputation?: Record<string, number>; activeNight?: number; eventNights?: Record<string, number>;
   buildings: { uid: number; buildingId: string; tx: number; ty: number }[];
   npcs: Npc[]; followers: Follower[]; permLoss: { mp: number; ap: number };
   /** Nevoa do mapa como texto de "0"/"1". */
@@ -29,7 +29,7 @@ export function serializeState(s: GameState): SaveData {
     player: { x: p.x, y: p.y, facing: p.facing, hp: p.hp, mp: p.mp, ap: p.ap, deadTimer: p.deadTimer },
     ep: s.ep.toString(), epTotal: s.epTotal.toString(), levels: { ...s.levels },
     learned: [...s.learned], hotbar: [...s.hotbar], cooldowns: { ...s.cooldowns },
-    inventory: { ...s.inventory }, toolWear: { ...s.toolWear }, storage: { ...s.storage }, eventTimers: { ...s.eventTimers },
+    inventory: { ...s.inventory }, toolWear: { ...s.toolWear }, storage: { ...s.storage }, eventTimers: { ...s.eventTimers }, reputation: { ...s.reputation }, activeNight: s.activeNight, eventNights: { ...s.eventNights },
     buildings: s.buildings.filter((b) => !b.fixed).map((b) => ({ uid: b.uid, buildingId: b.buildingId, tx: b.tx, ty: b.ty })),
     npcs: s.npcs.map((n) => ({ ...n })), followers: s.followers.map((f) => ({ ...f })), permLoss: { ...s.permLoss },
     explored: Array.from(s.explored, (v) => (v ? "1" : "0")).join(""),
@@ -62,13 +62,16 @@ export function deserializeState(data: GameData, raw: unknown): GameState {
   s.toolWear = Object.fromEntries(Object.entries(sv.toolWear ?? {}).filter(([id, n]) => data.items[id] && num(n, 0) > 0));
   s.storage = Object.fromEntries(Object.entries(sv.storage ?? {}).filter(([id, n]) => data.items[id] && num(n, 0) > 0));
   s.eventTimers = Object.fromEntries(Object.entries(sv.eventTimers ?? {}).filter(([id, v]) => data.events[id] && num(v, 0) > 0));
+  for (const f of Object.values(data.factions)) s.reputation[f.id] = Math.max(data.balance.reputation.min, Math.min(data.balance.reputation.max, num(sv.reputation?.[f.id], f.start)));
+  s.activeNight = Math.max(0, Math.floor(num(sv.activeNight, 0)));
+  s.eventNights = Object.fromEntries(Object.entries(sv.eventNights ?? {}).filter(([id, v]) => data.events[id] && num(v, 0) > 0));
   s.permLoss = { mp: Math.max(0, num(sv.permLoss?.mp, 0)), ap: Math.max(0, num(sv.permLoss?.ap, 0)) };
 
   for (const b of sv.buildings ?? []) {
     if (data.buildings[b.buildingId]) s.buildings.push({ uid: b.uid, buildingId: b.buildingId, tx: b.tx, ty: b.ty });
   }
   const npcUids = new Set(s.npcs.map((n) => n.uid));
-  s.npcs = (sv.npcs ?? []).filter((n) => data.npcs[n.npcId] && npcUids.has(n.uid)).map((n) => ({ ...n }));
+  s.npcs = (sv.npcs ?? []).filter((n) => data.npcs[n.npcId] && (npcUids.has(n.uid) || n.uid >= baseUid)).map((n) => ({ ...n }));
   const buildingUids = new Set(s.buildings.map((b) => b.uid));
   s.followers = (sv.followers ?? []).filter((f) => f.defId && unitDef(data, f.defId)).map((f) => ({
     ...f, job: f.job && data.jobs[f.job] ? f.job : null, jobRecipe: f.jobRecipe && data.recipes[f.jobRecipe] ? f.jobRecipe : null,

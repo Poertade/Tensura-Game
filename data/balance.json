@@ -68,5 +68,12 @@
   },
   "events": {
     "max_active": 10
+  },
+  "reputation": {
+    "min": -100,
+    "max": 100,
+    "friendly": 50,
+    "hostile": -50,
+    "hostile_aggro_multiplier": 1.5
   }
 }

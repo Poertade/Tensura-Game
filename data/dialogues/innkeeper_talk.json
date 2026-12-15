@@ -24,6 +24,10 @@
           ]
         },
         {
+          "text_key": "dlg.inn.o_work",
+          "next": "work"
+        },
+        {
           "text_key": "dlg.inn.o_bye"
         }
       ]
@@ -54,6 +58,135 @@
           "next": "greet"
         }
       ]
+    },
+    "work": {
+      "text_key": "dlg.inn.work",
+      "options": [
+        {
+          "text_key": "dlg.inn.o_deliver_wood",
+          "next": "work_done",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "wood",
+              "count": 6
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "wood",
+              "count": 6
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 3
+            },
+            {
+              "type": "change_reputation",
+              "faction_id": "cinzalto",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.inn.o_deliver_brick",
+          "next": "work_done",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "stone_brick",
+              "count": 2
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "stone_brick",
+              "count": 2
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 5
+            },
+            {
+              "type": "change_reputation",
+              "faction_id": "cinzalto",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.inn.o_round",
+          "next": "round_done",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ash_mark",
+              "count": 3
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ash_mark",
+              "count": 3
+            },
+            {
+              "type": "change_reputation",
+              "faction_id": "travelers",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.inn.o_back",
+          "next": "greet"
+        }
+      ]
+    },
+    "work_done": {
+      "text_key": "dlg.inn.work_done",
+      "options": [
+        {
+          "text_key": "dlg.inn.o_back",
+          "next": "work"
+        }
+      ]
+    },
+    "round_done": {
+      "text_key": "dlg.inn.round_done",
+      "options": [
+        {
+          "text_key": "dlg.inn.o_back",
+          "next": "work"
+        }
+      ]
+    },
+    "refuse": {
+      "text_key": "dlg.inn.refuse",
+      "options": [
+        {
+          "text_key": "dlg.inn.o_bye"
+        }
+      ]
     }
-  }
+  },
+  "start_if": [
+    {
+      "node": "refuse",
+      "requires": [
+        {
+          "type": "reputation_max",
+          "faction_id": "cinzalto",
+          "value": -50
+        }
+      ]
+    }
+  ]
 }

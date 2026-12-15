@@ -5,6 +5,7 @@ import type { Enemy, GameState, InputState } from "./types.ts";
 import { moveWithCollision } from "./world.ts";
 import { newExplored, revealAround } from "./explore.ts";
 import { stepEvents } from "./events.ts";
+import { aggroMultiplier, initialReputation, onEnemyKilled, onNpcStruck } from "./reputation.ts";
 import { hitNode, spawnNodes, tickNodes } from "./village.ts";
 import { damageFollower, resetFollowers, spawnNpcs, stepFollowers, unitDef } from "./followers.ts";
 
@@ -108,7 +109,7 @@ export function createState(
     enemies: [], respawn: [], ep: new Decimal(0), epTotal: new Decimal(0), levels, events: [],
     learned: [], hotbar: Array(data.balance.hotbar_slots).fill(null), cooldowns: {}, warnings: [],
     inventory: {}, toolWear: {}, nodes: [], buildings: [], blocked: new Set(),
-    npcs: [], followers: [], permLoss: { mp: 0, ap: 0 }, explored: newExplored(map, data.balance.world.map_cell), storage: {}, eventTimers: {},
+    npcs: [], followers: [], permLoss: { mp: 0, ap: 0 }, explored: newExplored(map, data.balance.world.map_cell), storage: {}, eventTimers: {}, reputation: initialReputation(data), activeNight: 0, eventNights: {},
   };
   spawnEnemies(state, data);
   for (const b of map.buildings ?? []) state.buildings.push({ uid: state.nextUid++, buildingId: b.building_id, tx: b.tx, ty: b.ty, fixed: true });
@@ -181,6 +182,7 @@ function killEnemy(state: GameState, data: GameData, e: Enemy): void {
   state.epTotal = state.epTotal.add(ep);
   if (e.spawnIndex >= 0) state.respawn[e.spawnIndex] = currentMap(data).spawns[e.spawnIndex].respawn_seconds;
   state.events.push({ type: "kill", x: e.x, y: e.y, ep });
+  onEnemyKilled(state, data, e);
 }
 
 /** Aplica dano a um inimigo (com resistencia) e devolve o dano efetivo. */
@@ -188,6 +190,7 @@ export function damageEnemy(state: GameState, data: GameData, e: Enemy, amount: 
   const def = data.enemies[e.defId];
   const dmg = amount * resistanceMultiplier(def.resistance_points?.[type] ?? 0, penetration, data.balance);
   e.hp -= dmg;
+  if (e.state === "idle") { e.state = "chase"; e.target = 0; } // quem apanha reage, mesmo sendo amigavel
   state.events.push({ type: "hit", x: e.x, y: e.y, amount: dmg, target: "enemy" });
   if (e.hp <= 0) killEnemy(state, data, e);
   return dmg;
@@ -210,6 +213,12 @@ function resolvePlayerAttack(state: GameState, data: GameData, eff: Effective): 
   state.events.push({ type: "swing", x: p.x, y: p.y, angle: pend.angle, range: atk.range, arc: atk.arc_degrees, kind: pend.kind });
   for (const e of enemiesInShape(state, data, pend.angle, atk.range, atk.arc_degrees)) {
     damageEnemy(state, data, e, atk.damage * eff.damage, atk.type);
+  }
+  for (const n of state.npcs) { // NPCs nao morrem, mas golpeá-los custa reputacao
+    const dx = n.x - p.x, dy = n.y - p.y, dist = Math.hypot(dx, dy), r = data.npcs[n.npcId].stats.radius;
+    if (dist > atk.range + r) continue;
+    if (dist > r && angleDiff(Math.atan2(dy, dx), pend.angle) > (atk.arc_degrees * Math.PI) / 360) continue;
+    onNpcStruck(state, data, n);
   }
   for (const n of state.nodes) {
     if (n.respawn > 0) continue;
@@ -361,7 +370,7 @@ function stepEnemy(state: GameState, e: Enemy, input: InputState, dt: number, da
     return true;
   };
   if (e.state === "idle") {
-    const c = nearest((x) => def.stats.aggro_radius * x.mult);
+    const am = aggroMultiplier(state, data, e), c = nearest((x) => def.stats.aggro_radius * x.mult * am);
     if (c) { e.state = "chase"; e.target = c.id; } else march();
   } else if (e.state === "chase") {
     if (!cur || distTo(cur) > def.stats.aggro_radius * 1.5) {

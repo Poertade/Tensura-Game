@@ -15,7 +15,7 @@
   "ui.hud.ep": "EP {ep}",
   "ui.hud.buy": "{name} nv {level} (+{gain}) — custa {cost} EP",
   "ui.hud.dead": "Você caiu... voltando em {seconds}s",
-  "ui.hud.help": "WASD mover · Espaço esquivar · Ctrl correr · Shift furtivo · Botão esquerdo/direito golpes (também coletam) · 1-9 skills · K skills · E inventário · C criar · B construir · P subordinados · M mapa · Esc menu · F interagir · H/J/L comprar PV/magicula/aura",
+  "ui.hud.help": "WASD mover · Espaço esquivar · Ctrl correr · Shift furtivo · Botão esquerdo/direito golpes (também coletam) · 1-9 skills · K skills · E inventário · C criar · B construir · P subordinados · M mapa · R reputação · Esc menu · F interagir · H/J/L comprar PV/magicula/aura",
   "ui.hud.kill": "+{ep} EP",
   "ui.input.toggle_skills": "Skills",
   "ui.hud.mp": "Magicula {mp}/{max}",
@@ -152,5 +152,14 @@
   "ui.map.legend_ally": "Subordinados",
   "ui.map.legend_npc": "Pessoas",
   "ui.map.legend_build": "Construções",
-  "ui.time.hm": "{h}h {m}min"
+  "ui.time.hm": "{h}h {m}min",
+  "ui.rep.title": "Reputação (R para fechar)",
+  "ui.rep.tier.hostile": "Hostil",
+  "ui.rep.tier.neutral": "Neutro",
+  "ui.rep.tier.friendly": "Amigável",
+  "ui.rep.tier.ally": "Aliado",
+  "ui.rep.changed": "{name}: {amount} ({tier})",
+  "ui.rep.float": "{amount} {name}",
+  "ui.rep.help": "Matar membros de uma facção, ferir NPCs e fazer favores muda a reputação.",
+  "ui.rep.value": "{value}"
 }

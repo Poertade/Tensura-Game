@@ -18,5 +18,13 @@
   "building.forge.name": "Forja",
   "building.forge.desc": "Estação de refino: transforma pedra em tijolos.",
   "building.palisade_wall.name": "Paliçada",
-  "building.palisade_wall.desc": "Trecho de muro que bloqueia o caminho."
+  "building.palisade_wall.desc": "Trecho de muro que bloqueia o caminho.",
+  "item.ash_mark.name": "Marco de cinza",
+  "faction.cinzalto.name": "Cinzalto",
+  "faction.cinzalto.desc": "A cidade murada do planalto. Comerciantes e estalajadeiros valorizam quem ajuda e protege a vila.",
+  "faction.goblins.name": "Clã goblin",
+  "faction.goblins.desc": "Os goblins da clareira e da floresta. Matar os seus irrita o clã; com a sua amizade, os selvagens deixam você em paz.",
+  "faction.travelers.name": "Viajantes",
+  "faction.travelers.desc": "Andarilhos independentes. Gostam de vilas seguras e generosas, e podem querer morar nela.",
+  "event.traveler_arrival.announce": "Um viajante chegou perto da vila."
 }

@@ -1,13 +1,655 @@
 {
   "id": "merchant_trade",
   "start": "greet",
+  "start_if": [
+    {
+      "node": "refuse",
+      "requires": [
+        {
+          "type": "reputation_max",
+          "faction_id": "cinzalto",
+          "value": -50
+        }
+      ]
+    },
+    {
+      "node": "greet_f",
+      "requires": [
+        {
+          "type": "reputation_min",
+          "faction_id": "cinzalto",
+          "value": 50
+        }
+      ]
+    }
+  ],
   "nodes": {
     "greet": {
       "text_key": "dlg.merchant.greet",
       "options": [
         {
+          "text_key": "dlg.merchant.o_buy",
+          "next": "buy"
+        },
+        {
+          "text_key": "dlg.merchant.o_sell",
+          "next": "sell"
+        },
+        {
+          "text_key": "dlg.merchant.o_barter",
+          "next": "barter"
+        },
+        {
+          "text_key": "dlg.merchant.o_who",
+          "next": "who"
+        },
+        {
+          "text_key": "dlg.merchant.o_bye"
+        }
+      ]
+    },
+    "greet_f": {
+      "text_key": "dlg.merchant.greet_f",
+      "options": [
+        {
+          "text_key": "dlg.merchant.o_buy",
+          "next": "buy_f"
+        },
+        {
+          "text_key": "dlg.merchant.o_sell",
+          "next": "sell_f"
+        },
+        {
+          "text_key": "dlg.merchant.o_barter",
+          "next": "barter"
+        },
+        {
+          "text_key": "dlg.merchant.o_who",
+          "next": "who"
+        },
+        {
+          "text_key": "dlg.merchant.o_bye"
+        }
+      ]
+    },
+    "refuse": {
+      "text_key": "dlg.merchant.refuse",
+      "options": [
+        {
+          "text_key": "dlg.merchant.o_bye"
+        }
+      ]
+    },
+    "buy": {
+      "text_key": "dlg.merchant.buy",
+      "options": [
+        {
+          "text_key": "dlg.merchant.b_wood",
+          "next": "buy",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ash_mark",
+              "count": 2
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ash_mark",
+              "count": 2
+            },
+            {
+              "type": "give_item",
+              "item_id": "wood",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.b_plank",
+          "next": "buy",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ash_mark",
+              "count": 4
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ash_mark",
+              "count": 4
+            },
+            {
+              "type": "give_item",
+              "item_id": "plank",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.b_stone",
+          "next": "buy",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ash_mark",
+              "count": 2
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ash_mark",
+              "count": 2
+            },
+            {
+              "type": "give_item",
+              "item_id": "stone",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.b_stone_brick",
+          "next": "buy",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ash_mark",
+              "count": 3
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ash_mark",
+              "count": 3
+            },
+            {
+              "type": "give_item",
+              "item_id": "stone_brick",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.b_axe",
+          "next": "buy",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ash_mark",
+              "count": 8
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ash_mark",
+              "count": 8
+            },
+            {
+              "type": "give_item",
+              "item_id": "axe",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.b_pickaxe",
+          "next": "buy",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ash_mark",
+              "count": 8
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ash_mark",
+              "count": 8
+            },
+            {
+              "type": "give_item",
+              "item_id": "pickaxe",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.o_back",
+          "next": "greet"
+        }
+      ]
+    },
+    "buy_f": {
+      "text_key": "dlg.merchant.buy_f",
+      "options": [
+        {
+          "text_key": "dlg.merchant.bf_wood",
+          "next": "buy_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ash_mark",
+              "count": 2
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ash_mark",
+              "count": 2
+            },
+            {
+              "type": "give_item",
+              "item_id": "wood",
+              "count": 6
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.bf_plank",
+          "next": "buy_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ash_mark",
+              "count": 3
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ash_mark",
+              "count": 3
+            },
+            {
+              "type": "give_item",
+              "item_id": "plank",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.bf_stone",
+          "next": "buy_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ash_mark",
+              "count": 2
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ash_mark",
+              "count": 2
+            },
+            {
+              "type": "give_item",
+              "item_id": "stone",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.bf_stone_brick",
+          "next": "buy_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ash_mark",
+              "count": 2
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ash_mark",
+              "count": 2
+            },
+            {
+              "type": "give_item",
+              "item_id": "stone_brick",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.bf_axe",
+          "next": "buy_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ash_mark",
+              "count": 6
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ash_mark",
+              "count": 6
+            },
+            {
+              "type": "give_item",
+              "item_id": "axe",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.bf_pickaxe",
+          "next": "buy_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ash_mark",
+              "count": 6
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ash_mark",
+              "count": 6
+            },
+            {
+              "type": "give_item",
+              "item_id": "pickaxe",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.o_back",
+          "next": "greet_f"
+        }
+      ]
+    },
+    "sell": {
+      "text_key": "dlg.merchant.sell",
+      "options": [
+        {
+          "text_key": "dlg.merchant.s_wood",
+          "next": "sell",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "wood",
+              "count": 6
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "wood",
+              "count": 6
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.s_stone",
+          "next": "sell",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "stone",
+              "count": 4
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "stone",
+              "count": 4
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.s_fiber",
+          "next": "sell",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "fiber",
+              "count": 6
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "fiber",
+              "count": 6
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.s_plank",
+          "next": "sell",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "plank",
+              "count": 2
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "plank",
+              "count": 2
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.s_stone_brick",
+          "next": "sell",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "stone_brick",
+              "count": 1
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "stone_brick",
+              "count": 1
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.o_back",
+          "next": "greet"
+        }
+      ]
+    },
+    "sell_f": {
+      "text_key": "dlg.merchant.sell_f",
+      "options": [
+        {
+          "text_key": "dlg.merchant.sf_wood",
+          "next": "sell_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "wood",
+              "count": 4
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "wood",
+              "count": 4
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.sf_stone",
+          "next": "sell_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "stone",
+              "count": 3
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "stone",
+              "count": 3
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.sf_fiber",
+          "next": "sell_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "fiber",
+              "count": 4
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "fiber",
+              "count": 4
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.sf_plank",
+          "next": "sell_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "plank",
+              "count": 2
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "plank",
+              "count": 2
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.sf_stone_brick",
+          "next": "sell_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "stone_brick",
+              "count": 1
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "stone_brick",
+              "count": 1
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.o_back",
+          "next": "greet_f"
+        }
+      ]
+    },
+    "barter": {
+      "text_key": "dlg.merchant.barter",
+      "options": [
+        {
           "text_key": "dlg.merchant.t_plank",
-          "next": "deal",
+          "next": "barter",
           "requires": [
             {
               "type": "has_item",
@@ -31,7 +673,7 @@
         },
         {
           "text_key": "dlg.merchant.t_brick",
-          "next": "deal",
+          "next": "barter",
           "requires": [
             {
               "type": "has_item",
@@ -55,7 +697,7 @@
         },
         {
           "text_key": "dlg.merchant.t_plank_fiber",
-          "next": "deal",
+          "next": "barter",
           "requires": [
             {
               "type": "has_item",
@@ -79,7 +721,7 @@
         },
         {
           "text_key": "dlg.merchant.t_axe",
-          "next": "deal",
+          "next": "barter",
           "requires": [
             {
               "type": "has_item",
@@ -112,23 +754,8 @@
           ]
         },
         {
-          "text_key": "dlg.merchant.o_who",
-          "next": "who"
-        },
-        {
-          "text_key": "dlg.merchant.o_bye"
-        }
-      ]
-    },
-    "deal": {
-      "text_key": "dlg.merchant.deal",
-      "options": [
-        {
-          "text_key": "dlg.merchant.o_more",
+          "text_key": "dlg.merchant.o_back",
           "next": "greet"
-        },
-        {
-          "text_key": "dlg.merchant.o_bye"
         }
       ]
     },
@@ -138,6 +765,18 @@
         {
           "text_key": "dlg.merchant.o_back",
           "next": "greet"
+        }
+      ]
+    },
+    "deal": {
+      "text_key": "dlg.merchant.deal",
+      "options": [
+        {
+          "text_key": "dlg.merchant.o_more",
+          "next": "barter"
+        },
+        {
+          "text_key": "dlg.merchant.o_bye"
         }
       ]
     }
