@@ -1,0 +1,25 @@
+{
+  "id": "giant_frog",
+  "name_key": "enemy.giant_frog.name",
+  "asset_id": "giant_frog",
+  "stats": {
+    "hp": 70,
+    "speed": 95,
+    "aggro_radius": 6,
+    "radius": 0.35
+  },
+  "attacks": [
+    {
+      "id": "tongue_lash",
+      "damage": 7,
+      "type": "physical",
+      "range": 2.2,
+      "windup": 0.5,
+      "cooldown": 1.6
+    }
+  ],
+  "resistance_points": {
+    "physical": 0
+  },
+  "ep_value": 150
+}

@@ -1,0 +1,28 @@
+{
+  "id": "cave_bat",
+  "name_key": "enemy.cave_bat.name",
+  "asset_id": "cave_bat",
+  "stats": {
+    "hp": 30,
+    "speed": 120,
+    "aggro_radius": 8,
+    "radius": 0.25
+  },
+  "attacks": [
+    {
+      "id": "bite",
+      "damage": 4,
+      "type": "physical",
+      "range": 0.9,
+      "windup": 0.25,
+      "cooldown": 0.8
+    }
+  ],
+  "resistance_points": {
+    "physical": 0
+  },
+  "ep_value": 90,
+  "tamable": {
+    "hp_threshold": 0.5
+  }
+}

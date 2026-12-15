@@ -111,3 +111,11 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - Moeda: item `ash_mark` (marco de cinza), obtido vendendo ao Odo ou fazendo favores na estalagem; escambo continua disponível. Preços são dados de diálogo.
 - Painel de reputação (R). Ícone do marco usa placeholder (arte pendente).
 - Arte da Fase 10 aprovada: ícone do marco de cinza = opção 1 (moeda cinza com muralha gravada).
+
+## 2026-12-15 (Fase 11: pântano e cavernas)
+- Mundo ampliado para 192×192 tiles (24×24 chunks). Cidade e clareira inicial ficam nas mesmas coordenadas; as novas regiões ocupam o leste e o sul, e as três antigas só se estendem para as bordas.
+- Duas regiões novas em `overworld.json`: `pantano_sombrio` (chão de pântano, lama e água de brejo, tudo caminhável) e `cavernas_profundas` (chão de caverna e blocos altos `cave_block`, não caminháveis, que formam salões e túneis). Caverna é região do mesmo mapa, sem troca de mapa.
+- Conteúdo por bioma: pântano = juncos (mão) e monte de turfa (mão), lodo do pântano (domável) e sapo gigante; cavernas = veio de minério e aglomerado de cristal (picareta), morcego (domável) e golem de pedra (resistência física 2).
+- Itens novos (`reed`, `peat`, `ore`, `crystal`) só se vendem ao Odo por marcos (preço melhor com Cinzalto amigável). Sem receitas nem usos novos: a Fase 11 não cria sistemas.
+- Teste novo garante que todas as regiões são alcançáveis a pé a partir do início e que recursos e inimigos novos só nascem em suas regiões.
+- Arte: tiles, recursos, inimigos e ícones dos biomas usam placeholder até a aprovação dos esboços.

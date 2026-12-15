@@ -1,0 +1,17 @@
+{
+  "id": "reeds",
+  "name_key": "resource.reeds.name",
+  "asset_id": "reeds",
+  "tool": "none",
+  "hp": 1,
+  "drops": [
+    {
+      "item_id": "reed",
+      "min": 1,
+      "max": 3
+    }
+  ],
+  "respawn_seconds": 40,
+  "blocks_movement": false,
+  "depleted_asset_id": "reeds_stub"
+}

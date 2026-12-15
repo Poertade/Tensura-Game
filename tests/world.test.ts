@@ -23,9 +23,9 @@ const data = buildGameData(loadFiles());
 const world = data.worlds.overworld, map = data.maps.overworld;
 
 describe("mundo gerado", () => {
-  it("e o mapa inicial do jogo, com o tamanho pedido (128x128 tiles em chunks de 8)", () => {
+  it("e o mapa inicial do jogo, com o tamanho pedido (192x192 tiles em chunks de 8)", () => {
     expect(data.balance.start_map).toBe("overworld");
-    expect(map.chunks).toHaveLength(256);
+    expect(map.chunks).toHaveLength(576);
     expect(map.chunk_size).toBe(8);
     expect(map.chunks.every((c) => c.rows.length === 8 && c.rows.every((r) => r.length === 8))).toBe(true);
   });
@@ -60,14 +60,40 @@ describe("mundo gerado", () => {
     for (const e of s.enemies) expect(Math.hypot(e.x - s.player.x, e.y - s.player.y)).toBeGreaterThan(world.safe_radius ?? 0);
   });
 
-  it("tem as tres regioes, nos de recurso e inimigos de cada uma", () => {
+  it("tem as cinco regioes, nos de recurso e inimigos de cada uma", () => {
     const seen = new Set<string>();
     for (const n of map.resource_nodes) seen.add(regionAt(map, n.x, n.y)!.id);
-    expect(seen.size).toBe(3);
+    expect(seen.size).toBe(5);
     const spawnRegions = new Set(map.spawns.map((sp) => regionAt(map, sp.x, sp.y)!.id));
-    expect(spawnRegions.size).toBe(3);
+    expect(spawnRegions.size).toBe(5);
     expect(map.resource_nodes.length).toBeGreaterThan(300);
     expect(map.spawns.some((sp) => sp.enemy_id === "hobgoblin")).toBe(true);
+  });
+
+  it("pantano e cavernas: recursos e inimigos proprios, nenhum fora da regiao", () => {
+    const by = (ids: string[], key: "resource_id" | "enemy_id", list: { x: number; y: number }[]) =>
+      list.filter((n) => ids.includes((n as any)[key])).every((n) => ["pantano_sombrio", "cavernas_profundas"].includes(regionAt(map, n.x, n.y)!.id));
+    expect(by(["reeds", "peat_mound", "ore_vein", "crystal_cluster"], "resource_id", map.resource_nodes)).toBe(true);
+    expect(by(["bog_slime", "giant_frog", "cave_bat", "stone_golem"], "enemy_id", map.spawns)).toBe(true);
+    for (const id of ["reeds", "peat_mound", "ore_vein", "crystal_cluster"]) expect(map.resource_nodes.some((n) => n.resource_id === id)).toBe(true);
+    for (const id of ["bog_slime", "giant_frog", "cave_bat", "stone_golem"]) expect(map.spawns.some((n) => n.enemy_id === id)).toBe(true);
+  });
+
+  it("do inicio se chega a pe a todas as regioes (pantano e cavernas incluidos)", () => {
+    const s = createState(data), M = map.chunk_size * 24;
+    const seen = new Set<string>([`${Math.floor(s.player.x)},${Math.floor(s.player.y)}`]), q: [number, number][] = [[Math.floor(s.player.x), Math.floor(s.player.y)]];
+    const reached = new Set<string>();
+    while (q.length) {
+      const [x, y] = q.shift()!;
+      reached.add(regionAt(map, x + 0.5, y + 0.5)!.id);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx, ny = y + dy, k = `${nx},${ny}`;
+        if (nx < 0 || ny < 0 || nx >= M || ny >= M || seen.has(k)) continue;
+        const tt = map.tile_types[tileTypeAt(map, nx, ny) ?? ""];
+        if (tt?.walkable) { seen.add(k); q.push([nx, ny]); }
+      }
+    }
+    expect([...reached].sort()).toEqual(world.regions.map((r) => r.id).sort());
   });
 
   it("nenhum recurso, inimigo ou NPC nasce em agua funda, rocha ou dentro de bloqueios", () => {
