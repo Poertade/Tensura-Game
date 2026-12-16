@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Estilo visual: efeito de recorte de papel nos seres (granulado, tremida do traco, sombra de contato)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["paper"],
+  "properties": {
+    "paper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "grain", "boil", "contact_shadow"],
+      "properties": {
+        "enabled": { "description": "Liga/desliga tudo (tambem com ?paper=0 na URL).", "type": "boolean" },
+        "grain": {
+          "description": "Textura de papel multiplicada sobre o mundo (ancorada ao mundo, nao a tela).",
+          "type": "object", "additionalProperties": false, "required": ["strength", "scale", "tone"],
+          "properties": {
+            "strength": { "description": "0 = sem granulado, 1 = forte.", "type": "number", "minimum": 0, "maximum": 1 },
+            "scale": { "description": "Tamanho do grao (1 = nativo).", "type": "number", "exclusiveMinimum": 0 },
+            "tone": { "description": "Cor de fundo do papel (levemente quente).", "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+          }
+        },
+        "boil": {
+          "description": "Tremida do traco: a cada tique o sprite do ser recebe uma pequena rotacao/escala/deslocamento sorteados (nao toca o resto do mundo).",
+          "type": "object", "additionalProperties": false, "required": ["fps", "rotation_deg", "scale", "offset_px"],
+          "properties": {
+            "fps": { "description": "Quadros por segundo da tremida (0 = desliga).", "type": "number", "minimum": 0 },
+            "rotation_deg": { "type": "number", "minimum": 0 },
+            "scale": { "description": "Variacao de escala (fracao).", "type": "number", "minimum": 0 },
+            "offset_px": { "type": "number", "minimum": 0 }
+          }
+        },
+        "contact_shadow": {
+          "description": "Elipse escura sob os pes dos seres (largura/altura = fracao do tamanho logico do sprite).",
+          "type": "object", "additionalProperties": false, "required": ["alpha", "width", "height"],
+          "properties": {
+            "alpha": { "type": "number", "minimum": 0, "maximum": 1 },
+            "width": { "type": "number", "exclusiveMinimum": 0 },
+            "height": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

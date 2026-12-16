@@ -1,4 +1,4 @@
-import { Application, Assets, Container, Graphics, Sprite, Text, Texture } from "pixi.js";
+import { Application, Assets, Container, Graphics, Sprite, Text, Texture, TilingSprite } from "pixi.js";
 import { gameData, t } from "../data/loader.ts";
 import { followerName, unitAssetId, unitDef } from "../sim/followers.ts";
 import type { AssetDef, MapDef } from "../data/types.ts";
@@ -8,11 +8,38 @@ import { tileTypeAt } from "../sim/world.ts";
 import { timeOfDay, tintAt } from "../sim/time.ts";
 import { regionAt } from "../sim/worldgen.ts";
 import { Lighting, type LightSpec } from "./lighting.ts";
+import { rand } from "../sim/rng.ts";
 import { decorFor } from "./decor.ts";
 import { TILE_H, TILE_W, toScreen, toWorld } from "./iso.ts";
 
 import { characterLayers } from "./character.ts";
 import { urlOf } from "./assetUrls.ts";
+
+/** Efeito de papel ativo? (data/style.json, desligavel com ?paper=0 na URL). */
+const paperOn = (): boolean => gameData.style.paper.enabled && new URLSearchParams(location.search).get("paper") !== "0";
+
+/** Textura de papel ladrilhavel: tom de fundo + granulado + fibras curtas (multiplicada sobre o mundo). */
+function paperTexture(tone: string): Texture {
+  const n = 256, cv = document.createElement("canvas"); cv.width = cv.height = n;
+  const ctx = cv.getContext("2d")!;
+  ctx.fillStyle = tone; ctx.fillRect(0, 0, n, n);
+  const img = ctx.getImageData(0, 0, n, n), d = img.data;
+  for (let i = 0; i < n * n; i++) { // granulado fino
+    const g = 1 - rand(i, 7, 3) * 0.16 - (rand(i, 9, 5) > 0.97 ? 0.12 : 0);
+    d[i * 4] *= g; d[i * 4 + 1] *= g; d[i * 4 + 2] *= g;
+  }
+  ctx.putImageData(img, 0, 0);
+  ctx.lineCap = "round";
+  for (let i = 0; i < 170; i++) { // fibras (com repeticao nas bordas para ladrilhar)
+    const x = rand(i, 1, 11) * n, y = rand(i, 2, 11) * n, a = rand(i, 3, 11) * Math.PI * 2, len = 4 + rand(i, 4, 11) * 12;
+    ctx.strokeStyle = `rgba(90,70,50,${0.05 + rand(i, 5, 11) * 0.07})`; ctx.lineWidth = 0.6 + rand(i, 6, 11) * 0.8;
+    for (const [ox, oy] of [[0, 0], [n, 0], [-n, 0], [0, n], [0, -n]]) {
+      ctx.beginPath(); ctx.moveTo(x + ox, y + oy); ctx.lineTo(x + ox + Math.cos(a) * len, y + oy + Math.sin(a) * len); ctx.stroke();
+    }
+  }
+  const tex = Texture.from(cv); tex.source.style.addressMode = "repeat";
+  return tex;
+}
 
 const color = (hex: string | undefined) => (hex ? parseInt(hex.slice(1), 16) : 0xff00ff);
 type Dir = "s" | "e" | "n" | "w";
@@ -52,6 +79,8 @@ export class Renderer {
   private blends = new Map<string, Texture | null>();
   /** Iluminacao do ciclo dia/noite: retangulo de tela inteira que multiplica as cores. */
   private lighting!: Lighting;
+  private grain: TilingSprite | null = null;
+  private baseScale = new WeakMap<Sprite, { x: number; y: number }>();
   private lightByAsset = new Map<string, (typeof gameData.lighting.sources)[number]>();
 
   async init(): Promise<void> {
@@ -61,6 +90,12 @@ export class Renderer {
     this.floor.sortableChildren = true;
     this.world.addChild(this.floor, this.fx, this.entities, this.floats);
     this.app.stage.addChild(this.world);
+    if (paperOn()) {
+      const gr = gameData.style.paper.grain;
+      this.grain = new TilingSprite({ texture: paperTexture(gr.tone), width: 2, height: 2 });
+      this.grain.blendMode = "multiply"; this.grain.alpha = gr.strength; this.grain.tileScale.set(gr.scale);
+      this.app.stage.addChild(this.grain);
+    }
     this.lighting = new Lighting(this.app.renderer);
     this.app.stage.addChild(this.lighting.fog, this.lighting.overlay);
     for (const l of gameData.lighting.sources) this.lightByAsset.set(l.asset_id, l);
@@ -271,12 +306,37 @@ export class Renderer {
       const sprite = this.makeSprite(asset);
       c.addChild(sprite ?? this.placeholder(asset));
       // sombra sob os pes
-      const sh = new Graphics().ellipse(0, 0, asset.size.w * 0.28, asset.size.h * 0.05).fill({ color: 0, alpha: 0.3 });
-      c.addChildAt(sh, 0);
+      c.addChildAt(this.contactShadow(asset, !key.startsWith("p")), 0);
       this.entities.addChild(c);
       v = { c, sprite, asset }; this.views.set(key, v);
     }
     return v;
+  }
+
+  /** Sombra elíptica sob os pés; seres usam o estilo de papel (data/style.json), props mantêm a sombra simples. */
+  private contactShadow(a: AssetDef, being: boolean): Graphics {
+    const cs = gameData.style.paper.contact_shadow, p = being && paperOn();
+    return new Graphics().ellipse(0, 0, a.size.w * (p ? cs.width : 0.28), a.size.h * (p ? cs.height : 0.05)).fill({ color: 0, alpha: p ? cs.alpha : 0.3 });
+  }
+
+  /** Tremida do traço: sprites dos seres recebem micro-rotacao/escala/deslocamento sorteados a cada tique (fps do estilo). */
+  private applyBoil(time: number): void {
+    const b = gameData.style.paper.boil;
+    if (!paperOn() || b.fps <= 0) return;
+    const tick = Math.floor(time * b.fps);
+    for (const [key, v] of this.views) {
+      const c0 = key.charCodeAt(0);
+      if (key !== "player" && c0 !== 101 && c0 !== 109 && c0 !== 102) continue; // player, e(nemigos), m(NPCs), f(subordinados)
+      const seed = key === "player" ? 1 : Number(key.slice(1)) + 7 * c0;
+      const r = (k: number) => rand(seed, tick, k) * 2 - 1;
+      const rot = r(1) * b.rotation_deg * Math.PI / 180, sc = 1 + r(2) * b.scale, ox = r(3) * b.offset_px, oy = r(4) * b.offset_px;
+      for (const sp of v.layers ? v.layers.map((l) => l.sprite) : [v.sprite]) {
+        if (!sp) continue;
+        let base = this.baseScale.get(sp);
+        if (!base) { base = { x: sp.scale.x, y: sp.scale.y }; this.baseScale.set(sp, base); }
+        sp.rotation = rot; sp.scale.set(base.x * sc, base.y * (2 - sc)); sp.position.set(ox, oy);
+      }
+    }
   }
 
   /** Personagem em camadas (corpo/cabelo/etc. tingidos pela aparencia escolhida). */
@@ -285,7 +345,7 @@ export class Renderer {
     if (v) return v;
     const base = gameData.assets[gameData.player.asset_id];
     const c = new Container();
-    c.addChild(new Graphics().ellipse(0, 0, base.size.w * 0.28, base.size.h * 0.05).fill({ color: 0, alpha: 0.3 }));
+    c.addChild(this.contactShadow(base, true));
     const layers: NonNullable<View["layers"]> = [];
     for (const l of characterLayers(gameData, state.raceId, state.appearance)) {
       const asset = gameData.assets[l.assetId];
@@ -478,6 +538,8 @@ export class Renderer {
       if (this.lightByAsset.has(def.asset_id)) lightSrc.push({ x: cx, y: cy, assetId: def.asset_id, uid: 1000 + b.uid });
     }
     this.updateLighting(state, map, dt, lightSrc);
+    this.applyBoil(state.time);
+    if (this.grain) { this.grain.width = this.app.screen.width; this.grain.height = this.app.screen.height; this.grain.tilePosition.set(this.world.x, this.world.y); }
     for (const [key, v] of this.views) if (!alive.has(key)) { v.c.destroy({ children: true }); this.views.delete(key); }
 
     this.swings = this.swings.filter((s) => (s.life -= dt) > 0);
