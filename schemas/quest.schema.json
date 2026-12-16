@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Modelo de missao do quadro de avisos (o quadro sorteia instancias a partir dele)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "title_key", "desc_key", "faction_id", "count_min", "count_max", "marks_per_unit", "reputation"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "kind": {
+      "description": "gather: entregar itens (consumidos); hunt: matar inimigos depois de aceitar; build: construir N construcoes depois de aceitar.",
+      "enum": ["gather", "hunt", "build"]
+    },
+    "title_key": { "type": "string", "x-text-key": true },
+    "desc_key": { "description": "Texto com {count} e {target}.", "type": "string", "x-text-key": true },
+    "faction_id": { "description": "Faccao que publica a missao (recebe a reputacao).", "type": "string", "x-ref": "factions" },
+    "item_ids": { "description": "Alvos possiveis (kind gather).", "type": "array", "minItems": 1, "items": { "type": "string", "x-ref": "items" } },
+    "enemy_ids": { "description": "Alvos possiveis (kind hunt).", "type": "array", "minItems": 1, "items": { "type": "string", "x-ref": "enemies" } },
+    "building_ids": { "description": "Alvos possiveis (kind build).", "type": "array", "minItems": 1, "items": { "type": "string", "x-ref": "buildings" } },
+    "count_min": { "type": "integer", "minimum": 1 },
+    "count_max": { "type": "integer", "minimum": 1 },
+    "marks_base": { "description": "Marcos de cinza fixos.", "type": "number", "minimum": 0 },
+    "marks_per_unit": { "description": "Marcos de cinza por unidade pedida.", "type": "number", "minimum": 0 },
+    "reputation": { "description": "Reputacao ganha com a faccao ao concluir.", "type": "number", "minimum": 0 },
+    "min_reputation": { "description": "So aparece no quadro com reputacao >= isto.", "type": "number" }
+  }
+}

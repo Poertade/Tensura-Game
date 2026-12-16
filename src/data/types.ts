@@ -16,6 +16,7 @@ export interface Balance {
   time: { day_seconds: number; start_fraction: number };
   events: { max_active: number };
   reputation: { min: number; max: number; friendly: number; hostile: number; hostile_aggro_multiplier: number };
+  quests: { board_size: number; max_active: number; currency_item_id: string };
   jobs: { danger_radius: number; arrive_margin: number; player_range: number };
   station_radius: number; build_range: number; gather: { bare_hand_power: number; heavy_multiplier: number }; player_respawn_seconds: number; start_map: string;
 }
@@ -151,7 +152,12 @@ export interface ResourceDef {
 }
 export interface BuildingDef {
   id: string; name_key: string; description_key: string; asset_id: string; footprint: { w: number; h: number };
-  cost: ItemStack[]; provides_station?: string; housing?: { capacity: number }; blocks_movement: boolean; storage?: boolean;
+  cost: ItemStack[]; provides_station?: string; housing?: { capacity: number }; blocks_movement: boolean; storage?: boolean; buildable?: boolean;
+}
+export interface QuestDef {
+  id: string; kind: "gather" | "hunt" | "build"; title_key: string; desc_key: string; faction_id: string;
+  item_ids?: string[]; enemy_ids?: string[]; building_ids?: string[];
+  count_min: number; count_max: number; marks_base?: number; marks_per_unit: number; reputation: number; min_reputation?: number;
 }
 export interface JobDef {
   id: string; name_key: string; description_key: string; icon_asset_id: string; kind: "gather" | "craft" | "heal";
@@ -181,6 +187,6 @@ export interface InputDef { bindings: Record<string, string[]> }
 export interface GameData {
   balance: Balance; player: PlayerDef; upgrades: UpgradeDef[]; assets: Record<string, AssetDef>;
   enemies: Record<string, EnemyDef>; worlds: Record<string, WorldDef>; stamps: Record<string, StampDef>; npcs: Record<string, NpcDef>; dialogues: Record<string, DialogueDef>; skills: Record<string, SkillDef>; races: Record<string, RaceDef>;
-  items: Record<string, ItemDef>; resources: Record<string, ResourceDef>; buildings: Record<string, BuildingDef>; recipes: Record<string, RecipeDef>; jobs: Record<string, JobDef>; events: Record<string, EventDef>; factions: Record<string, FactionDef>; daycycle: DayCycleDef; lighting: LightingDef; appearance: AppearanceDef; maps: Record<string, MapDef>; input: InputDef;
+  items: Record<string, ItemDef>; resources: Record<string, ResourceDef>; buildings: Record<string, BuildingDef>; recipes: Record<string, RecipeDef>; jobs: Record<string, JobDef>; quests: Record<string, QuestDef>; events: Record<string, EventDef>; factions: Record<string, FactionDef>; daycycle: DayCycleDef; lighting: LightingDef; appearance: AppearanceDef; maps: Record<string, MapDef>; input: InputDef;
   text: Record<string, string>;
 }

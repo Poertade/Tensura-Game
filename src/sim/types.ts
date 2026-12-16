@@ -30,6 +30,7 @@ export type SimEvent =
   | { type: "reputation"; factionId: string; amount: number; value: number; x?: number; y?: number }
   | { type: "boss_phase"; x: number; y: number; bossId: string; phase: number }
   | { type: "boss_down"; x: number; y: number; bossId: string }
+  | { type: "quest_done"; questId: string; marks: number }
   | { type: "player_died" };
 
 export interface PendingAttack { kind: "light" | "heavy"; timer: number; angle: number }
@@ -83,6 +84,9 @@ export interface Npc { variant: number; uid: number; npcId: string; x: number; y
 export interface ResourceNode { uid: number; resourceId: string; x: number; y: number; hp: number; respawn: number; cycle: number }
 export interface Building { uid: number; buildingId: string; tx: number; ty: number; /** Pronta no mapa (cidade): serve de estacao, nao conta como moradia. */ fixed?: boolean }
 
+/** Missao do quadro de avisos (instancia sorteada de um modelo de data/quests). baseline = construcoes ja existentes ao aceitar. */
+export interface Quest { uid: number; templateId: string; targetId: string; count: number; marks: number; accepted: boolean; progress: number; baseline: number }
+
 export interface GameState {
   time: number; nextUid: number; raceId: string; appearance: Appearance;
   player: Player; enemies: Enemy[];
@@ -113,5 +117,7 @@ export interface GameState {
   reputation: Record<string, number>;
   /** Noite em curso (0 de dia) e, por evento, a ultima noite em que ocorreu (recompensas ao amanhecer). */
   activeNight: number; eventNights: Record<string, number>;
+  /** Quadro de avisos: missoes disponiveis (accepted=false) e aceitas; dia do ultimo sorteio e contadores. */
+  quests: Quest[]; questDay: number; questSeq: number; questsDone: number;
   events: SimEvent[];
 }

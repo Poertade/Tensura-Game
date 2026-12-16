@@ -1,0 +1,16 @@
+{
+  "id": "hunt_swamp",
+  "kind": "hunt",
+  "title_key": "quest.hunt_swamp.title",
+  "desc_key": "quest.hunt_swamp.desc",
+  "faction_id": "travelers",
+  "enemy_ids": [
+    "bog_slime",
+    "giant_frog"
+  ],
+  "count_min": 4,
+  "count_max": 9,
+  "marks_base": 2,
+  "marks_per_unit": 1.2,
+  "reputation": 3
+}

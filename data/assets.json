@@ -2896,6 +2896,18 @@
       },
       "placeholder_color": "#f0cf6a",
       "file": "vila/icones/icon_hihiirokane_armor.png"
+    },
+    {
+      "id": "quest_board",
+      "size": {
+        "w": 64,
+        "h": 80
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "placeholder_color": "#6a4a2e"
     }
   ]
 }

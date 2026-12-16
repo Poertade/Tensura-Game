@@ -1,0 +1,16 @@
+{
+  "id": "hunt_goblins",
+  "kind": "hunt",
+  "title_key": "quest.hunt_goblins.title",
+  "desc_key": "quest.hunt_goblins.desc",
+  "faction_id": "cinzalto",
+  "enemy_ids": [
+    "goblin_scout",
+    "hobgoblin"
+  ],
+  "count_min": 4,
+  "count_max": 8,
+  "marks_base": 2,
+  "marks_per_unit": 1.2,
+  "reputation": 3
+}

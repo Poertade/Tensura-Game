@@ -75,6 +75,10 @@
         }
       }
     },
+    "buildable": {
+      "description": "false = so existe colocada no mapa (ex.: quadro de avisos); nao aparece no menu de construcao.",
+      "type": "boolean"
+    },
     "storage": {
       "description": "Bau: aceita itens do deposito da vila (guardados em GameState.storage).",
       "type": "boolean"

@@ -1,0 +1,18 @@
+{
+  "id": "build_houses",
+  "kind": "build",
+  "title_key": "quest.build_houses.title",
+  "desc_key": "quest.build_houses.desc",
+  "faction_id": "cinzalto",
+  "building_ids": [
+    "house",
+    "palisade_wall",
+    "chest",
+    "workbench"
+  ],
+  "count_min": 1,
+  "count_max": 4,
+  "marks_base": 2,
+  "marks_per_unit": 3,
+  "reputation": 3
+}

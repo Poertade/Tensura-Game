@@ -1,0 +1,14 @@
+{
+  "id": "quest_board",
+  "name_key": "building.quest_board.name",
+  "description_key": "building.quest_board.desc",
+  "asset_id": "quest_board",
+  "footprint": {
+    "w": 1,
+    "h": 1
+  },
+  "cost": [],
+  "blocks_movement": true,
+  "provides_station": "quest_board",
+  "buildable": false
+}

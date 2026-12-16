@@ -18,6 +18,7 @@ import { MapUi } from "./ui/map.ts";
 import { StorageUi } from "./ui/storage.ts";
 import { ReputationUi } from "./ui/reputation.ts";
 import { BossUi } from "./ui/boss.ts";
+import { QuestUi } from "./ui/quests.ts";
 import { tierOf } from "./sim/reputation.ts";
 import { loadSlot, writeSlot } from "./ui/saves.ts";
 import type { GameState } from "./sim/types.ts";
@@ -57,6 +58,7 @@ async function main(): Promise<void> {
   const storage = new StorageUi(() => state);
   const reputation = new ReputationUi(() => state);
   const bossUi = new BossUi(() => state);
+  const quests = new QuestUi(() => state);
   if (import.meta.env.DEV) (window as any).__tensura = { get state() { return state; } }; // ganchos para testes no navegador
   let acc = 0, lastRegion = "", saveTimer = 0, escModal = false;
   const autosave = () => { saveTimer = 0; if (!writeSlot("auto", state)) followers.toast(t("ui.menu.save_failed")); };
@@ -79,7 +81,7 @@ async function main(): Promise<void> {
       if (dialogue.isOpen || naming.isOpen || menu.isOpen || mapUi.fullOpen) { input.read(renderer.screenToWorld(input.mouseX, input.mouseY)); acc = 0; break; } // jogo pausado
       if (input.peek("toggle_skills")) hud.toggleSkills();
       if (input.peek("followers_menu")) followers.toggle();
-      if (input.peek("interact") && !followers.interact()) storage.toggleNear();
+      if (input.peek("interact") && !followers.interact() && !quests.toggleNear()) storage.toggleNear();
       if (input.peek("cycle_stance")) followers.cycle();
       if (input.peek("clear_selection")) followers.clearSelection();
       if (input.peek("reputation")) reputation.toggle();
@@ -98,6 +100,7 @@ async function main(): Promise<void> {
       for (const ev of state.events) {
         if (ev.type === "event_started") followers.toast(t(gameData.events[ev.eventId].announce_key));
         else if (ev.type === "boss_phase") { const k = gameData.enemies[ev.bossId].boss!.phases[ev.phase].announce_key; if (k) followers.toast(t(k)); }
+        else if (ev.type === "quest_done") followers.toast(t("ui.quest.done", { marks: ev.marks }));
         else if (ev.type === "boss_down") followers.toast(t("ui.boss.down", { name: t(gameData.enemies[ev.bossId].name_key) }));
         else if (ev.type === "reputation") followers.toast(t("ui.rep.changed", { name: t(gameData.factions[ev.factionId].name_key), amount: repText(ev.amount), tier: t(`ui.rep.tier.${tierOf(gameData, ev.value)}`) }));
       }
@@ -122,6 +125,7 @@ async function main(): Promise<void> {
     mapUi.update();
     village.update();
     followers.update();
+    quests.update(dialogue.isOpen || naming.isOpen || interactTarget(state, gameData) !== null);
     storage.update(dialogue.isOpen || naming.isOpen || interactTarget(state, gameData) !== null);
   });
 }

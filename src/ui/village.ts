@@ -124,7 +124,7 @@ export class VillageUi {
 
     this.sync(this.buildP, JSON.stringify([s.inventory, this.selected]), () => {
       el("div", "font-weight:700;font-size:16px;margin-bottom:8px", this.buildP).textContent = t("ui.build.title");
-      for (const b of Object.values(gameData.buildings)) {
+      for (const b of Object.values(gameData.buildings).filter((x) => x.buildable !== false)) {
         const row = el("div", `border-top:1px solid #3a3050;padding:6px 0;${this.selected === b.id ? "background:#2a2238" : ""}`, this.buildP);
         const head = el("div", "display:flex;justify-content:space-between;gap:8px", row);
         el("b", "", head).textContent = `${t(b.name_key)} (${b.footprint.w}×${b.footprint.h})`;
