@@ -1,0 +1,115 @@
+{
+  "id": "goblin_king",
+  "name_key": "enemy.goblin_king.name",
+  "asset_id": "goblin_king",
+  "tags": [
+    "boss"
+  ],
+  "stats": {
+    "hp": 600,
+    "speed": 85,
+    "aggro_radius": 9,
+    "radius": 0.5
+  },
+  "attacks": [
+    {
+      "id": "king_club",
+      "damage": 14,
+      "type": "physical",
+      "range": 2.2,
+      "windup": 0.6,
+      "cooldown": 2.0,
+      "shape": "cone",
+      "radius": 2.2,
+      "arc_degrees": 100
+    },
+    {
+      "id": "king_stomp",
+      "damage": 12,
+      "type": "physical",
+      "range": 3.0,
+      "windup": 0.9,
+      "cooldown": 6.0,
+      "shape": "circle",
+      "radius": 3.0
+    },
+    {
+      "id": "king_rock",
+      "damage": 16,
+      "type": "physical",
+      "range": 9,
+      "windup": 1.1,
+      "cooldown": 5.0,
+      "shape": "ground",
+      "radius": 1.8
+    }
+  ],
+  "resistance_points": {
+    "physical": 1,
+    "fire": 1
+  },
+  "ep_value": 3000,
+  "faction": "goblins",
+  "boss": {
+    "leash": 28,
+    "regen_fraction": 0.1,
+    "phases": [
+      {
+        "hp_below": 1,
+        "attack_ids": [
+          "king_club"
+        ]
+      },
+      {
+        "hp_below": 0.66,
+        "attack_ids": [
+          "king_club",
+          "king_stomp"
+        ],
+        "speed_mult": 1.1,
+        "announce_key": "boss.goblin_king.phase2",
+        "summon": {
+          "enemy_id": "goblin_scout",
+          "count": 2,
+          "interval_seconds": 25,
+          "max_alive": 4
+        }
+      },
+      {
+        "hp_below": 0.33,
+        "attack_ids": [
+          "king_club",
+          "king_stomp",
+          "king_rock"
+        ],
+        "speed_mult": 1.25,
+        "announce_key": "boss.goblin_king.phase3",
+        "summon": {
+          "enemy_id": "goblin_scout",
+          "count": 2,
+          "interval_seconds": 18,
+          "max_alive": 5
+        }
+      }
+    ],
+    "rewards": {
+      "items": [
+        {
+          "item_id": "goblin_crown",
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "reputation": [
+        {
+          "faction_id": "cinzalto",
+          "amount": 8
+        },
+        {
+          "faction_id": "travelers",
+          "amount": 4
+        }
+      ]
+    }
+  }
+}

@@ -28,6 +28,8 @@ export type SimEvent =
   | { type: "perm_loss"; x: number; y: number; stat: "mp" | "ap"; fraction: number }
   | { type: "event_started"; eventId: string }
   | { type: "reputation"; factionId: string; amount: number; value: number; x?: number; y?: number }
+  | { type: "boss_phase"; x: number; y: number; bossId: string; phase: number }
+  | { type: "boss_down"; x: number; y: number; bossId: string }
   | { type: "player_died" };
 
 export interface PendingAttack { kind: "light" | "heavy"; timer: number; angle: number }
@@ -50,7 +52,16 @@ export interface Enemy {
   target: number;
   /** Inimigo de evento: id do evento, e ponto para onde marcha enquanto nao ha alvo ao alcance. */
   eventId?: string; goal?: { x: number; y: number };
+  /** Chefe: fase atual, golpe em preparo (area travada no inicio do aviso), recarga por golpe, tempo para novos lacaios e volta ao covil. */
+  boss?: BossState;
+  /** uid do chefe que invocou este inimigo. */
+  summonedBy?: number;
 }
+export interface BossState {
+  phase: number; attackId: string | null; tele: Telegraph | null; cds: Record<string, number>; summonTimer: number; returning: boolean;
+}
+/** Area de aviso no chao: o dano so acontece no fim de `total` segundos, dentro desta forma. */
+export interface Telegraph { shape: "circle" | "cone" | "ground"; x: number; y: number; angle: number; radius: number; arc: number; total: number; timer: number }
 
 export type Stance = "follow" | "hold" | "home";
 export interface Follower {

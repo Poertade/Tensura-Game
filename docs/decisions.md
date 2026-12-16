@@ -119,3 +119,13 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - Itens novos (`reed`, `peat`, `ore`, `crystal`) só se vendem ao Odo por marcos (preço melhor com Cinzalto amigável). Sem receitas nem usos novos: a Fase 11 não cria sistemas.
 - Teste novo garante que todas as regiões são alcançáveis a pé a partir do início e que recursos e inimigos novos só nascem em suas regiões.
 - Arte da Fase 11 aprovada: tiles do pântano = opção 2 (gráfica); tiles da caverna e recursos = ambas as opções como variações (cave_floor 1–8, cave_block 1–6, recursos `*_b`); criaturas = opção 1; ícones = opção 1 (sem moldura).
+
+## 2026-12-16 (Fase 12: combate e chefes)
+- Chefe é um inimigo com bloco `boss` (schema do inimigo): `phases` por fração de PV (`hp_below`, `attack_ids`, `speed_mult`, `announce_key`, `summon`), `leash`, `regen_fraction` e `rewards` (itens e reputação). Golpes ganham `shape` (`circle`, `cone`, `ground`), `radius` e `arc_degrees`.
+- Golpes com aviso: no início do aviso a área é travada (círculo ao redor do chefe, cone na direção do alvo, ou círculo no chão onde o alvo estava; `range` = alcance de lançamento). O dano só ocorre no fim do aviso e só em quem está na área; a esquiva (quadros de invulnerabilidade) evita. O chefe fica parado durante o aviso. O renderer desenha a área que vai enchendo.
+- Lacaios: cada fase pode invocar `count` inimigos a cada `interval_seconds`, no máximo `max_alive` vivos; somem quando o chefe morre ou desiste. Matar lacaios goblin conta para a reputação do clã como qualquer outro goblin.
+- Coleira: se o alvo some, foge além de 2,2× o raio de detecção, ou o chefe passa da `leash` do covil, ele volta, se cura (`regen_fraction`/s) e reinicia as fases. Chefes ignoram a amizade com a facção (sempre atacam).
+- Covil fixo: `worlds.lairs` limpa uma arena (sem recursos nem inimigos comuns) e põe o chefe no centro; reaparece em 900 s (`respawn_seconds`) como qualquer spawn. Covis aparecem no mapa (ponto vermelho) quando a área já foi explorada.
+- Quatro chefes, um por bioma: Rei Goblin (floresta), Ogro do Planalto, Rainha do Brejo (pântano), Golem Ancestral (cavernas). Recompensas: item raro único (vendável ao Odo por 8–15 marcos), EP alto (3000–15000 de `ep_value`, passa pela regra de EP) e reputação (Cinzalto e Viajantes).
+- Como inimigos e nós são recriados ao carregar um save, um chefe derrotado volta ao recarregar; aceitável para uso privado, registrado como limitação.
+- Barra de vida do chefe no topo da tela (`src/ui/boss.ts`) com nome e fase. Arte dos chefes e ícones raros: placeholder até a aprovação dos esboços.

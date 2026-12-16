@@ -1,0 +1,6 @@
+{
+  "id": "goblin_crown",
+  "name_key": "item.goblin_crown.name",
+  "kind": "material",
+  "icon_asset_id": "icon_goblin_crown"
+}

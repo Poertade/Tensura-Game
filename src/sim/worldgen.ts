@@ -60,7 +60,8 @@ export function generateWorld(world: WorldDef, stamps: Record<string, StampDef>,
   const locked: boolean[][] = Array.from({ length: N }, () => Array(M).fill(false)); // estrada/estampa/borda: sem recurso nem feicao
   const plain: boolean[][] = Array.from({ length: N }, () => Array(M).fill(false)); // chao puro da regiao
   const regionOf: number[][] = Array.from({ length: N }, () => Array(M).fill(0));
-  const nearClearing = (x: number, y: number) => world.clearings?.find((c) => dist(x + 0.5, y + 0.5, c.x, c.y) <= c.radius);
+  const arenas = [...(world.clearings ?? []), ...(world.lairs ?? []).map((l) => ({ x: l.x, y: l.y, radius: l.radius, no_resources: true }))];
+  const nearClearing = (x: number, y: number) => arenas.find((c) => dist(x + 0.5, y + 0.5, c.x, c.y) <= c.radius);
 
   for (let y = 0; y < N; y++) for (let x = 0; x < M; x++) {
     const ri = regionIndexAt(world, x, y), r = world.regions[ri];
@@ -124,6 +125,11 @@ export function generateWorld(world: WorldDef, stamps: Record<string, StampDef>,
         if (roll < acc) { out.spawns.push({ enemy_id: sw.enemy_id, x: x + 0.5, y: y + 0.5, respawn_seconds: sw.respawn_seconds }); break; }
       }
     }
+  }
+  // covis de chefes: o chefe nasce no centro da arena limpa
+  for (const l of world.lairs ?? []) {
+    out.spawns.push({ enemy_id: l.enemy_id, x: l.x, y: l.y, respawn_seconds: l.respawn_seconds });
+    (out.lairs ??= []).push({ enemy_id: l.enemy_id, x: l.x, y: l.y });
   }
   // um no de recurso nunca fica em cima de um spawn ou de um bloqueio de cenario
   const spawnTiles = new Set(out.spawns.map((s) => `${Math.floor(s.x)},${Math.floor(s.y)}`));

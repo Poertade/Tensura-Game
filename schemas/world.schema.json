@@ -410,6 +410,41 @@
           }
         }
       }
+    },
+    "lairs": {
+      "description": "Covis de chefes: arena limpa (sem recursos nem inimigos comuns) com o chefe no centro.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "enemy_id",
+          "x",
+          "y",
+          "radius",
+          "respawn_seconds"
+        ],
+        "properties": {
+          "enemy_id": {
+            "type": "string",
+            "x-ref": "enemies"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "radius": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "respawn_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
     }
   }
 }

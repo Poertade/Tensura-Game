@@ -606,6 +606,102 @@
           ]
         },
         {
+          "text_key": "dlg.merchant.s_goblin_crown",
+          "next": "sell",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "goblin_crown",
+              "count": 1
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "goblin_crown",
+              "count": 1
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.s_ogre_horn",
+          "next": "sell",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ogre_horn",
+              "count": 1
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ogre_horn",
+              "count": 1
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.s_queen_pearl",
+          "next": "sell",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "queen_pearl",
+              "count": 1
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "queen_pearl",
+              "count": 1
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 12
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.s_ancient_core",
+          "next": "sell",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ancient_core",
+              "count": 1
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ancient_core",
+              "count": 1
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 15
+            }
+          ]
+        },
+        {
           "text_key": "dlg.merchant.o_back",
           "next": "greet"
         }
@@ -827,6 +923,102 @@
               "type": "give_item",
               "item_id": "ash_mark",
               "count": 4
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.sf_goblin_crown",
+          "next": "sell_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "goblin_crown",
+              "count": 1
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "goblin_crown",
+              "count": 1
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.sf_ogre_horn",
+          "next": "sell_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ogre_horn",
+              "count": 1
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ogre_horn",
+              "count": 1
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 13
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.sf_queen_pearl",
+          "next": "sell_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "queen_pearl",
+              "count": 1
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "queen_pearl",
+              "count": 1
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 15
+            }
+          ]
+        },
+        {
+          "text_key": "dlg.merchant.sf_ancient_core",
+          "next": "sell_f",
+          "requires": [
+            {
+              "type": "has_item",
+              "item_id": "ancient_core",
+              "count": 1
+            }
+          ],
+          "hint_key": "dlg.merchant.h_lack",
+          "effects": [
+            {
+              "type": "take_item",
+              "item_id": "ancient_core",
+              "count": 1
+            },
+            {
+              "type": "give_item",
+              "item_id": "ash_mark",
+              "count": 19
             }
           ]
         },

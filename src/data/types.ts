@@ -26,12 +26,24 @@ export interface PlayerDef {
   resistance_points?: Record<string, number>;
   attacks: { light: Attack; heavy: Attack };
 }
-export interface EnemyAttack { id: string; damage: number; type: string; range: number; windup: number; cooldown: number }
+export interface EnemyAttack {
+  id: string; damage: number; type: string; range: number; windup: number; cooldown: number;
+  /** Chefes: formato da area (padrao "melee"), tamanho em tiles e abertura do cone. */
+  shape?: "melee" | "circle" | "cone" | "ground"; radius?: number; arc_degrees?: number;
+}
+export interface BossPhase {
+  hp_below: number; attack_ids: string[]; speed_mult?: number; announce_key?: string;
+  summon?: { enemy_id: string; count: number; interval_seconds: number; max_alive: number };
+}
+export interface BossDef {
+  leash?: number; regen_fraction?: number; phases: BossPhase[];
+  rewards?: { items?: { item_id: string; min: number; max: number }[]; reputation?: { faction_id: string; amount: number }[] };
+}
 export interface EnemyDef {
   id: string; name_key: string; asset_id: string; tags?: string[];
   stats: { hp: number; speed: number; aggro_radius: number; radius: number };
   attacks: EnemyAttack[]; resistance_points?: Record<string, number>; ep_value: number;
-  faction?: string;
+  faction?: string; boss?: BossDef;
   tamable?: { hp_threshold: number }; evolves_to?: string; evolve_ep_cost?: number; scale?: number;
 }
 export interface NpcDef extends EnemyDef { dialogue_id: string; named: boolean; portrait_asset_id?: string; variants?: { asset_id: string; portrait_asset_id?: string }[] }
@@ -75,6 +87,8 @@ export interface MapDef {
   buildings?: { building_id: string; tx: number; ty: number }[];
   /** Regioes nomeadas (mundo gerado). */
   regions?: RegionInfo[];
+  /** Covis de chefes (marcados no mapa). */
+  lairs?: { enemy_id: string; x: number; y: number }[];
 }
 export interface RegionInfo { id: string; name_key: string; centers: { x: number; y: number }[] }
 export interface WorldDef {
@@ -85,6 +99,7 @@ export interface WorldDef {
   roads?: { tile: string; width?: number; points: { x: number; y: number }[] }[];
   stamps?: { stamp_id: string; x: number; y: number }[];
   npcs?: { npc_id: string; x: number; y: number }[];
+  lairs?: { enemy_id: string; x: number; y: number; radius: number; respawn_seconds: number }[];
   regions: {
     id: string; name_key: string; ground: string; centers: { x: number; y: number }[];
     features?: { tile: string; scale: number; salt: number; min: number }[];

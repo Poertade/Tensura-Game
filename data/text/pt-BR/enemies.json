@@ -3,5 +3,17 @@
   "enemy.bog_slime.name": "Lodo do pântano",
   "enemy.giant_frog.name": "Sapo gigante",
   "enemy.cave_bat.name": "Morcego das cavernas",
-  "enemy.stone_golem.name": "Golem de pedra"
+  "enemy.stone_golem.name": "Golem de pedra",
+  "enemy.goblin_king.name": "Rei Goblin",
+  "enemy.plateau_ogre.name": "Ogro do Planalto",
+  "enemy.bog_queen.name": "Rainha do Brejo",
+  "enemy.ancient_golem.name": "Golem Ancestral",
+  "boss.goblin_king.phase2": "O Rei Goblin ruge e convoca o bando!",
+  "boss.goblin_king.phase3": "O Rei Goblin enlouquece e arremessa pedras!",
+  "boss.plateau_ogre.phase2": "O Ogro arranca um rochedo para lançar!",
+  "boss.plateau_ogre.phase3": "O Ogro entra em fúria e chama reforços!",
+  "boss.bog_queen.phase2": "A Rainha do Brejo chama os lodos do pântano!",
+  "boss.bog_queen.phase3": "A Rainha do Brejo incha, furiosa!",
+  "boss.ancient_golem.phase2": "As runas do Golem brilham e morcegos acordam!",
+  "boss.ancient_golem.phase3": "O Golem Ancestral desperta por completo!"
 }
