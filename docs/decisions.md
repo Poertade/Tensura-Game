@@ -129,3 +129,7 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - Quatro chefes, um por bioma: Rei Goblin (floresta), Ogro do Planalto, Rainha do Brejo (pântano), Golem Ancestral (cavernas). Recompensas: item raro único (vendável ao Odo por 8–15 marcos), EP alto (3000–15000 de `ep_value`, passa pela regra de EP) e reputação (Cinzalto e Viajantes).
 - Como inimigos e nós são recriados ao carregar um save, um chefe derrotado volta ao recarregar; aceitável para uso privado, registrado como limitação.
 - Barra de vida do chefe no topo da tela (`src/ui/boss.ts`) com nome e fase. Arte aprovada: chefes = opção 1 (brutos e pesados); ícones dos itens raros = opção 1 (sem moldura).
+
+## 2026-12-16 (tiles sem borda)
+- A pedido do usuário, os tiles de chão (84 px de altura no PNG 2×) perderam o contorno escuro e o sombreado em pirâmide da face de cima: `tools/strip_tile_border/strip.py --width 5 --flatten 4` copia cor de dentro da face para a faixa da borda e subtrai a luz de baixa frequência, mantendo o detalhe fino. Blocos altos (rocha, parede de caverna) não foram alterados.
+- Os originais ficam no git (versão do PR 21); para voltar, `git checkout 11c1466 -- assets/approved/tile assets/approved/mundo`.
