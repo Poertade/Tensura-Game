@@ -2933,7 +2933,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#d4a93a"
+      "placeholder_color": "#d4a93a",
+      "file": "vila/icones/icon_goblin_king_essence.png"
     },
     {
       "id": "icon_plateau_ogre_essence",
@@ -2945,7 +2946,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#c0562e"
+      "placeholder_color": "#c0562e",
+      "file": "vila/icones/icon_plateau_ogre_essence.png"
     },
     {
       "id": "icon_bog_queen_essence",
@@ -2957,7 +2959,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#5fbf8a"
+      "placeholder_color": "#5fbf8a",
+      "file": "vila/icones/icon_bog_queen_essence.png"
     },
     {
       "id": "icon_ancient_golem_essence",
@@ -2969,7 +2972,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#6a8ad8"
+      "placeholder_color": "#6a8ad8",
+      "file": "vila/icones/icon_ancient_golem_essence.png"
     }
   ]
 }
