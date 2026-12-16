@@ -104,5 +104,9 @@
         ]
       }
     ]
+  },
+  "status": {
+    "boss_stun_mult": 0.3,
+    "poison_tick_seconds": 1
   }
 }

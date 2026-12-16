@@ -1,0 +1,35 @@
+{
+  "id": "stone_skin",
+  "name_key": "skill.stone_skin.name",
+  "description_key": "skill.stone_skin.desc",
+  "category": "extra",
+  "origin": "original",
+  "tags": [
+    "passive",
+    "defense"
+  ],
+  "activation": "passive",
+  "learn_cost_ep": 110,
+  "blocks": [
+    {
+      "type": "buff",
+      "stat": "resistance.physical",
+      "mode": "add",
+      "value": 2
+    },
+    {
+      "type": "buff",
+      "stat": "speed",
+      "mode": "mult",
+      "value": 0.95
+    }
+  ],
+  "requires": {
+    "items": [
+      {
+        "item_id": "ancient_golem_essence",
+        "count": 1
+      }
+    ]
+  }
+}

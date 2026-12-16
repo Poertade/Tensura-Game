@@ -1,0 +1,35 @@
+{
+  "id": "swamp_blessing",
+  "name_key": "skill.swamp_blessing.name",
+  "description_key": "skill.swamp_blessing.desc",
+  "category": "extra",
+  "origin": "original",
+  "tags": [
+    "passive",
+    "poison",
+    "regen"
+  ],
+  "activation": "passive",
+  "learn_cost_ep": 100,
+  "blocks": [
+    {
+      "type": "buff",
+      "stat": "resistance.poison",
+      "mode": "add",
+      "value": 2
+    },
+    {
+      "type": "heal",
+      "amount": 0.6,
+      "per_second": true
+    }
+  ],
+  "requires": {
+    "items": [
+      {
+        "item_id": "bog_queen_essence",
+        "count": 1
+      }
+    ]
+  }
+}

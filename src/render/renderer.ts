@@ -426,7 +426,7 @@ export class Renderer {
       if (v.sprite && asset.directions) v.sprite.texture = this.texFor(asset, screenDir(e.facing))!;
       const sp = toScreen(e.x, e.y);
       v.c.position.set(sp.x, sp.y); v.c.zIndex = e.x + e.y;
-      v.c.tint = e.state === "windup" ? 0xff8080 : 0xffffff;
+      v.c.tint = (e.stun ?? 0) > 0 ? 0xffe27a : e.state === "windup" ? 0xff8080 : e.poison ? 0xa6e88f : 0xffffff;
       v.c.scale.set(def.scale ?? 1);
       const h = asset.size.h * asset.anchor.y;
       g.rect(sp.x - 18, sp.y - h - 10, 36, 5).fill(0x000000);

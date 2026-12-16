@@ -10,7 +10,11 @@ export function skillParams(sk: SkillDef, t: (key: string) => string): Record<st
     if (b.type === "area") {
       p.radius = b.radius; if (b.arc_degrees) p.arc = b.arc_degrees;
       const dmg = b.effects.find((e) => e.type === "damage");
-      if (dmg) p.damage = dmg.amount;
+      if (dmg && dmg.type === "damage") p.damage = dmg.amount;
+      for (const fx of b.effects) {
+        if (fx.type === "stun") p.stun = fx.duration;
+        else if (fx.type === "poison") { p.poison_dps = fx.dps; p.poison_time = fx.duration; }
+      }
     } else if (b.type === "buff") {
       if (b.stat.startsWith("resistance.")) p.resist = b.value;
       p.buff = b.value; if (b.duration) p.duration = b.duration;

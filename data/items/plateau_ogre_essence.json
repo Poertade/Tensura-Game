@@ -1,0 +1,6 @@
+{
+  "id": "plateau_ogre_essence",
+  "name_key": "item.plateau_ogre_essence.name",
+  "kind": "material",
+  "icon_asset_id": "icon_plateau_ogre_essence"
+}

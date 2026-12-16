@@ -99,6 +99,11 @@
           "item_id": "ancient_core",
           "min": 3,
           "max": 4
+        },
+        {
+          "item_id": "ancient_golem_essence",
+          "min": 2,
+          "max": 2
         }
       ],
       "reputation": [

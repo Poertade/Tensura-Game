@@ -8,5 +8,21 @@
   "skill.predator.name": "Predador",
   "skill.predator.desc": "Devora em cone ({radius} tiles): {damage} de dano sombrio e devolve {gain_pct}% do dano como magicula. Custa {cost} {cost_resource}; recarga {cooldown}s.",
   "skill.abyssal_devourer.name": "Devorador Abissal",
-  "skill.abyssal_devourer.desc": "Evolução do Predador. Devora tudo em {radius} tiles: {damage} de dano sombrio, recupera {heal_pct}% do dano em PV e {gain_pct}% em magicula. Custa {cost} {cost_resource}; recarga {cooldown}s."
+  "skill.abyssal_devourer.desc": "Evolução do Predador. Devora tudo em {radius} tiles: {damage} de dano sombrio, recupera {heal_pct}% do dano em PV e {gain_pct}% em magicula. Custa {cost} {cost_resource}; recarga {cooldown}s.",
+  "skill.commanding_roar.name": "Brado de Comando",
+  "skill.commanding_roar.desc": "Do Rei Goblin. Um berro em {radius} tiles causa {damage} de dano e atordoa por {stun}s (chefes resistem). Custa {cost} {cost_resource}; recarga {cooldown}s.",
+  "skill.warlord_presence.name": "Presença do Senhor da Guerra",
+  "skill.warlord_presence.desc": "Do Rei Goblin. Comandar é andar na frente: +8% de velocidade.",
+  "skill.ogre_slam.name": "Pancada do Ogro",
+  "skill.ogre_slam.desc": "Do Ogro do Planalto. Esmaga o chão em {radius} tiles: {damage} de dano e atordoa por {stun}s. Custa {cost} {cost_resource}; recarga {cooldown}s.",
+  "skill.ogre_might.name": "Vigor do Ogro",
+  "skill.ogre_might.desc": "Do Ogro do Planalto. +12% de dano em todos os golpes.",
+  "skill.toxic_mist.name": "Névoa Tóxica",
+  "skill.toxic_mist.desc": "Da Rainha do Brejo. Nuvem de {radius} tiles que envenena: {poison_dps} de dano por segundo durante {poison_time}s. Custa {cost} {cost_resource}; recarga {cooldown}s.",
+  "skill.swamp_blessing.name": "Bênção do Brejo",
+  "skill.swamp_blessing.desc": "Da Rainha do Brejo. +{resist} pontos de resistência a veneno e regenera {heal_ps} PV por segundo.",
+  "skill.stone_fist.name": "Punho de Pedra",
+  "skill.stone_fist.desc": "Do Golem Ancestral. Golpe em cone de {radius} tiles e {arc}°: {damage} de dano e atordoa por {stun}s. Custa {cost} {cost_resource}; recarga {cooldown}s.",
+  "skill.stone_skin.name": "Pele de Pedra",
+  "skill.stone_skin.desc": "Do Golem Ancestral. +2 pontos de resistência física, mas 5% mais lento."
 }

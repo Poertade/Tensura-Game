@@ -122,5 +122,9 @@
   "ui.quest.upgrade_cost": "Custo: {list}",
   "ui.quest.upgrade": "Melhorar",
   "ui.quest.upgrade_max": "Quadro no nível máximo.",
-  "ui.quest.upgraded": "Quadro melhorado: {name}!"
+  "ui.quest.upgraded": "Quadro melhorado: {name}!",
+  "item.goblin_king_essence.name": "Essência do Rei Goblin",
+  "item.plateau_ogre_essence.name": "Essência do Ogro do Planalto",
+  "item.bog_queen_essence.name": "Essência da Rainha do Brejo",
+  "item.ancient_golem_essence.name": "Essência do Golem Ancestral"
 }

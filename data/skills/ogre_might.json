@@ -1,0 +1,29 @@
+{
+  "id": "ogre_might",
+  "name_key": "skill.ogre_might.name",
+  "description_key": "skill.ogre_might.desc",
+  "category": "extra",
+  "origin": "original",
+  "tags": [
+    "passive",
+    "damage"
+  ],
+  "activation": "passive",
+  "learn_cost_ep": 90,
+  "blocks": [
+    {
+      "type": "buff",
+      "stat": "damage",
+      "mode": "mult",
+      "value": 1.12
+    }
+  ],
+  "requires": {
+    "items": [
+      {
+        "item_id": "plateau_ogre_essence",
+        "count": 1
+      }
+    ]
+  }
+}

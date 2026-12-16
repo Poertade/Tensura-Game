@@ -98,6 +98,11 @@
           "item_id": "queen_pearl",
           "min": 3,
           "max": 4
+        },
+        {
+          "item_id": "bog_queen_essence",
+          "min": 2,
+          "max": 2
         }
       ],
       "reputation": [

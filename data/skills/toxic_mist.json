@@ -1,0 +1,42 @@
+{
+  "id": "toxic_mist",
+  "name_key": "skill.toxic_mist.name",
+  "description_key": "skill.toxic_mist.desc",
+  "category": "unique",
+  "origin": "original",
+  "tags": [
+    "poison",
+    "aoe",
+    "dot"
+  ],
+  "activation": "active",
+  "learn_cost_ep": 150,
+  "blocks": [
+    {
+      "type": "area",
+      "shape": "circle",
+      "radius": 4,
+      "effects": [
+        {
+          "type": "poison",
+          "dps": 7,
+          "duration": 8,
+          "damage_type": "poison"
+        }
+      ]
+    }
+  ],
+  "cost": {
+    "resource": "mp",
+    "amount": 45
+  },
+  "cooldown": 10,
+  "requires": {
+    "items": [
+      {
+        "item_id": "bog_queen_essence",
+        "count": 1
+      }
+    ]
+  }
+}

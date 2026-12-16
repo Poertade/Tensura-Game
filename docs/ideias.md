@@ -118,3 +118,10 @@
 3. **Aparência da vila reage ao progresso**: lanternas, bandeiras e cercas melhoram por nível.
 4. **Quadro paga em reputação extra** com a facção que mais publica missões.
 5. **Livro de registro** com histórico de missões concluídas e estatísticas.
+
+## Marco: skills dos chefes
+1. **Evoluções por maestria** (como no mod): Névoa Tóxica → Névoa Fatal, Brado de Comando → Brado do Rei, com mais área e efeitos.
+2. **Lentidão e queimadura** como novos estados, e imunidades por inimigo (golem imune a veneno, slime a atordoar).
+3. **Skills de chefes especiais por nomeação**: subordinados goblins herdam o Brado quando o Rei é derrotado.
+4. **Combos de estados**: atordoado + envenenado recebe dano extra; passivas que reagem a estados.
+5. **Ícones das essências** e das skills (hoje só texto) com arte aprovada.

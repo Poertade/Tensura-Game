@@ -184,5 +184,6 @@
   "ui.equip.stat.mp": "Magicula +{v}",
   "ui.equip.stat.ap": "Aura +{v}",
   "ui.equip.stat.tool": "Poder {power} · {durability} usos",
-  "ui.equip.evolves_to": "Evolui para: {item}"
+  "ui.equip.evolves_to": "Evolui para: {item}",
+  "ui.skills.needs_item": "Precisa de: {list}"
 }
