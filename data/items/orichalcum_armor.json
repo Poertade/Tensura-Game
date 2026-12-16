@@ -1,0 +1,20 @@
+{
+  "id": "orichalcum_armor",
+  "name_key": "item.orichalcum_armor.name",
+  "kind": "equipment",
+  "icon_asset_id": "icon_orichalcum_armor",
+  "equipment": {
+    "slot": "armor",
+    "resist": {
+      "physical": 4,
+      "fire": 3
+    },
+    "stat_bonus": {
+      "hp": 40
+    }
+  },
+  "evolves_to": {
+    "item_id": "hihiirokane_armor",
+    "ep_cost": 1500
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "adamantite_axe",
+  "name_key": "item.adamantite_axe.name",
+  "kind": "tool",
+  "icon_asset_id": "icon_adamantite_axe",
+  "tool": {
+    "kind": "axe",
+    "power": 9,
+    "durability": 250
+  },
+  "evolves_to": {
+    "item_id": "hihiirokane_axe",
+    "ep_cost": 1500
+  }
+}

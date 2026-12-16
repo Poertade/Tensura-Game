@@ -1,0 +1,15 @@
+{
+  "id": "pure_magisteel_axe",
+  "name_key": "item.pure_magisteel_axe.name",
+  "kind": "tool",
+  "icon_asset_id": "icon_pure_magisteel_axe",
+  "tool": {
+    "kind": "axe",
+    "power": 7,
+    "durability": 150
+  },
+  "evolves_to": {
+    "item_id": "adamantite_axe",
+    "ep_cost": 450
+  }
+}

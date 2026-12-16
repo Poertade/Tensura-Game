@@ -1,0 +1,22 @@
+{
+  "id": "pure_magisteel_ingot",
+  "station": "forge",
+  "inputs": [
+    {
+      "item_id": "orichalcum_ingot",
+      "count": 1
+    },
+    {
+      "item_id": "ore",
+      "count": 2
+    },
+    {
+      "item_id": "crystal",
+      "count": 3
+    }
+  ],
+  "output": {
+    "item_id": "pure_magisteel_ingot",
+    "count": 1
+  }
+}

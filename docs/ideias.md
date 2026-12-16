@@ -83,3 +83,10 @@
 3. **Chefes opcionais de evento:** versões enfurecidas que surgem à noite perto dos covis.
 4. **Modo caçada:** missões do quadro de avisos para derrotar um chefe com recompensa extra de marcos.
 5. **Equipamentos feitos de drops raros** (coroa, chifre, pérola, núcleo) na forja.
+
+## Marco: forja e equipamentos (Fase 13)
+1. **Engravuras** (como no mod): efeitos extras por peça (absorção de magícula, resistência elemental, roubo de energia) que desbloqueiam com EP da peça.
+2. **Conjuntos completos** (elmo, peitoral, calça, botas) e outras armas (lança, kodachi, foice).
+3. **Espada de Escama de Tempestade** e escudos (Armoursaurus) como recompensa de chefes futuros.
+4. **Evolução por EP da própria peça** (matar com ela equipada), em vez de pagar EP da carteira.
+5. **Ferreiro anão (NPC)** que ensina esquemas e vende lingotes, ligado à reputação.

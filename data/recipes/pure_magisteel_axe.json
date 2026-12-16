@@ -1,0 +1,18 @@
+{
+  "id": "pure_magisteel_axe",
+  "station": "forge",
+  "inputs": [
+    {
+      "item_id": "pure_magisteel_ingot",
+      "count": 3
+    },
+    {
+      "item_id": "wood",
+      "count": 2
+    }
+  ],
+  "output": {
+    "item_id": "pure_magisteel_axe",
+    "count": 1
+  }
+}

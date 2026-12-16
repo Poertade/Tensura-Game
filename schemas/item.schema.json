@@ -1,20 +1,144 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Item (inventario sem limite: lista de quantidades)",
-  "type": "object", "additionalProperties": false,
-  "required": ["id", "name_key", "kind", "icon_asset_id"],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name_key",
+    "kind",
+    "icon_asset_id"
+  ],
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-    "name_key": { "type": "string", "x-text-key": true },
-    "kind": { "enum": ["resource", "material", "tool"] },
-    "icon_asset_id": { "type": "string", "x-ref": "assets" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "name_key": {
+      "type": "string",
+      "x-text-key": true
+    },
+    "kind": {
+      "enum": [
+        "resource",
+        "material",
+        "tool",
+        "equipment"
+      ]
+    },
+    "icon_asset_id": {
+      "type": "string",
+      "x-ref": "assets"
+    },
     "tool": {
       "description": "Ferramenta usada automaticamente do inventario ao golpear nos de recurso.",
-      "type": "object", "additionalProperties": false, "required": ["kind", "power", "durability"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "power",
+        "durability"
+      ],
       "properties": {
-        "kind": { "enum": ["axe", "pickaxe"] },
-        "power": { "description": "Dano ao no por golpe leve.", "type": "number", "exclusiveMinimum": 0 },
-        "durability": { "description": "Golpes ate quebrar.", "type": "integer", "minimum": 1 }
+        "kind": {
+          "enum": [
+            "axe",
+            "pickaxe"
+          ]
+        },
+        "power": {
+          "description": "Dano ao no por golpe leve.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "durability": {
+          "description": "Golpes ate quebrar.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "equipment": {
+      "description": "Item equipavel (1 por espaco). Efeitos somam/multiplicam com os do jogador; nao gasta durabilidade.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot"
+      ],
+      "properties": {
+        "slot": {
+          "enum": [
+            "weapon",
+            "armor",
+            "amulet"
+          ]
+        },
+        "damage_mult": {
+          "description": "Multiplica o dano dos golpes M1/M2 e skills.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "range_mult": {
+          "description": "Multiplica o alcance dos golpes M1/M2.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cooldown_mult": {
+          "description": "Multiplica a recarga dos golpes (menor = mais rapido).",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "resist": {
+          "description": "Pontos de resistencia por tipo de dano.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "stat_bonus": {
+          "description": "Soma aos maximos de PV/magicula/aura.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hp": {
+              "type": "number"
+            },
+            "mp": {
+              "type": "number"
+            },
+            "ap": {
+              "type": "number"
+            }
+          }
+        },
+        "speed_mult": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "gather_mult": {
+          "description": "Multiplica o poder de coleta (golpes em recursos).",
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "evolves_to": {
+      "description": "Evolucao da peca: gasta EP da carteira e troca por outro item (qualquer lugar do inventario ou equipado).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "ep_cost"
+      ],
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "x-ref": "items"
+        },
+        "ep_cost": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
       }
     }
   }

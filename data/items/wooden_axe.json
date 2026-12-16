@@ -1,0 +1,11 @@
+{
+  "id": "wooden_axe",
+  "name_key": "item.wooden_axe.name",
+  "kind": "tool",
+  "icon_asset_id": "icon_wooden_axe",
+  "tool": {
+    "kind": "axe",
+    "power": 1.5,
+    "durability": 12
+  }
+}

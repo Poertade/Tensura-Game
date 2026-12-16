@@ -1,0 +1,22 @@
+{
+  "id": "kanabo",
+  "station": "forge",
+  "inputs": [
+    {
+      "item_id": "low_magisteel_ingot",
+      "count": 2
+    },
+    {
+      "item_id": "goblin_crown",
+      "count": 1
+    },
+    {
+      "item_id": "goblin_club",
+      "count": 1
+    }
+  ],
+  "output": {
+    "item_id": "kanabo",
+    "count": 1
+  }
+}

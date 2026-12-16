@@ -1,0 +1,22 @@
+{
+  "id": "high_magisteel_ingot",
+  "station": "forge",
+  "inputs": [
+    {
+      "item_id": "low_magisteel_ingot",
+      "count": 1
+    },
+    {
+      "item_id": "ore",
+      "count": 2
+    },
+    {
+      "item_id": "crystal",
+      "count": 1
+    }
+  ],
+  "output": {
+    "item_id": "high_magisteel_ingot",
+    "count": 1
+  }
+}

@@ -142,7 +142,7 @@ export function stepWorker(s: GameState, data: GameData, f: Follower, dt: number
       else {
         let best = null as (typeof s.nodes)[number] | null, bd = Infinity;
         for (const n of s.nodes) {
-          if (n.respawn > 0 || data.resources[n.resourceId].tool !== job.tool || w.avoid.includes(n.uid)) continue;
+          if (n.respawn > 0 || data.resources[n.resourceId].tool !== job.tool || (data.resources[n.resourceId].min_tool_power ?? 0) > job.power! || w.avoid.includes(n.uid)) continue;
           if (dist(n.x, n.y, hc.x, hc.y) > job.radius!) continue;
           const d = dist(n.x, n.y, f.x, f.y);
           if (d < bd) { best = n; bd = d; }

@@ -1,0 +1,13 @@
+{
+  "id": "anti_magic_mask",
+  "name_key": "item.anti_magic_mask.name",
+  "kind": "equipment",
+  "icon_asset_id": "icon_anti_magic_mask",
+  "equipment": {
+    "slot": "amulet",
+    "resist": {
+      "fire": 2,
+      "physical": 1
+    }
+  }
+}

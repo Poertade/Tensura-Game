@@ -1,5 +1,5 @@
 import Decimal from "break_infinity.js";
-import type { Appearance, Block, GameData, MapDef, SkillDef, StatId } from "../data/types.ts";
+import type { Appearance, Block, EquipmentDef, EquipSlot, GameData, MapDef, SkillDef, StatId } from "../data/types.ts";
 import { curveAt, resistanceMultiplier } from "./numbers.ts";
 import type { Enemy, GameState, InputState } from "./types.ts";
 import { moveWithCollision } from "./world.ts";
@@ -18,11 +18,52 @@ export const EMPTY_INPUT: InputState = {
 
 const currentMap = (data: GameData): MapDef => data.maps[data.balance.start_map];
 
+// ---------- equipamento ----------
+export const EQUIP_SLOTS: EquipSlot[] = ["weapon", "armor", "amulet"];
+export const emptyEquipment = (): Record<EquipSlot, string | null> => ({ weapon: null, armor: null, amulet: null });
+export function equippedDefs(state: GameState, data: GameData): EquipmentDef[] {
+  return EQUIP_SLOTS.map((sl) => state.equipment[sl]).filter((id): id is string => !!id).map((id) => data.items[id]?.equipment).filter((x): x is EquipmentDef => !!x);
+}
+/** Equipa o item do inventario no espaco dele; o que estava no espaco volta ao inventario. */
+export function equipItem(state: GameState, data: GameData, itemId: string): boolean {
+  const eq = data.items[itemId]?.equipment;
+  if (!eq || (state.inventory[itemId] ?? 0) <= 0) return false;
+  const old = state.equipment[eq.slot];
+  state.inventory[itemId]--; if (state.inventory[itemId] <= 0) delete state.inventory[itemId];
+  if (old) state.inventory[old] = (state.inventory[old] ?? 0) + 1;
+  state.equipment[eq.slot] = itemId;
+  recomputeMax(state, data);
+  return true;
+}
+/** Evolui uma peca (no inventario ou equipada) gastando EP da carteira; devolve false se nao puder. */
+export function evolveItem(state: GameState, data: GameData, itemId: string): boolean {
+  const ev = data.items[itemId]?.evolves_to;
+  if (!ev || state.ep.lt(ev.ep_cost)) return false;
+  const slot = EQUIP_SLOTS.find((sl) => state.equipment[sl] === itemId);
+  if ((state.inventory[itemId] ?? 0) > 0) {
+    state.inventory[itemId]--; if (state.inventory[itemId] <= 0) delete state.inventory[itemId];
+    state.inventory[ev.item_id] = (state.inventory[ev.item_id] ?? 0) + 1;
+  } else if (slot) state.equipment[slot] = ev.item_id;
+  else return false;
+  state.ep = state.ep.sub(ev.ep_cost);
+  delete state.toolWear[itemId];
+  recomputeMax(state, data);
+  return true;
+}
+export function unequipSlot(state: GameState, data: GameData, slot: EquipSlot): boolean {
+  const id = state.equipment[slot];
+  if (!id) return false;
+  state.inventory[id] = (state.inventory[id] ?? 0) + 1;
+  state.equipment[slot] = null;
+  recomputeMax(state, data);
+  return true;
+}
+
 // ---------- estatisticas efetivas (passivas + buffs temporizados) ----------
-export interface Effective { resist: Record<string, number>; speed: number; damage: number }
+export interface Effective { resist: Record<string, number>; speed: number; damage: number; range: number; cooldown: number; gather: number }
 
 export function effectiveStats(state: GameState, data: GameData): Effective {
-  const e: Effective = { resist: {}, speed: 1, damage: 1 };
+  const e: Effective = { resist: {}, speed: 1, damage: 1, range: 1, cooldown: 1, gather: 1 };
   const apply = (stat: string, mode: "add" | "mult", value: number) => {
     if (stat.startsWith("resistance.")) {
       const k = stat.slice("resistance.".length);
@@ -37,23 +78,28 @@ export function effectiveStats(state: GameState, data: GameData): Effective {
     for (const b of sk.blocks) if (b.type === "buff") apply(b.stat, b.mode, b.value);
   }
   for (const b of state.player.buffs) apply(b.stat, b.mode, b.value);
+  for (const eq of equippedDefs(state, data)) {
+    for (const [k, v] of Object.entries(eq.resist ?? {})) e.resist[k] = (e.resist[k] ?? 0) + v;
+    e.speed *= eq.speed_mult ?? 1; e.damage *= eq.damage_mult ?? 1; e.range *= eq.range_mult ?? 1; e.cooldown *= eq.cooldown_mult ?? 1; e.gather *= eq.gather_mult ?? 1;
+  }
   return e;
 }
 
 /** Valor maximo de PV/magicula/aura: base x multiplicador da raca + bonus das compras x multiplicador de ganho da raca. */
-export function maxStatFor(data: GameData, raceId: string, levels: Record<string, number>, stat: StatId, loss = 0): number {
+export function maxStatFor(data: GameData, raceId: string, levels: Record<string, number>, stat: StatId, loss = 0, bonus = 0): number {
   const race = data.races[raceId];
   let v = data.player.stats[stat] * race.base_multipliers[stat];
   for (const u of data.upgrades) if (u.stat === stat) v += curveAt(u.gain, levels[u.id] ?? 0).toNumber() * race.purchase[stat].gain;
-  return v * (1 - loss);
+  return (v + bonus) * (1 - loss);
 }
 
 /** Recalcula os maximos de PV/magicula/aura (compras e perdas permanentes) e limita os valores atuais. */
 export function recomputeMax(state: GameState, data: GameData): void {
   const p = state.player;
-  p.maxHp = maxStatFor(data, state.raceId, state.levels, "hp");
-  p.maxMp = maxStatFor(data, state.raceId, state.levels, "mp", state.permLoss.mp);
-  p.maxAp = maxStatFor(data, state.raceId, state.levels, "ap", state.permLoss.ap);
+  const bonus = (st: StatId) => equippedDefs(state, data).reduce((a, d) => a + (d.stat_bonus?.[st] ?? 0), 0);
+  p.maxHp = maxStatFor(data, state.raceId, state.levels, "hp", 0, bonus("hp"));
+  p.maxMp = maxStatFor(data, state.raceId, state.levels, "mp", state.permLoss.mp, bonus("mp"));
+  p.maxAp = maxStatFor(data, state.raceId, state.levels, "ap", state.permLoss.ap, bonus("ap"));
   p.hp = Math.min(p.hp, p.maxHp); p.mp = Math.min(p.mp, p.maxMp); p.ap = Math.min(p.ap, p.maxAp);
 }
 
@@ -110,7 +156,7 @@ export function createState(
     },
     enemies: [], respawn: [], ep: new Decimal(0), epTotal: new Decimal(0), levels, events: [],
     learned: [], hotbar: Array(data.balance.hotbar_slots).fill(null), cooldowns: {}, warnings: [],
-    inventory: {}, toolWear: {}, nodes: [], buildings: [], blocked: new Set(),
+    inventory: {}, toolWear: {}, equipment: emptyEquipment(), nodes: [], buildings: [], blocked: new Set(),
     npcs: [], followers: [], permLoss: { mp: 0, ap: 0 }, explored: newExplored(map, data.balance.world.map_cell), storage: {}, eventTimers: {}, reputation: initialReputation(data), activeNight: 0, eventNights: {},
   };
   spawnEnemies(state, data);
@@ -212,21 +258,21 @@ function enemiesInShape(state: GameState, data: GameData, angle: number, radius:
 
 function resolvePlayerAttack(state: GameState, data: GameData, eff: Effective): void {
   const p = state.player, pend = p.pending!;
-  const atk = data.player.attacks[pend.kind];
-  state.events.push({ type: "swing", x: p.x, y: p.y, angle: pend.angle, range: atk.range, arc: atk.arc_degrees, kind: pend.kind });
-  for (const e of enemiesInShape(state, data, pend.angle, atk.range, atk.arc_degrees)) {
+  const atk = data.player.attacks[pend.kind], reach = atk.range * eff.range;
+  state.events.push({ type: "swing", x: p.x, y: p.y, angle: pend.angle, range: reach, arc: atk.arc_degrees, kind: pend.kind });
+  for (const e of enemiesInShape(state, data, pend.angle, reach, atk.arc_degrees)) {
     damageEnemy(state, data, e, atk.damage * eff.damage, atk.type);
   }
   for (const n of state.npcs) { // NPCs nao morrem, mas golpeá-los custa reputacao
     const dx = n.x - p.x, dy = n.y - p.y, dist = Math.hypot(dx, dy), r = data.npcs[n.npcId].stats.radius;
-    if (dist > atk.range + r) continue;
+    if (dist > reach + r) continue;
     if (dist > r && angleDiff(Math.atan2(dy, dx), pend.angle) > (atk.arc_degrees * Math.PI) / 360) continue;
     onNpcStruck(state, data, n);
   }
   for (const n of state.nodes) {
     if (n.respawn > 0) continue;
     const dx = n.x - p.x, dy = n.y - p.y, dist = Math.hypot(dx, dy);
-    if (dist > atk.range + 0.5) continue;
+    if (dist > reach + 0.5) continue;
     if (dist > 0.5 && angleDiff(Math.atan2(dy, dx), pend.angle) > (atk.arc_degrees * Math.PI) / 360) continue;
     hitNode(state, data, n, pend.kind === "heavy");
   }
@@ -337,7 +383,7 @@ function stepPlayer(state: GameState, input: InputState, dt: number, data: GameD
     const kind = input.heavy ? "heavy" : "light";
     const atk = data.player.attacks[kind];
     p.pending = { kind, timer: atk.windup, angle: p.facing };
-    p.attackCooldown = atk.cooldown;
+    p.attackCooldown = atk.cooldown * eff.cooldown;
   }
   if (p.pending) {
     p.pending.timer -= dt;

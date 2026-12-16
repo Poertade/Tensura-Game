@@ -1,0 +1,18 @@
+{
+  "id": "orichalcum_armor",
+  "station": "forge",
+  "inputs": [
+    {
+      "item_id": "orichalcum_ingot",
+      "count": 5
+    },
+    {
+      "item_id": "fiber",
+      "count": 2
+    }
+  ],
+  "output": {
+    "item_id": "orichalcum_armor",
+    "count": 1
+  }
+}

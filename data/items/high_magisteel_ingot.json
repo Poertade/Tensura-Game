@@ -1,0 +1,6 @@
+{
+  "id": "high_magisteel_ingot",
+  "name_key": "item.high_magisteel_ingot.name",
+  "kind": "material",
+  "icon_asset_id": "icon_high_magisteel_ingot"
+}

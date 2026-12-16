@@ -1,0 +1,18 @@
+{
+  "id": "orichalcum_katana",
+  "station": "forge",
+  "inputs": [
+    {
+      "item_id": "orichalcum_ingot",
+      "count": 2
+    },
+    {
+      "item_id": "wood",
+      "count": 1
+    }
+  ],
+  "output": {
+    "item_id": "orichalcum_katana",
+    "count": 1
+  }
+}

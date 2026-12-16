@@ -1,0 +1,18 @@
+{
+  "id": "ogre_horn_charm",
+  "station": "workbench",
+  "inputs": [
+    {
+      "item_id": "ogre_horn",
+      "count": 1
+    },
+    {
+      "item_id": "fiber",
+      "count": 2
+    }
+  ],
+  "output": {
+    "item_id": "ogre_horn_charm",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "high_magisteel_katana",
+  "station": "forge",
+  "inputs": [
+    {
+      "item_id": "high_magisteel_ingot",
+      "count": 2
+    },
+    {
+      "item_id": "wood",
+      "count": 1
+    }
+  ],
+  "output": {
+    "item_id": "high_magisteel_katana",
+    "count": 1
+  }
+}

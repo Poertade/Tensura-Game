@@ -1,0 +1,11 @@
+{
+  "id": "low_magisteel_axe",
+  "name_key": "item.low_magisteel_axe.name",
+  "kind": "tool",
+  "icon_asset_id": "icon_low_magisteel_axe",
+  "tool": {
+    "kind": "axe",
+    "power": 3,
+    "durability": 40
+  }
+}

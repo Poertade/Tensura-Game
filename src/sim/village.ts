@@ -2,6 +2,7 @@ import type { BuildingDef, GameData, ItemStack, MapDef } from "../data/types.ts"
 import { rand } from "./rng.ts";
 import type { GameState, ResourceNode } from "./types.ts";
 import { tileTypeAt } from "./world.ts";
+import { effectiveStats } from "./step.ts";
 
 // ---------- inventario ----------
 export const countOf = (s: GameState, id: string): number => s.inventory[id] ?? 0;
@@ -55,8 +56,10 @@ export function hitNode(s: GameState, data: GameData, n: ResourceNode, heavy: bo
   if (def.tool !== "none") {
     const tool = bestTool(s, data, def.tool);
     if (!tool) { s.events.push({ type: "need_tool", x: n.x, y: n.y, tool: def.tool }); return; }
+    if (tool.power < (def.min_tool_power ?? 0)) { s.events.push({ type: "need_tool", x: n.x, y: n.y, tool: def.tool, stronger: true }); return; }
     power = tool.power; toolId = tool.itemId;
   }
+  power *= effectiveStats(s, data).gather;
   if (heavy) power *= data.balance.gather.heavy_multiplier;
   n.hp -= power;
   if (toolId) {

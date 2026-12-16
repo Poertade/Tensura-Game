@@ -1,0 +1,15 @@
+{
+  "id": "pure_magisteel_pickaxe",
+  "name_key": "item.pure_magisteel_pickaxe.name",
+  "kind": "tool",
+  "icon_asset_id": "icon_pure_magisteel_pickaxe",
+  "tool": {
+    "kind": "pickaxe",
+    "power": 7,
+    "durability": 150
+  },
+  "evolves_to": {
+    "item_id": "adamantite_pickaxe",
+    "ep_cost": 450
+  }
+}

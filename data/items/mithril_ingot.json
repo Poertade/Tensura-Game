@@ -1,0 +1,6 @@
+{
+  "id": "mithril_ingot",
+  "name_key": "item.mithril_ingot.name",
+  "kind": "material",
+  "icon_asset_id": "icon_mithril_ingot"
+}

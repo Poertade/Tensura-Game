@@ -1,0 +1,15 @@
+{
+  "id": "mithril_axe",
+  "name_key": "item.mithril_axe.name",
+  "kind": "tool",
+  "icon_asset_id": "icon_mithril_axe",
+  "tool": {
+    "kind": "axe",
+    "power": 5,
+    "durability": 90
+  },
+  "evolves_to": {
+    "item_id": "adamantite_axe",
+    "ep_cost": 450
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "high_magisteel_armor",
+  "name_key": "item.high_magisteel_armor.name",
+  "kind": "equipment",
+  "icon_asset_id": "icon_high_magisteel_armor",
+  "equipment": {
+    "slot": "armor",
+    "resist": {
+      "physical": 3
+    },
+    "stat_bonus": {
+      "hp": 20
+    }
+  }
+}

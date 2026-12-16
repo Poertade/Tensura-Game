@@ -2,11 +2,13 @@ import { gameData, t } from "../data/loader.ts";
 import type { ItemStack } from "../data/types.ts";
 import type { GameState } from "../sim/types.ts";
 import { craft, craftStatus, countOf, placeBuilding, placeStatus, type PlaceStatus } from "../sim/village.ts";
+import { EQUIP_SLOTS, equipItem, evolveItem, unequipSlot } from "../sim/step.ts";
+import { itemStatLines } from "../sim/describe.ts";
 
 const el = (tag: string, css = "", parent?: HTMLElement) => {
   const e = document.createElement(tag); e.style.cssText = css; parent?.appendChild(e); return e;
 };
-const PANEL = "right:16px;top:16px;width:300px;max-height:70%;overflow:auto;background:#17121fee;border:1px solid #6b5a8a;border-radius:10px;padding:12px;display:none;pointer-events:auto;font-size:13px";
+const PANEL = "right:16px;top:222px;width:320px;max-height:calc(100% - 300px);overflow:auto;background:#17121fee;border:1px solid #6b5a8a;border-radius:10px;padding:12px;display:none;pointer-events:auto;font-size:13px";
 const BTN = "padding:3px 8px;background:#2a2238;color:#e8e2f0;border:1px solid #6b5a8a;border-radius:6px;cursor:pointer";
 
 export interface Ghost { buildingId: string; tx: number; ty: number; status: PlaceStatus }
@@ -35,6 +37,20 @@ export class VillageUi {
   toggleBuild() { this.toggle(this.buildP); }
   cancelBuild() { this.selected = null; this.keys.set(this.buildP, ""); }
 
+  /** Atributos do item e, se evolui, botao de evolucao (gasta EP). */
+  private itemExtra(row: HTMLElement, def: (typeof gameData.items)[string], id: string, _equipped: boolean): void {
+    const lines = itemStatLines(def, t);
+    if (lines.length) el("div", "opacity:.75;font-size:12px", row).textContent = lines.join(" · ");
+    if (def.evolves_to) {
+      const ev = def.evolves_to, st = this.state();
+      const line = el("div", "display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-top:2px", row);
+      el("span", "opacity:.75", line).textContent = t("ui.equip.evolves_to", { item: t(gameData.items[ev.item_id].name_key) });
+      const b = el("button", BTN, line) as HTMLButtonElement; b.textContent = t("ui.equip.evolve", { cost: ev.ep_cost });
+      b.disabled = st.ep.lt(ev.ep_cost); b.style.opacity = b.disabled ? "0.5" : "1";
+      b.addEventListener("click", () => { evolveItem(this.state(), gameData, id); this.keys.set(this.inv, ""); });
+    }
+  }
+
   private list(stacks: ItemStack[]): string {
     return stacks.map((x) => `${x.count} ${t(gameData.items[x.item_id].name_key)}`).join(", ");
   }
@@ -46,17 +62,36 @@ export class VillageUi {
 
   update(): void {
     const s = this.state();
-    this.sync(this.inv, JSON.stringify([s.inventory, s.toolWear]), () => {
-      el("div", "font-weight:700;font-size:16px;margin-bottom:8px", this.inv).textContent = t("ui.inv.title");
+    this.sync(this.inv, JSON.stringify([s.inventory, s.toolWear, s.equipment, s.ep.toString()]), () => {
+      const bar = () => { this.keys.set(this.inv, ""); };
+      el("div", "font-weight:700;font-size:16px;margin-bottom:8px", this.inv).textContent = t("ui.equip.title");
+      for (const slot of EQUIP_SLOTS) {
+        const id = s.equipment[slot], def = id ? gameData.items[id] : null;
+        const row = el("div", "border-top:1px solid #3a3050;padding:4px 0", this.inv);
+        const head = el("div", "display:flex;justify-content:space-between;gap:8px", row);
+        el("span", "", head).innerHTML = `<span style="opacity:.7">${t(`ui.equip.slot.${slot}`)}:</span> <b>${def ? t(def.name_key) : t("ui.equip.empty")}</b>`;
+        if (def) {
+          const b = el("button", BTN, head) as HTMLButtonElement; b.textContent = t("ui.equip.unequip");
+          b.addEventListener("click", () => { unequipSlot(this.state(), gameData, slot); bar(); });
+          this.itemExtra(row, def, id!, true);
+        }
+      }
+      el("div", "font-weight:700;font-size:16px;margin:12px 0 8px", this.inv).textContent = t("ui.inv.title");
       const ids = Object.keys(s.inventory);
       if (!ids.length) el("div", "opacity:.6", this.inv).textContent = t("ui.inv.empty");
       for (const id of ids) {
         const def = gameData.items[id];
-        const row = el("div", "display:flex;justify-content:space-between;border-top:1px solid #3a3050;padding:4px 0", this.inv);
-        el("span", "", row).textContent = t(def.name_key);
-        const right = el("span", "", row);
-        right.textContent = `×${s.inventory[id]}`;
-        if (def.tool) right.textContent += `  (${t("ui.inv.durability", { left: s.toolWear[id] ?? def.tool.durability, max: def.tool.durability })})`;
+        const row = el("div", "border-top:1px solid #3a3050;padding:4px 0", this.inv);
+        const head = el("div", "display:flex;justify-content:space-between;gap:8px;align-items:center", row);
+        el("span", "", head).textContent = t(def.name_key);
+        const right = el("span", "display:flex;gap:6px;align-items:center", head);
+        el("span", "", right).textContent = `×${s.inventory[id]}`;
+        if (def.tool) el("span", "opacity:.8", right).textContent = `(${t("ui.inv.durability", { left: s.toolWear[id] ?? def.tool.durability, max: def.tool.durability })})`;
+        if (def.equipment) {
+          const b = el("button", BTN, right) as HTMLButtonElement; b.textContent = t("ui.equip.equip");
+          b.addEventListener("click", () => { equipItem(this.state(), gameData, id); bar(); });
+        }
+        this.itemExtra(row, def, id, false);
       }
     });
 
@@ -73,6 +108,8 @@ export class VillageUi {
         b.addEventListener("click", () => { craft(this.state(), gameData, r.id); this.keys.set(this.craftP, ""); });
         const station = r.station === "hand" ? t("ui.craft.hand") : t(`ui.craft.station.${r.station}`);
         el("div", "opacity:.8", row).textContent = `${station} · ${t("ui.craft.inputs", { list: this.list(r.inputs) })}`;
+        const outLines = itemStatLines(gameData.items[r.output.item_id], t);
+        if (outLines.length) el("div", "opacity:.65;font-size:12px", row).textContent = outLines.join(" · ");
         if (st === "no_station") el("div", "color:#ffb347", row).textContent = t("ui.craft.need_station", { station });
       }
     });

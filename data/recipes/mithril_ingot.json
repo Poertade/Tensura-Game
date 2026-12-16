@@ -1,0 +1,22 @@
+{
+  "id": "mithril_ingot",
+  "station": "forge",
+  "inputs": [
+    {
+      "item_id": "high_magisteel_ingot",
+      "count": 1
+    },
+    {
+      "item_id": "ore",
+      "count": 2
+    },
+    {
+      "item_id": "queen_pearl",
+      "count": 1
+    }
+  ],
+  "output": {
+    "item_id": "mithril_ingot",
+    "count": 1
+  }
+}

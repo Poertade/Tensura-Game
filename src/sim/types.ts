@@ -1,5 +1,5 @@
 import type Decimal from "break_infinity.js";
-import type { Appearance } from "../data/types.ts";
+import type { Appearance, EquipSlot } from "../data/types.ts";
 
 export interface InputState {
   /** Intencao de movimento em eixos de TELA: x direita +, y baixo +. */
@@ -21,7 +21,7 @@ export type SimEvent =
   | { type: "kill"; x: number; y: number; ep: Decimal }
   | { type: "swing"; x: number; y: number; angle: number; range: number; arc: number; kind: "light" | "heavy" | "skill" }
   | { type: "gather"; x: number; y: number; itemId: string; count: number }
-  | { type: "need_tool"; x: number; y: number; tool: "axe" | "pickaxe" }
+  | { type: "need_tool"; x: number; y: number; tool: "axe" | "pickaxe"; stronger?: boolean }
   | { type: "tool_broke"; x: number; y: number; itemId: string }
   | { type: "follower_down"; x: number; y: number }
   | { type: "follower_back"; x: number; y: number }
@@ -95,6 +95,8 @@ export interface GameState {
   warnings: number[];
   /** Inventario sem limite: item -> quantidade. toolWear: usos restantes da ferramenta em uso (por item). */
   inventory: Record<string, number>; toolWear: Record<string, number>;
+  /** Item equipado por espaco (sai do inventario ao equipar). */
+  equipment: Record<EquipSlot, string | null>;
   nodes: ResourceNode[]; buildings: Building[];
   npcs: Npc[]; followers: Follower[];
   /** Perda permanente de magicula/aura maxima (fracao acumulada), causada por nomeacoes. */

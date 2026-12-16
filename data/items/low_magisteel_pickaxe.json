@@ -1,0 +1,11 @@
+{
+  "id": "low_magisteel_pickaxe",
+  "name_key": "item.low_magisteel_pickaxe.name",
+  "kind": "tool",
+  "icon_asset_id": "icon_low_magisteel_pickaxe",
+  "tool": {
+    "kind": "pickaxe",
+    "power": 3,
+    "durability": 40
+  }
+}
