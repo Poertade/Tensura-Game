@@ -1,0 +1,12 @@
+{
+  "id": "kanabo",
+  "name_key": "item.kanabo.name",
+  "kind": "equipment",
+  "icon_asset_id": "icon_kanabo",
+  "equipment": {
+    "slot": "weapon",
+    "damage_mult": 1.7,
+    "cooldown_mult": 1.25,
+    "range_mult": 1.2
+  }
+}

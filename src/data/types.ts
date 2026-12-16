@@ -135,13 +135,19 @@ export interface AppearanceDef {
 /** Escolhas de aparencia do jogador (ids de appearance.json). */
 export interface Appearance { hair_style: string; hair_color: string; skin_tone: string }
 export interface ItemStack { item_id: string; count: number }
+export type EquipSlot = "weapon" | "armor" | "amulet";
+export interface EquipmentDef {
+  slot: EquipSlot; damage_mult?: number; range_mult?: number; cooldown_mult?: number; resist?: Record<string, number>;
+  stat_bonus?: Partial<Record<StatId, number>>; speed_mult?: number; gather_mult?: number;
+}
 export interface ItemDef {
-  id: string; name_key: string; kind: "resource" | "material" | "tool"; icon_asset_id: string;
+  id: string; name_key: string; kind: "resource" | "material" | "tool" | "equipment"; icon_asset_id: string;
   tool?: { kind: "axe" | "pickaxe"; power: number; durability: number };
+  equipment?: EquipmentDef; evolves_to?: { item_id: string; ep_cost: number };
 }
 export interface ResourceDef {
   id: string; name_key: string; asset_id: string; depleted_asset_id?: string; variants?: { asset_id: string; depleted_asset_id?: string }[]; tool: "none" | "axe" | "pickaxe";
-  hp: number; drops: { item_id: string; min: number; max: number }[]; respawn_seconds: number; blocks_movement: boolean;
+  hp: number; drops: { item_id: string; min: number; max: number }[]; respawn_seconds: number; blocks_movement: boolean; min_tool_power?: number;
 }
 export interface BuildingDef {
   id: string; name_key: string; description_key: string; asset_id: string; footprint: { w: number; h: number };

@@ -1,0 +1,12 @@
+{
+  "id": "low_magisteel_katana",
+  "name_key": "item.low_magisteel_katana.name",
+  "kind": "equipment",
+  "icon_asset_id": "icon_low_magisteel_katana",
+  "equipment": {
+    "slot": "weapon",
+    "damage_mult": 1.25,
+    "cooldown_mult": 0.9,
+    "range_mult": 1.1
+  }
+}

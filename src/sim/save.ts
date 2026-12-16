@@ -1,8 +1,8 @@
 import Decimal from "break_infinity.js";
-import type { GameData } from "../data/types.ts";
+import type { EquipSlot, GameData } from "../data/types.ts";
 import { exploredDims } from "./explore.ts";
 import { unitDef } from "./followers.ts";
-import { createState, defaultAppearance, recomputeMax } from "./step.ts";
+import { createState, defaultAppearance, EQUIP_SLOTS, recomputeMax } from "./step.ts";
 import type { Follower, GameState, Npc } from "./types.ts";
 import { refreshBlocked } from "./village.ts";
 
@@ -15,7 +15,7 @@ export interface SaveData {
   player: { x: number; y: number; facing: number; hp: number; mp: number; ap: number; deadTimer: number };
   ep: string; epTotal: string; levels: Record<string, number>;
   learned: string[]; hotbar: (string | null)[]; cooldowns: Record<string, number>;
-  inventory: Record<string, number>; toolWear: Record<string, number>; storage?: Record<string, number>; eventTimers?: Record<string, number>; reputation?: Record<string, number>; activeNight?: number; eventNights?: Record<string, number>;
+  inventory: Record<string, number>; toolWear: Record<string, number>; equipment?: Partial<Record<EquipSlot, string | null>>; storage?: Record<string, number>; eventTimers?: Record<string, number>; reputation?: Record<string, number>; activeNight?: number; eventNights?: Record<string, number>;
   buildings: { uid: number; buildingId: string; tx: number; ty: number }[];
   npcs: Npc[]; followers: Follower[]; permLoss: { mp: number; ap: number };
   /** Nevoa do mapa como texto de "0"/"1". */
@@ -29,7 +29,7 @@ export function serializeState(s: GameState): SaveData {
     player: { x: p.x, y: p.y, facing: p.facing, hp: p.hp, mp: p.mp, ap: p.ap, deadTimer: p.deadTimer },
     ep: s.ep.toString(), epTotal: s.epTotal.toString(), levels: { ...s.levels },
     learned: [...s.learned], hotbar: [...s.hotbar], cooldowns: { ...s.cooldowns },
-    inventory: { ...s.inventory }, toolWear: { ...s.toolWear }, storage: { ...s.storage }, eventTimers: { ...s.eventTimers }, reputation: { ...s.reputation }, activeNight: s.activeNight, eventNights: { ...s.eventNights },
+    inventory: { ...s.inventory }, toolWear: { ...s.toolWear }, equipment: { ...s.equipment }, storage: { ...s.storage }, eventTimers: { ...s.eventTimers }, reputation: { ...s.reputation }, activeNight: s.activeNight, eventNights: { ...s.eventNights },
     buildings: s.buildings.filter((b) => !b.fixed).map((b) => ({ uid: b.uid, buildingId: b.buildingId, tx: b.tx, ty: b.ty })),
     npcs: s.npcs.map((n) => ({ ...n })), followers: s.followers.map((f) => ({ ...f })), permLoss: { ...s.permLoss },
     explored: Array.from(s.explored, (v) => (v ? "1" : "0")).join(""),
@@ -60,6 +60,7 @@ export function deserializeState(data: GameData, raw: unknown): GameState {
   s.cooldowns = Object.fromEntries(Object.entries(sv.cooldowns ?? {}).filter(([id, v]) => data.skills[id] && num(v, 0) > 0));
   s.inventory = Object.fromEntries(Object.entries(sv.inventory ?? {}).filter(([id, n]) => data.items[id] && num(n, 0) > 0));
   s.toolWear = Object.fromEntries(Object.entries(sv.toolWear ?? {}).filter(([id, n]) => data.items[id] && num(n, 0) > 0));
+  for (const sl of EQUIP_SLOTS) { const id = sv.equipment?.[sl]; s.equipment[sl] = id && data.items[id]?.equipment?.slot === sl ? id : null; }
   s.storage = Object.fromEntries(Object.entries(sv.storage ?? {}).filter(([id, n]) => data.items[id] && num(n, 0) > 0));
   s.eventTimers = Object.fromEntries(Object.entries(sv.eventTimers ?? {}).filter(([id, v]) => data.events[id] && num(v, 0) > 0));
   for (const f of Object.values(data.factions)) s.reputation[f.id] = Math.max(data.balance.reputation.min, Math.min(data.balance.reputation.max, num(sv.reputation?.[f.id], f.start)));

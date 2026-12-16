@@ -1,0 +1,16 @@
+{
+  "id": "adamantite_katana",
+  "name_key": "item.adamantite_katana.name",
+  "kind": "equipment",
+  "icon_asset_id": "icon_adamantite_katana",
+  "equipment": {
+    "slot": "weapon",
+    "damage_mult": 2.8,
+    "cooldown_mult": 0.9,
+    "range_mult": 1.1
+  },
+  "evolves_to": {
+    "item_id": "hihiirokane_katana",
+    "ep_cost": 1500
+  }
+}

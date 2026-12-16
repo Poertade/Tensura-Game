@@ -1,0 +1,18 @@
+{
+  "id": "reed_armor",
+  "station": "hand",
+  "inputs": [
+    {
+      "item_id": "reed",
+      "count": 6
+    },
+    {
+      "item_id": "fiber",
+      "count": 4
+    }
+  ],
+  "output": {
+    "item_id": "reed_armor",
+    "count": 1
+  }
+}

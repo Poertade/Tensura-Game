@@ -106,7 +106,7 @@ async function main(): Promise<void> {
     const aimNow = renderer.screenToWorld(input.mouseX, input.mouseY);
     renderer.render(state, frame, (e) => t("ui.hud.kill", { ep: formatNumber(e.ep) }), (e) => {
       if (e.type === "gather") return t("ui.gather.got", { count: e.count, item: t(gameData.items[e.itemId].name_key) });
-      if (e.type === "need_tool") return t(e.tool === "axe" ? "ui.gather.need_axe" : "ui.gather.need_pickaxe");
+      if (e.type === "need_tool") return t(e.stronger ? "ui.gather.need_stronger" : e.tool === "axe" ? "ui.gather.need_axe" : "ui.gather.need_pickaxe");
       if (e.type === "follower_down") return t("ui.follow.down_float");
       if (e.type === "follower_back") return t("ui.follow.back_float");
       if (e.type === "reputation") return t("ui.rep.float", { name: t(gameData.factions[e.factionId].name_key), amount: repText(e.amount) });

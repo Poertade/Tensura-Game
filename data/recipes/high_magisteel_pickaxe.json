@@ -1,0 +1,18 @@
+{
+  "id": "high_magisteel_pickaxe",
+  "station": "forge",
+  "inputs": [
+    {
+      "item_id": "high_magisteel_ingot",
+      "count": 3
+    },
+    {
+      "item_id": "wood",
+      "count": 2
+    }
+  ],
+  "output": {
+    "item_id": "high_magisteel_pickaxe",
+    "count": 1
+  }
+}

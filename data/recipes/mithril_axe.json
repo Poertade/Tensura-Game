@@ -1,0 +1,18 @@
+{
+  "id": "mithril_axe",
+  "station": "forge",
+  "inputs": [
+    {
+      "item_id": "mithril_ingot",
+      "count": 3
+    },
+    {
+      "item_id": "wood",
+      "count": 2
+    }
+  ],
+  "output": {
+    "item_id": "mithril_axe",
+    "count": 1
+  }
+}

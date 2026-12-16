@@ -1,4 +1,4 @@
-import type { SkillDef } from "../data/types.ts";
+import type { ItemDef, SkillDef } from "../data/types.ts";
 
 /** Numeros de uma skill para preencher os {placeholders} da descricao: o texto nunca diverge dos dados. */
 export function skillParams(sk: SkillDef, t: (key: string) => string): Record<string, string | number> {
@@ -23,4 +23,18 @@ export function skillParams(sk: SkillDef, t: (key: string) => string): Record<st
     } else if (b.type === "sense") p.range = b.range;
   }
   return p;
+}
+
+/** Linhas curtas com os efeitos de um item (equipamento ou ferramenta), sempre derivadas dos dados. */
+export function itemStatLines(item: ItemDef, t: (key: string, params?: Record<string, string | number>) => string): string[] {
+  const out: string[] = [];
+  const mult = (k: string, v?: number) => { if (v !== undefined && v !== 1) out.push(t(`ui.equip.stat.${k}`, { v: Math.round(v * 100) / 100 })); };
+  if (item.tool) out.push(t("ui.equip.stat.tool", { power: item.tool.power, durability: item.tool.durability }));
+  const e = item.equipment;
+  if (e) {
+    mult("damage", e.damage_mult); mult("range", e.range_mult); mult("cooldown", e.cooldown_mult); mult("speed", e.speed_mult); mult("gather", e.gather_mult);
+    for (const [k, v] of Object.entries(e.resist ?? {})) out.push(t("ui.equip.stat.resist", { type: t(`ui.damage_type.${k}`), v }));
+    for (const [k, v] of Object.entries(e.stat_bonus ?? {})) out.push(t(`ui.equip.stat.${k}`, { v }));
+  }
+  return out;
 }

@@ -1,0 +1,15 @@
+{
+  "id": "orichalcum_axe",
+  "name_key": "item.orichalcum_axe.name",
+  "kind": "tool",
+  "icon_asset_id": "icon_orichalcum_axe",
+  "tool": {
+    "kind": "axe",
+    "power": 6,
+    "durability": 120
+  },
+  "evolves_to": {
+    "item_id": "hihiirokane_axe",
+    "ep_cost": 1500
+  }
+}

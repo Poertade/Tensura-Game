@@ -1,0 +1,18 @@
+{
+  "id": "wooden_pickaxe",
+  "station": "hand",
+  "inputs": [
+    {
+      "item_id": "wood",
+      "count": 3
+    },
+    {
+      "item_id": "fiber",
+      "count": 1
+    }
+  ],
+  "output": {
+    "item_id": "wooden_pickaxe",
+    "count": 1
+  }
+}

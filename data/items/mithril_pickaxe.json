@@ -1,0 +1,15 @@
+{
+  "id": "mithril_pickaxe",
+  "name_key": "item.mithril_pickaxe.name",
+  "kind": "tool",
+  "icon_asset_id": "icon_mithril_pickaxe",
+  "tool": {
+    "kind": "pickaxe",
+    "power": 5,
+    "durability": 90
+  },
+  "evolves_to": {
+    "item_id": "adamantite_pickaxe",
+    "ep_cost": 450
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "pure_magisteel_katana",
+  "name_key": "item.pure_magisteel_katana.name",
+  "kind": "equipment",
+  "icon_asset_id": "icon_pure_magisteel_katana",
+  "equipment": {
+    "slot": "weapon",
+    "damage_mult": 2.1,
+    "cooldown_mult": 0.9,
+    "range_mult": 1.1
+  },
+  "evolves_to": {
+    "item_id": "adamantite_katana",
+    "ep_cost": 450
+  }
+}

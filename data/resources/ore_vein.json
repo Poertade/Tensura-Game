@@ -23,5 +23,6 @@
       "asset_id": "ore_vein_b",
       "depleted_asset_id": "ore_vein_depleted_b"
     }
-  ]
+  ],
+  "min_tool_power": 2
 }

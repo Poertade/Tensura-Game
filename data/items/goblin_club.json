@@ -1,0 +1,10 @@
+{
+  "id": "goblin_club",
+  "name_key": "item.goblin_club.name",
+  "kind": "equipment",
+  "icon_asset_id": "icon_goblin_club",
+  "equipment": {
+    "slot": "weapon",
+    "damage_mult": 1.1
+  }
+}

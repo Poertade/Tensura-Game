@@ -1,0 +1,16 @@
+{
+  "id": "mithril_katana",
+  "name_key": "item.mithril_katana.name",
+  "kind": "equipment",
+  "icon_asset_id": "icon_mithril_katana",
+  "equipment": {
+    "slot": "weapon",
+    "damage_mult": 1.7,
+    "cooldown_mult": 0.85,
+    "range_mult": 1.1
+  },
+  "evolves_to": {
+    "item_id": "adamantite_katana",
+    "ep_cost": 450
+  }
+}

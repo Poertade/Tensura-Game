@@ -1,0 +1,11 @@
+{
+  "id": "hihiirokane_pickaxe",
+  "name_key": "item.hihiirokane_pickaxe.name",
+  "kind": "tool",
+  "icon_asset_id": "icon_hihiirokane_pickaxe",
+  "tool": {
+    "kind": "pickaxe",
+    "power": 12,
+    "durability": 400
+  }
+}

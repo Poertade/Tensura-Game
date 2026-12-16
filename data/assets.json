@@ -2350,6 +2350,510 @@
       },
       "placeholder_color": "#6a8ad8",
       "file": "vila/icones/icon_ancient_core.png"
+    },
+    {
+      "id": "icon_wooden_axe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#8a6a3a"
+    },
+    {
+      "id": "icon_wooden_pickaxe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#8a6a3a"
+    },
+    {
+      "id": "icon_goblin_club",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#8a5a2a"
+    },
+    {
+      "id": "icon_kanabo",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#5a5a66"
+    },
+    {
+      "id": "icon_reed_armor",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#7a9a5a"
+    },
+    {
+      "id": "icon_anti_magic_mask",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#e8e2d0"
+    },
+    {
+      "id": "icon_winged_shoes",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#c8b87a"
+    },
+    {
+      "id": "icon_crystal_pendant",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#7ac8d8"
+    },
+    {
+      "id": "icon_ogre_horn_charm",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#d8cdb4"
+    },
+    {
+      "id": "icon_low_magisteel_ingot",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#6a7a8a"
+    },
+    {
+      "id": "icon_low_magisteel_axe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#6a7a8a"
+    },
+    {
+      "id": "icon_low_magisteel_pickaxe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#6a7a8a"
+    },
+    {
+      "id": "icon_low_magisteel_katana",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#6a7a8a"
+    },
+    {
+      "id": "icon_low_magisteel_armor",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#6a7a8a"
+    },
+    {
+      "id": "icon_high_magisteel_ingot",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#7a90a8"
+    },
+    {
+      "id": "icon_high_magisteel_axe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#7a90a8"
+    },
+    {
+      "id": "icon_high_magisteel_pickaxe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#7a90a8"
+    },
+    {
+      "id": "icon_high_magisteel_katana",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#7a90a8"
+    },
+    {
+      "id": "icon_high_magisteel_armor",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#7a90a8"
+    },
+    {
+      "id": "icon_mithril_ingot",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#c8d4e0"
+    },
+    {
+      "id": "icon_mithril_axe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#c8d4e0"
+    },
+    {
+      "id": "icon_mithril_pickaxe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#c8d4e0"
+    },
+    {
+      "id": "icon_mithril_katana",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#c8d4e0"
+    },
+    {
+      "id": "icon_mithril_armor",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#c8d4e0"
+    },
+    {
+      "id": "icon_orichalcum_ingot",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#d4a63a"
+    },
+    {
+      "id": "icon_orichalcum_axe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#d4a63a"
+    },
+    {
+      "id": "icon_orichalcum_pickaxe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#d4a63a"
+    },
+    {
+      "id": "icon_orichalcum_katana",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#d4a63a"
+    },
+    {
+      "id": "icon_orichalcum_armor",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#d4a63a"
+    },
+    {
+      "id": "icon_pure_magisteel_ingot",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#9ab0e8"
+    },
+    {
+      "id": "icon_pure_magisteel_axe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#9ab0e8"
+    },
+    {
+      "id": "icon_pure_magisteel_pickaxe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#9ab0e8"
+    },
+    {
+      "id": "icon_pure_magisteel_katana",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#9ab0e8"
+    },
+    {
+      "id": "icon_pure_magisteel_armor",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#9ab0e8"
+    },
+    {
+      "id": "icon_adamantite_axe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#6a3f9a"
+    },
+    {
+      "id": "icon_adamantite_pickaxe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#6a3f9a"
+    },
+    {
+      "id": "icon_adamantite_katana",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#6a3f9a"
+    },
+    {
+      "id": "icon_adamantite_armor",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#6a3f9a"
+    },
+    {
+      "id": "icon_hihiirokane_axe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#f0cf6a"
+    },
+    {
+      "id": "icon_hihiirokane_pickaxe",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#f0cf6a"
+    },
+    {
+      "id": "icon_hihiirokane_katana",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#f0cf6a"
+    },
+    {
+      "id": "icon_hihiirokane_armor",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#f0cf6a"
     }
   ]
 }

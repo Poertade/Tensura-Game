@@ -97,6 +97,11 @@
           }
         }
       }
+    },
+    "min_tool_power": {
+      "description": "Poder minimo da ferramenta para coletar (0/omitido = qualquer). Trabalhadores so coletam se o poder do trabalho alcanca.",
+      "type": "number",
+      "minimum": 0
     }
   }
 }

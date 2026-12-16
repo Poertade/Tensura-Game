@@ -1,0 +1,22 @@
+{
+  "id": "crystal_pendant",
+  "station": "forge",
+  "inputs": [
+    {
+      "item_id": "crystal",
+      "count": 2
+    },
+    {
+      "item_id": "fiber",
+      "count": 2
+    },
+    {
+      "item_id": "low_magisteel_ingot",
+      "count": 1
+    }
+  ],
+  "output": {
+    "item_id": "crystal_pendant",
+    "count": 1
+  }
+}

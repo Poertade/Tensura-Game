@@ -1,0 +1,15 @@
+{
+  "id": "reed_armor",
+  "name_key": "item.reed_armor.name",
+  "kind": "equipment",
+  "icon_asset_id": "icon_reed_armor",
+  "equipment": {
+    "slot": "armor",
+    "resist": {
+      "physical": 1
+    },
+    "stat_bonus": {
+      "hp": 10
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "winged_shoes",
+  "station": "workbench",
+  "inputs": [
+    {
+      "item_id": "fiber",
+      "count": 6
+    },
+    {
+      "item_id": "reed",
+      "count": 4
+    },
+    {
+      "item_id": "crystal",
+      "count": 1
+    }
+  ],
+  "output": {
+    "item_id": "winged_shoes",
+    "count": 1
+  }
+}

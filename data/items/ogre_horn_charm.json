@@ -1,0 +1,15 @@
+{
+  "id": "ogre_horn_charm",
+  "name_key": "item.ogre_horn_charm.name",
+  "kind": "equipment",
+  "icon_asset_id": "icon_ogre_horn_charm",
+  "equipment": {
+    "slot": "amulet",
+    "resist": {
+      "physical": 1
+    },
+    "stat_bonus": {
+      "hp": 40
+    }
+  }
+}

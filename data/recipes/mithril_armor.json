@@ -1,0 +1,18 @@
+{
+  "id": "mithril_armor",
+  "station": "forge",
+  "inputs": [
+    {
+      "item_id": "mithril_ingot",
+      "count": 5
+    },
+    {
+      "item_id": "fiber",
+      "count": 2
+    }
+  ],
+  "output": {
+    "item_id": "mithril_armor",
+    "count": 1
+  }
+}

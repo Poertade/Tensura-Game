@@ -1,0 +1,18 @@
+{
+  "id": "pure_magisteel_armor",
+  "station": "forge",
+  "inputs": [
+    {
+      "item_id": "pure_magisteel_ingot",
+      "count": 5
+    },
+    {
+      "item_id": "fiber",
+      "count": 2
+    }
+  ],
+  "output": {
+    "item_id": "pure_magisteel_armor",
+    "count": 1
+  }
+}

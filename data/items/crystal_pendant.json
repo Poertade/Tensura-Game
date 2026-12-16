@@ -1,0 +1,13 @@
+{
+  "id": "crystal_pendant",
+  "name_key": "item.crystal_pendant.name",
+  "kind": "equipment",
+  "icon_asset_id": "icon_crystal_pendant",
+  "equipment": {
+    "slot": "amulet",
+    "stat_bonus": {
+      "mp": 40,
+      "ap": 10
+    }
+  }
+}

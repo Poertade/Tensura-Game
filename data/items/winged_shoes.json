@@ -1,0 +1,10 @@
+{
+  "id": "winged_shoes",
+  "name_key": "item.winged_shoes.name",
+  "kind": "equipment",
+  "icon_asset_id": "icon_winged_shoes",
+  "equipment": {
+    "slot": "amulet",
+    "speed_mult": 1.12
+  }
+}

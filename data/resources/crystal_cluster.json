@@ -23,5 +23,6 @@
       "asset_id": "crystal_cluster_b",
       "depleted_asset_id": "crystal_broken_b"
     }
-  ]
+  ],
+  "min_tool_power": 3
 }

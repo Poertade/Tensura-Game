@@ -1,0 +1,16 @@
+{
+  "id": "hihiirokane_armor",
+  "name_key": "item.hihiirokane_armor.name",
+  "kind": "equipment",
+  "icon_asset_id": "icon_hihiirokane_armor",
+  "equipment": {
+    "slot": "armor",
+    "resist": {
+      "physical": 8,
+      "fire": 4
+    },
+    "stat_bonus": {
+      "hp": 150
+    }
+  }
+}
