@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Luz e atmosfera: fontes de luz, luz do jogador, ambiente e neblina por regiao",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sources", "player_light", "regions", "fog_night_mult", "max_lights", "blend_seconds"],
+  "definitions": {
+    "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+  },
+  "properties": {
+    "sources": {
+      "description": "Fontes de luz por asset (props e construcoes). Brilham sobre a escuridao do ciclo dia/noite e das cavernas.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["asset_id", "radius", "color", "intensity"],
+        "properties": {
+          "asset_id": { "type": "string", "x-ref": "assets" },
+          "radius": { "description": "Raio da luz em tiles.", "type": "number", "minimum": 0.5 },
+          "color": { "$ref": "#/definitions/color" },
+          "intensity": { "type": "number", "minimum": 0, "maximum": 2 },
+          "flicker": { "description": "Amplitude da oscilacao (0 = firme).", "type": "number", "minimum": 0, "maximum": 0.5 },
+          "offset_y": { "description": "Altura da luz acima do pe do sprite (px).", "type": "number" }
+        }
+      }
+    },
+    "player_light": {
+      "description": "Luz propria do jogador: so aparece onde esta escuro (some de dia ao ar livre).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["radius", "color", "intensity"],
+      "properties": {
+        "radius": { "type": "number", "minimum": 0.5 },
+        "color": { "$ref": "#/definitions/color" },
+        "intensity": { "type": "number", "minimum": 0, "maximum": 2 },
+        "offset_y": { "type": "number" }
+      }
+    },
+    "regions": {
+      "description": "Ambiente (cor que multiplica a tela) e neblina por regiao do mundo.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["region_id", "ambient"],
+        "properties": {
+          "region_id": { "type": "string" },
+          "ambient": { "$ref": "#/definitions/color" },
+          "fog": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["color", "alpha", "speed"],
+            "properties": {
+              "color": { "$ref": "#/definitions/color" },
+              "alpha": { "type": "number", "minimum": 0, "maximum": 1 },
+              "speed": { "description": "Velocidade de deriva (px/s).", "type": "number", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "fog_night_mult": { "description": "Multiplicador da neblina a noite.", "type": "number", "minimum": 0 },
+    "max_lights": { "type": "integer", "minimum": 1 },
+    "blend_seconds": { "description": "Tempo para suavizar a troca de ambiente/neblina ao mudar de regiao.", "type": "number", "minimum": 0.1 }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "sources": [
+    { "asset_id": "prop_lamp", "radius": 4.2, "color": "#ffc77a", "intensity": 0.9, "flicker": 0.06, "offset_y": 52 },
+    { "asset_id": "house", "radius": 3.6, "color": "#ffb866", "intensity": 0.8, "flicker": 0.04, "offset_y": 70 },
+    { "asset_id": "forge", "radius": 4, "color": "#ff7a33", "intensity": 1, "flicker": 0.18, "offset_y": 36 }
+  ],
+  "player_light": { "radius": 4.5, "color": "#c9d6ff", "intensity": 0.7, "offset_y": 40 },
+  "regions": [
+    { "region_id": "cavernas_profundas", "ambient": "#70738f", "fog": { "color": "#3a3f5a", "alpha": 0.18, "speed": 4 } },
+    { "region_id": "pantano_sombrio", "ambient": "#c4d0c0", "fog": { "color": "#8aa595", "alpha": 0.28, "speed": 6 } },
+    { "region_id": "floresta_sombria", "ambient": "#e6ece6", "fog": { "color": "#a9b8b0", "alpha": 0.14, "speed": 5 } },
+    { "region_id": "planalto_rochoso", "ambient": "#ffffff", "fog": { "color": "#c9c6d2", "alpha": 0.08, "speed": 9 } }
+  ],
+  "fog_night_mult": 1.5,
+  "max_lights": 40,
+  "blend_seconds": 1.5
+}

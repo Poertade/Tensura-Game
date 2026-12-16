@@ -147,3 +147,12 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - Pedido do usuário: o chão mudava de cor e textura de uma vez nas fronteiras. Agora o renderer assa em runtime, por tile de chão, até 4 sobreposições (uma por vizinho de tipo diferente): a textura do tile vizinho com alfa em gradiente (smoothstep) que cresce rumo à borda compartilhada. Cada lado mistura o outro, então a fronteira fica ~50/50 e esmaece em ~55% do tile. Sem arte nova nem arquivos novos: texturas geradas em canvas e guardadas em cache por `asset|direção` (≤ ~4 por asset).
 - Parâmetros em `balance.json` (`world.blend_width`, `world.blend_alpha`). Blocos altos e rochas com camadas não participam (a silhueta deles continua nítida); água rasa e lama participam.
 - Limitação: o gradiente segue os 4 lados do losango (sem curva orgânica nos cantos); se incomodar, o próximo passo seria ruído na máscara.
+
+## 2026-12-16 (Fase 14: luz e atmosfera)
+- Escolhas do usuário: fontes de luz, luz do jogador, neblina e cavernas escuras; luz **procedural** (sem arte nova) e **só visual** (sem efeito em combate/IA).
+- Dados em `data/lighting.json` (schema `lighting.schema.json`, linha no manifesto): `sources` (por `asset_id`: raio em tiles, cor, intensidade, oscilação, altura), `player_light`, `regions` (ambiente que multiplica a tela + neblina: cor, opacidade, velocidade) e `fog_night_mult`, `max_lights`, `blend_seconds`.
+- Renderer (`src/render/lighting.ts`): mapa de luz em meia resolução (`RenderTexture`): cor do ciclo dia/noite × ambiente da região + sprites de gradiente radial em blend `add` (elipse 2:1 = círculo no chão isométrico), multiplicado sobre a tela. Luzes vêm de props e construções cujo asset está em `sources` (postes, casas, forja), as mais próximas até `max_lights`. De dia ao ar livre o ambiente é branco, então as luzes "somem" sozinhas; à noite e nas cavernas aparecem.
+- Luz do jogador só aparece onde há escuridão (proporcional à falta de luminância do ambiente).
+- Neblina: duas camadas de ruído periódico gerado em canvas (sem arquivo de arte), ancoradas ao mundo e derivando em sentidos opostos, na cor/opacidade da região; sobe ×1,5 à noite. Ambiente e neblina trocam suavemente ao cruzar regiões.
+- Cavernas: ambiente fixo escuro (também de dia); dependem da luz do jogador. Tochas colocáveis ficam para depois.
+- Bug evitado: `RenderTexture.resize` não atualizava o sprite; ao mudar o tamanho da tela cria-se uma nova textura.

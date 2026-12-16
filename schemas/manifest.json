@@ -39,6 +39,10 @@
     {
       "file": "data/daycycle.json",
       "schema": "daycycle.schema.json"
+    },
+    {
+      "file": "data/lighting.json",
+      "schema": "lighting.schema.json"
     }
   ],
   "collections": [

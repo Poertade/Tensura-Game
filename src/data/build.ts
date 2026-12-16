@@ -33,7 +33,7 @@ export function buildGameData(files: Record<string, any>): GameData {
     resources: byId(inDir("data/resources")),
     buildings,
     recipes: byId(inDir("data/recipes")),
-    jobs: byId(inDir("data/jobs")), events: byId(inDir("data/events")), factions: byId(inDir("data/factions")), daycycle: norm["data/daycycle.json"],
+    jobs: byId(inDir("data/jobs")), events: byId(inDir("data/events")), factions: byId(inDir("data/factions")), daycycle: norm["data/daycycle.json"], lighting: norm["data/lighting.json"],
     maps,
     input: norm["data/input.json"],
     appearance: norm["data/appearance.json"],
