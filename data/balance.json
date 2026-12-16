@@ -51,7 +51,9 @@
     "load_chunks_per_frame": 4,
     "map_cell": 4,
     "reveal_radius": 14,
-    "minimap_radius": 24
+    "minimap_radius": 24,
+    "blend_width": 0.55,
+    "blend_alpha": 0.5
   },
   "save": {
     "autosave_seconds": 30,

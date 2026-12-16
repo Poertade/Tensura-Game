@@ -11,7 +11,7 @@ export interface Balance {
   hotbar_slots: number; default_race: string;
   naming: { cost_multiplier: Record<NamingKind, number>; permanent_loss_chance: Record<NamingKind, number>; permanent_loss_fraction: number; default_hp_threshold: number };
   followers: { max: number; interact_range: number; follow_distance: number; leash: number; engage_radius: number; hold_radius: number; regen_fraction: number; home_regen_multiplier: number; revive_seconds: number; revive_hp_fraction: number; focus_range: number; select_range: number };
-  world: { active_radius: number; load_chunks_per_frame: number; map_cell: number; reveal_radius: number; minimap_radius: number };
+  world: { active_radius: number; load_chunks_per_frame: number; map_cell: number; reveal_radius: number; minimap_radius: number; blend_width: number; blend_alpha: number };
   save: { autosave_seconds: number; slots: number };
   time: { day_seconds: number; start_fraction: number };
   events: { max_active: number };
