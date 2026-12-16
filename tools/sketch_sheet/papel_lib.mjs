@@ -87,7 +87,7 @@ function filters(ST) {
   return tur(ST.fo, 'fo') + `</filter>` + tur(ST.ff, 'ff') +
     `<feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="4" result="g"/>` +
     `<feColorMatrix in="g" type="matrix" values="${g} 0 0 0 ${f(1 - g)}  ${g} 0 0 0 ${f(1 - g)}  ${g} 0 0 0 ${f(1 - g)}  0 0 0 0 1" result="g2"/>` +
-    `<feBlend in="d" in2="g2" mode="multiply" result="b"/><feComposite in="b" in2="d" operator="in"/></filter>`;
+    `<feComposite in="d" in2="g2" operator="arithmetic" k1="1" k2="0" k3="0" k4="0"/></filter>`;
 }
 // preenchimento + sombra cel + traco fino (body) e contorno grosso (outline) de uma lista de partes
 function renderParts(parts, ST, tag = 'a') {
@@ -107,7 +107,7 @@ function renderParts(parts, ST, tag = 'a') {
     body += `<clipPath id="${id}"><path d="${p.d}"/></clipPath><path d="${p.d}" fill="${p.fill}"/>${shade}<path d="${p.d}" fill="none" stroke="${ST.ink}" stroke-width="${f(ST.inW * p.w)}" stroke-linejoin="round"/>${p.post || ''}`;
   }
   const rimW = ST.rim ? ST.outW - 1.7 : 0;
-  const ring = `<g filter="url(#fo)" fill="${ST.ink}" stroke="${ST.ink}" stroke-width="${ST.outW}" stroke-linejoin="round" stroke-linecap="round">${outline}</g>` +
+  const ring = `<g filter="url(#${ST.ringF || 'fo'})" fill="${ST.ink}" stroke="${ST.ink}" stroke-width="${ST.outW}" stroke-linejoin="round" stroke-linecap="round">${outline}</g>` +
     (ST.rim ? `<g filter="url(#fo)" fill="none" stroke="${ST.rim}" stroke-width="${rimW}" stroke-linejoin="round" opacity="0.9">${outline}</g>` : '');
   return { ring: outline ? ring : '', fills: body ? `<g filter="url(#ff)">${body}</g>` : '' };
 }

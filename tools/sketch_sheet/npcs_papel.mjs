@@ -11,7 +11,7 @@ import { f, mix, mirX, symList, sm, rp, scal, ellD, strand, faceScale, renderPar
 const require = createRequire(import.meta.url);
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT = join(ROOT, 'assets', 'sketches', 'npcs_papel');
-const ST = STYLES[1];
+const ST = { ...STYLES[1], ringF: 'ff' }; // contorno grosso usa o mesmo deslocamento do preenchimento: sem fresta nem segundo contorno
 const ink = ST.ink, iw = ST.inW;
 
 // ---------------------------------------------------------------- KIT
