@@ -17,6 +17,7 @@ import { PauseMenu } from "./ui/menu.ts";
 import { MapUi } from "./ui/map.ts";
 import { StorageUi } from "./ui/storage.ts";
 import { ReputationUi } from "./ui/reputation.ts";
+import { BossUi } from "./ui/boss.ts";
 import { tierOf } from "./sim/reputation.ts";
 import { loadSlot, writeSlot } from "./ui/saves.ts";
 import type { GameState } from "./sim/types.ts";
@@ -55,6 +56,7 @@ async function main(): Promise<void> {
   const mapUi = new MapUi(() => state);
   const storage = new StorageUi(() => state);
   const reputation = new ReputationUi(() => state);
+  const bossUi = new BossUi(() => state);
   if (import.meta.env.DEV) (window as any).__tensura = { get state() { return state; } }; // ganchos para testes no navegador
   let acc = 0, lastRegion = "", saveTimer = 0, escModal = false;
   const autosave = () => { saveTimer = 0; if (!writeSlot("auto", state)) followers.toast(t("ui.menu.save_failed")); };
@@ -95,6 +97,8 @@ async function main(): Promise<void> {
       step(state, inp, STEP, gameData);
       for (const ev of state.events) {
         if (ev.type === "event_started") followers.toast(t(gameData.events[ev.eventId].announce_key));
+        else if (ev.type === "boss_phase") { const k = gameData.enemies[ev.bossId].boss!.phases[ev.phase].announce_key; if (k) followers.toast(t(k)); }
+        else if (ev.type === "boss_down") followers.toast(t("ui.boss.down", { name: t(gameData.enemies[ev.bossId].name_key) }));
         else if (ev.type === "reputation") followers.toast(t("ui.rep.changed", { name: t(gameData.factions[ev.factionId].name_key), amount: repText(ev.amount), tier: t(`ui.rep.tier.${tierOf(gameData, ev.value)}`) }));
       }
       acc -= STEP;
@@ -114,6 +118,7 @@ async function main(): Promise<void> {
     if (!menu.isOpen && (saveTimer += frame) >= gameData.balance.save.autosave_seconds) autosave();
     hud.update();
     reputation.update();
+    bossUi.update();
     mapUi.update();
     village.update();
     followers.update();

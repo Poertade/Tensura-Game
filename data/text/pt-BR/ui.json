@@ -161,5 +161,8 @@
   "ui.rep.changed": "{name}: {amount} ({tier})",
   "ui.rep.float": "{amount} {name}",
   "ui.rep.help": "Matar membros de uma facção, ferir NPCs e fazer favores muda a reputação.",
-  "ui.rep.value": "{value}"
+  "ui.rep.value": "{value}",
+  "ui.map.legend_lair": "Covil de chefe",
+  "ui.boss.down": "{name} caiu!",
+  "ui.boss.phase_pips": "Fase {n}/{total}"
 }

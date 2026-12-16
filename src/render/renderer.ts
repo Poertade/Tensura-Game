@@ -360,6 +360,21 @@ export class Renderer {
       const h = asset.size.h * asset.anchor.y;
       g.rect(sp.x - 18, sp.y - h - 10, 36, 5).fill(0x000000);
       g.rect(sp.x - 17, sp.y - h - 9, 34 * Math.max(0, e.hp / def.stats.hp), 3).fill(0xd94a4a);
+      const tele = e.boss?.tele;
+      if (tele) {
+        // aviso do chefe: area no chao que enche ate o golpe cair
+        const prog = 1 - tele.timer / Math.max(0.01, tele.total), half = (tele.arc * Math.PI) / 360;
+        const ring = (scale: number) => {
+          const pts: number[] = tele.arc >= 360 ? [] : (() => { const o = toScreen(tele.x, tele.y); return [o.x, o.y]; })();
+          for (let i = 0; i <= 28; i++) {
+            const a = tele.angle - half + (2 * half * i) / 28, q = toScreen(tele.x + Math.cos(a) * tele.radius * scale, tele.y + Math.sin(a) * tele.radius * scale);
+            pts.push(q.x, q.y);
+          }
+          return pts;
+        };
+        g.poly(ring(1)).fill({ color: 0xff3030, alpha: 0.12 }).stroke({ color: 0xff5050, width: 2, alpha: 0.8 });
+        g.poly(ring(Math.max(0.05, prog))).fill({ color: 0xff3030, alpha: 0.3 + 0.2 * prog });
+      }
       if (state.warnings.includes(e.uid)) {
         // Sentido de Perigo: anel de aviso no chao + marca acima da cabeca
         g.ellipse(sp.x, sp.y, TILE_W * 0.45, TILE_H * 0.45).stroke({ color: 0xff3b3b, width: 3, alpha: 0.9 });

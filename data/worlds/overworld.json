@@ -595,5 +595,35 @@
         }
       ]
     }
+  ],
+  "lairs": [
+    {
+      "enemy_id": "goblin_king",
+      "x": 30,
+      "y": 30,
+      "radius": 8,
+      "respawn_seconds": 900
+    },
+    {
+      "enemy_id": "plateau_ogre",
+      "x": 104,
+      "y": 56,
+      "radius": 8,
+      "respawn_seconds": 900
+    },
+    {
+      "enemy_id": "bog_queen",
+      "x": 96,
+      "y": 170,
+      "radius": 8,
+      "respawn_seconds": 900
+    },
+    {
+      "enemy_id": "ancient_golem",
+      "x": 164,
+      "y": 100,
+      "radius": 8,
+      "respawn_seconds": 900
+    }
   ]
 }

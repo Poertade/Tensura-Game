@@ -1,0 +1,6 @@
+{
+  "id": "ogre_horn",
+  "name_key": "item.ogre_horn.name",
+  "kind": "material",
+  "icon_asset_id": "icon_ogre_horn"
+}

@@ -76,3 +76,10 @@
 3. **Luz local nas cavernas:** tochas e cristais que iluminam, enquanto o resto fica escuro.
 4. **Chefe de cada bioma** (ex.: rã-rainha, golem ancestral) com recompensa de skill.
 5. **Eventos de bioma:** enxame de morcegos, névoa do pântano, desabamento nas cavernas.
+
+## Marco: combate e chefes (Fase 12)
+1. **Arenas com mecânica:** pilares que quebram, poças que causam dano ou cristais que curam o chefe.
+2. **Habilidades do chefe aprendíveis:** derrotar o chefe permite "absorver" um golpe seu como skill (ligado a Predador).
+3. **Chefes opcionais de evento:** versões enfurecidas que surgem à noite perto dos covis.
+4. **Modo caçada:** missões do quadro de avisos para derrotar um chefe com recompensa extra de marcos.
+5. **Equipamentos feitos de drops raros** (coroa, chifre, pérola, núcleo) na forja.

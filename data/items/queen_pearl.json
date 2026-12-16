@@ -1,0 +1,6 @@
+{
+  "id": "queen_pearl",
+  "name_key": "item.queen_pearl.name",
+  "kind": "material",
+  "icon_asset_id": "icon_queen_pearl"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "ancient_core",
+  "name_key": "item.ancient_core.name",
+  "kind": "material",
+  "icon_asset_id": "icon_ancient_core"
+}

@@ -8,6 +8,8 @@ import { stepEvents } from "./events.ts";
 import { aggroMultiplier, initialReputation, onEnemyKilled, onNpcStruck } from "./reputation.ts";
 import { hitNode, spawnNodes, tickNodes } from "./village.ts";
 import { damageFollower, resetFollowers, spawnNpcs, stepFollowers, unitDef } from "./followers.ts";
+import { hurtPlayer } from "./combat.ts";
+import { onBossKilled, stepBoss } from "./boss.ts";
 
 export const EMPTY_INPUT: InputState = {
   moveX: 0, moveY: 0, aimX: 0, aimY: 0, run: false, sneak: false, light: false, heavy: false,
@@ -183,6 +185,7 @@ function killEnemy(state: GameState, data: GameData, e: Enemy): void {
   if (e.spawnIndex >= 0) state.respawn[e.spawnIndex] = currentMap(data).spawns[e.spawnIndex].respawn_seconds;
   state.events.push({ type: "kill", x: e.x, y: e.y, ep });
   onEnemyKilled(state, data, e);
+  onBossKilled(state, data, e);
 }
 
 /** Aplica dano a um inimigo (com resistencia) e devolve o dano efetivo. */
@@ -344,6 +347,7 @@ function stepPlayer(state: GameState, input: InputState, dt: number, data: GameD
 
 function stepEnemy(state: GameState, e: Enemy, input: InputState, dt: number, data: GameData, map: MapDef, eff: Effective): void {
   const p = state.player, def = data.enemies[e.defId], atk = def.attacks[0], upt = data.balance.units_per_tile;
+  if (def.boss) { stepBoss(state, e, dt, data, map, input.sneak, eff); return; }
   e.cooldown = Math.max(0, e.cooldown - dt);
 
   // alvos possiveis: jogador (vivo) e subordinados em pe; a furtividade so reduz a deteccao do jogador
@@ -395,14 +399,7 @@ function stepEnemy(state: GameState, e: Enemy, input: InputState, dt: number, da
       const dist = distTo(cur);
       if (e.target === 0) {
         if (dist <= atk.range + data.player.stats.radius && p.dodgeTimer <= 0) {
-          const points = (data.player.resistance_points?.[atk.type] ?? 0) + (eff.resist[atk.type] ?? 0);
-          const dmg = atk.damage * resistanceMultiplier(points, 0, data.balance);
-          p.hp -= dmg;
-          state.events.push({ type: "hit", x: p.x, y: p.y, amount: dmg, target: "player" });
-          if (p.hp <= 0) {
-            p.hp = 0; p.deadTimer = data.balance.player_respawn_seconds;
-            state.events.push({ type: "player_died" });
-          }
+          hurtPlayer(state, data, atk.damage, atk.type, eff.resist[atk.type] ?? 0);
         }
       } else if (dist <= atk.range + cur.r) {
         const f = state.followers.find((x) => x.uid === e.target);

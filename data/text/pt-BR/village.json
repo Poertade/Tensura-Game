@@ -34,5 +34,9 @@
   "resource.reeds.name": "Juncos",
   "resource.peat_mound.name": "Monte de turfa",
   "resource.ore_vein.name": "Veio de minério",
-  "resource.crystal_cluster.name": "Aglomerado de cristal"
+  "resource.crystal_cluster.name": "Aglomerado de cristal",
+  "item.goblin_crown.name": "Coroa do Rei Goblin",
+  "item.ogre_horn.name": "Chifre de ogro",
+  "item.queen_pearl.name": "Pérola da Rainha",
+  "item.ancient_core.name": "Núcleo ancestral"
 }

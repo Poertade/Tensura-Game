@@ -101,6 +101,26 @@
           "cooldown": {
             "type": "number",
             "minimum": 0
+          },
+          "shape": {
+            "description": "melee (padrao): golpe no alvo ao alcance. Chefes: circle (area ao redor), cone (para onde olhava ao iniciar), ground (area no chao, onde o alvo estava ao iniciar; range = alcance de lancamento).",
+            "enum": [
+              "melee",
+              "circle",
+              "cone",
+              "ground"
+            ]
+          },
+          "radius": {
+            "description": "Tamanho da area em tiles (circle/cone/ground).",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "arc_degrees": {
+            "description": "Abertura do cone.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 360
           }
         }
       }
@@ -153,6 +173,142 @@
       "description": "Faccao a que pertence (reputacao).",
       "type": "string",
       "x-ref": "factions"
+    },
+    "boss": {
+      "description": "Chefe: fases por PV, golpes com aviso no chao, lacaios e recompensas. Nasce num covil (worlds.lairs).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "phases"
+      ],
+      "properties": {
+        "leash": {
+          "description": "Distancia maxima do covil; alem disso (ou sem alvo) ele volta e se cura.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "regen_fraction": {
+          "description": "Fracao do PV maximo curada por segundo ao voltar.",
+          "type": "number",
+          "minimum": 0
+        },
+        "phases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "hp_below",
+              "attack_ids"
+            ],
+            "properties": {
+              "hp_below": {
+                "description": "Fase ativa enquanto PV <= fracao x PV maximo (a primeira fase usa 1).",
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "speed_mult": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "attack_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                }
+              },
+              "announce_key": {
+                "type": "string",
+                "x-text-key": true
+              },
+              "summon": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "enemy_id",
+                  "count",
+                  "interval_seconds",
+                  "max_alive"
+                ],
+                "properties": {
+                  "enemy_id": {
+                    "type": "string",
+                    "x-ref": "enemies"
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "interval_seconds": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "max_alive": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "rewards": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "item_id",
+                  "min",
+                  "max"
+                ],
+                "properties": {
+                  "item_id": {
+                    "type": "string",
+                    "x-ref": "items"
+                  },
+                  "min": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "max": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            },
+            "reputation": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "faction_id",
+                  "amount"
+                ],
+                "properties": {
+                  "faction_id": {
+                    "type": "string",
+                    "x-ref": "factions"
+                  },
+                  "amount": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

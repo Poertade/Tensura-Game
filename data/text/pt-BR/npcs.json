@@ -99,5 +99,13 @@
   "dlg.merchant.sf_reed": "Vender 4 junco por 1 marcos",
   "dlg.merchant.sf_peat": "Vender 3 turfa por 1 marcos",
   "dlg.merchant.sf_ore": "Vender 2 minério por 3 marcos",
-  "dlg.merchant.sf_crystal": "Vender 1 cristal por 4 marcos"
+  "dlg.merchant.sf_crystal": "Vender 1 cristal por 4 marcos",
+  "dlg.merchant.s_goblin_crown": "Vender coroa do Rei Goblin por 8 marcos",
+  "dlg.merchant.s_ogre_horn": "Vender chifre de ogro por 10 marcos",
+  "dlg.merchant.s_queen_pearl": "Vender pérola da Rainha por 12 marcos",
+  "dlg.merchant.s_ancient_core": "Vender núcleo ancestral por 15 marcos",
+  "dlg.merchant.sf_goblin_crown": "Vender coroa do Rei Goblin por 10 marcos",
+  "dlg.merchant.sf_ogre_horn": "Vender chifre de ogro por 13 marcos",
+  "dlg.merchant.sf_queen_pearl": "Vender pérola da Rainha por 15 marcos",
+  "dlg.merchant.sf_ancient_core": "Vender núcleo ancestral por 19 marcos"
 }

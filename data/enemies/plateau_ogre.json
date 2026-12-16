@@ -1,0 +1,105 @@
+{
+  "id": "plateau_ogre",
+  "name_key": "enemy.plateau_ogre.name",
+  "asset_id": "plateau_ogre",
+  "tags": [
+    "boss"
+  ],
+  "stats": {
+    "hp": 1000,
+    "speed": 70,
+    "aggro_radius": 8,
+    "radius": 0.55
+  },
+  "attacks": [
+    {
+      "id": "ogre_swing",
+      "damage": 20,
+      "type": "physical",
+      "range": 2.6,
+      "windup": 0.7,
+      "cooldown": 2.0,
+      "shape": "cone",
+      "radius": 2.6,
+      "arc_degrees": 120
+    },
+    {
+      "id": "ogre_slam",
+      "damage": 22,
+      "type": "physical",
+      "range": 3.2,
+      "windup": 1.0,
+      "cooldown": 6.0,
+      "shape": "circle",
+      "radius": 3.2
+    },
+    {
+      "id": "boulder_toss",
+      "damage": 18,
+      "type": "physical",
+      "range": 10,
+      "windup": 1.2,
+      "cooldown": 6.0,
+      "shape": "ground",
+      "radius": 2.0
+    }
+  ],
+  "resistance_points": {
+    "physical": 2
+  },
+  "ep_value": 6000,
+  "boss": {
+    "leash": 30,
+    "regen_fraction": 0.1,
+    "phases": [
+      {
+        "hp_below": 1,
+        "attack_ids": [
+          "ogre_swing",
+          "ogre_slam"
+        ]
+      },
+      {
+        "hp_below": 0.5,
+        "attack_ids": [
+          "ogre_swing",
+          "ogre_slam",
+          "boulder_toss"
+        ],
+        "speed_mult": 1.2,
+        "announce_key": "boss.plateau_ogre.phase2"
+      },
+      {
+        "hp_below": 0.25,
+        "attack_ids": [
+          "ogre_swing",
+          "ogre_slam",
+          "boulder_toss"
+        ],
+        "speed_mult": 1.45,
+        "announce_key": "boss.plateau_ogre.phase3",
+        "summon": {
+          "enemy_id": "hobgoblin",
+          "count": 1,
+          "interval_seconds": 30,
+          "max_alive": 2
+        }
+      }
+    ],
+    "rewards": {
+      "items": [
+        {
+          "item_id": "ogre_horn",
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "reputation": [
+        {
+          "faction_id": "cinzalto",
+          "amount": 10
+        }
+      ]
+    }
+  }
+}
