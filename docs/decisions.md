@@ -128,4 +128,4 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - Covil fixo: `worlds.lairs` limpa uma arena (sem recursos nem inimigos comuns) e põe o chefe no centro; reaparece em 900 s (`respawn_seconds`) como qualquer spawn. Covis aparecem no mapa (ponto vermelho) quando a área já foi explorada.
 - Quatro chefes, um por bioma: Rei Goblin (floresta), Ogro do Planalto, Rainha do Brejo (pântano), Golem Ancestral (cavernas). Recompensas: item raro único (vendável ao Odo por 8–15 marcos), EP alto (3000–15000 de `ep_value`, passa pela regra de EP) e reputação (Cinzalto e Viajantes).
 - Como inimigos e nós são recriados ao carregar um save, um chefe derrotado volta ao recarregar; aceitável para uso privado, registrado como limitação.
-- Barra de vida do chefe no topo da tela (`src/ui/boss.ts`) com nome e fase. Arte dos chefes e ícones raros: placeholder até a aprovação dos esboços.
+- Barra de vida do chefe no topo da tela (`src/ui/boss.ts`) com nome e fase. Arte aprovada: chefes = opção 1 (brutos e pesados); ícones dos itens raros = opção 1 (sem moldura).

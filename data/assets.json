@@ -2257,7 +2257,8 @@
         "x": 0.5,
         "y": 0.95
       },
-      "placeholder_color": "#8a6a2f"
+      "placeholder_color": "#8a6a2f",
+      "file": "inimigos/goblin_king.png"
     },
     {
       "id": "plateau_ogre",
@@ -2269,7 +2270,8 @@
         "x": 0.5,
         "y": 0.95
       },
-      "placeholder_color": "#7a7a70"
+      "placeholder_color": "#7a7a70",
+      "file": "inimigos/plateau_ogre.png"
     },
     {
       "id": "bog_queen",
@@ -2281,7 +2283,8 @@
         "x": 0.5,
         "y": 0.95
       },
-      "placeholder_color": "#4f7a3a"
+      "placeholder_color": "#4f7a3a",
+      "file": "inimigos/bog_queen.png"
     },
     {
       "id": "ancient_golem",
@@ -2293,7 +2296,8 @@
         "x": 0.5,
         "y": 0.95
       },
-      "placeholder_color": "#4a5a7a"
+      "placeholder_color": "#4a5a7a",
+      "file": "inimigos/ancient_golem.png"
     },
     {
       "id": "icon_goblin_crown",
@@ -2305,7 +2309,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#d4a93a"
+      "placeholder_color": "#d4a93a",
+      "file": "vila/icones/icon_goblin_crown.png"
     },
     {
       "id": "icon_ogre_horn",
@@ -2317,7 +2322,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#d8cdb4"
+      "placeholder_color": "#d8cdb4",
+      "file": "vila/icones/icon_ogre_horn.png"
     },
     {
       "id": "icon_queen_pearl",
@@ -2329,7 +2335,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#6fae6a"
+      "placeholder_color": "#6fae6a",
+      "file": "vila/icones/icon_queen_pearl.png"
     },
     {
       "id": "icon_ancient_core",
@@ -2341,7 +2348,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#6a8ad8"
+      "placeholder_color": "#6a8ad8",
+      "file": "vila/icones/icon_ancient_core.png"
     }
   ]
 }
