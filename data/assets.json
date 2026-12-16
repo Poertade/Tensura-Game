@@ -3,12 +3,12 @@
     {
       "id": "player",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/player_s.png",
@@ -190,12 +190,12 @@
     {
       "id": "layer_outfit_back",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/outfit_back_s.png",
@@ -207,12 +207,12 @@
     {
       "id": "layer_outfit",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/outfit_s.png",
@@ -224,12 +224,12 @@
     {
       "id": "layer_skin",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/skin_s.png",
@@ -241,12 +241,12 @@
     {
       "id": "layer_eyes",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/eyes_s.png",
@@ -258,12 +258,12 @@
     {
       "id": "layer_gloss",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/gloss_s.png",
@@ -275,12 +275,12 @@
     {
       "id": "layer_ears_goblin",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/ears_goblin_s.png",
@@ -292,12 +292,12 @@
     {
       "id": "layer_hair_short_back",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/hair_short_back_s.png",
@@ -309,12 +309,12 @@
     {
       "id": "layer_hair_short_front",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/hair_short_front_s.png",
@@ -326,12 +326,12 @@
     {
       "id": "layer_hair_long_back",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/hair_long_back_s.png",
@@ -343,12 +343,12 @@
     {
       "id": "layer_hair_long_front",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/hair_long_front_s.png",
@@ -360,12 +360,12 @@
     {
       "id": "layer_hair_ponytail_back",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/hair_ponytail_back_s.png",
@@ -377,12 +377,12 @@
     {
       "id": "layer_hair_ponytail_front",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/hair_ponytail_front_s.png",
@@ -394,12 +394,12 @@
     {
       "id": "layer_hair_braid_back",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/hair_braid_back_s.png",
@@ -411,12 +411,12 @@
     {
       "id": "layer_hair_braid_front",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/hair_braid_front_s.png",
@@ -428,12 +428,12 @@
     {
       "id": "layer_hair_bun_back",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/hair_bun_back_s.png",
@@ -445,12 +445,12 @@
     {
       "id": "layer_hair_bun_front",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/hair_bun_front_s.png",
@@ -462,12 +462,12 @@
     {
       "id": "layer_hair_pigtails_back",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/hair_pigtails_back_s.png",
@@ -479,12 +479,12 @@
     {
       "id": "layer_hair_pigtails_front",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "directions": {
         "s": "personagem/camadas/hair_pigtails_front_s.png",
