@@ -300,7 +300,7 @@ function filters(ST) {
   return tur(ST.fo, 'fo') + `</filter>` + tur(ST.ff, 'ff') +
     `<feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="4" result="g"/>` +
     `<feColorMatrix in="g" type="matrix" values="${g} 0 0 0 ${f(1 - g)}  ${g} 0 0 0 ${f(1 - g)}  ${g} 0 0 0 ${f(1 - g)}  0 0 0 0 1" result="g2"/>` +
-    `<feBlend in="d" in2="g2" mode="multiply" result="b"/><feComposite in="b" in2="d" operator="in"/></filter>`;
+    `<feComposite in="d" in2="g2" operator="arithmetic" k1="1" k2="0" k3="0" k4="0"/></filter>`;
 }
 // preenchimento + sombra cel + traco fino (body) e contorno grosso (outline) de uma lista de partes
 function renderParts(parts, ST, tag = 'a') {
