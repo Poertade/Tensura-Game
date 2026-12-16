@@ -43,6 +43,10 @@
     {
       "file": "data/lighting.json",
       "schema": "lighting.schema.json"
+    },
+    {
+      "file": "data/style.json",
+      "schema": "style.schema.json"
     }
   ],
   "collections": [

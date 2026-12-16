@@ -174,6 +174,14 @@ export interface LightingDef {
   regions: { region_id: string; ambient: string; fog?: { color: string; alpha: number; speed: number } }[];
   fog_night_mult: number; max_lights: number; blend_seconds: number;
 }
+export interface StyleDef {
+  paper: {
+    enabled: boolean;
+    grain: { strength: number; scale: number; tone: string };
+    boil: { fps: number; rotation_deg: number; scale: number; offset_px: number };
+    contact_shadow: { alpha: number; width: number; height: number };
+  };
+}
 export interface DayCycleDef { night: { start: number; end: number }; tint: { at: number; color: string }[] }
 export interface EventDef {
   id: string; announce_key: string; when: "night" | "day" | "any"; regions?: string[]; interval_seconds: number; chance: number;
@@ -192,6 +200,6 @@ export interface InputDef { bindings: Record<string, string[]> }
 export interface GameData {
   balance: Balance; player: PlayerDef; upgrades: UpgradeDef[]; assets: Record<string, AssetDef>;
   enemies: Record<string, EnemyDef>; worlds: Record<string, WorldDef>; stamps: Record<string, StampDef>; npcs: Record<string, NpcDef>; dialogues: Record<string, DialogueDef>; skills: Record<string, SkillDef>; races: Record<string, RaceDef>;
-  items: Record<string, ItemDef>; resources: Record<string, ResourceDef>; buildings: Record<string, BuildingDef>; recipes: Record<string, RecipeDef>; jobs: Record<string, JobDef>; quests: Record<string, QuestDef>; events: Record<string, EventDef>; factions: Record<string, FactionDef>; daycycle: DayCycleDef; lighting: LightingDef; appearance: AppearanceDef; maps: Record<string, MapDef>; input: InputDef;
+  items: Record<string, ItemDef>; resources: Record<string, ResourceDef>; buildings: Record<string, BuildingDef>; recipes: Record<string, RecipeDef>; jobs: Record<string, JobDef>; quests: Record<string, QuestDef>; events: Record<string, EventDef>; factions: Record<string, FactionDef>; daycycle: DayCycleDef; lighting: LightingDef; style: StyleDef; appearance: AppearanceDef; maps: Record<string, MapDef>; input: InputDef;
   text: Record<string, string>;
 }
