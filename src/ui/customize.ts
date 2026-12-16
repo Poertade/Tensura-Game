@@ -55,8 +55,8 @@ export function customize(raceId: string): Promise<Appearance> {
 
     const previews = mk(root, "display:flex;gap:10px");
     const canvases = DIRS.map(() => {
-      const c = document.createElement("canvas"); c.width = 128; c.height = 192;
-      c.style.cssText = "width:128px;height:192px;background:#1b1626;border:1px solid #4a3d66;border-radius:8px";
+      const c = document.createElement("canvas"); c.width = 154; c.height = 230;
+      c.style.cssText = "width:154px;height:230px;background:#1b1626;border:1px solid #4a3d66;border-radius:8px";
       previews.appendChild(c); return c;
     });
     const redraw = () => canvases.forEach((c, i) => void drawCharacter(c, raceId, a, DIRS[i]));
