@@ -104,3 +104,10 @@
 3. **Cristais que brilham** nas cavernas e flores bioluminescentes no pântano como luz ambiente.
 4. **Clima**: chuva e tempestade com relâmpagos que iluminam a tela por um instante.
 5. **Vaga-lumes** e partículas flutuantes por bioma, ligados ao ciclo dia/noite.
+
+## Marco: missões e quadro (Fase 15)
+1. **Missões de chefe** ("derrote o Rei Goblin") com recompensa maior e aviso no mapa.
+2. **Missões de NPCs** com história: cadeias de 2–3 passos ligadas aos diálogos de Mira e do ancião goblin.
+3. **Missões raras/urgentes** por evento (onda na vila, ataque ao pântano) com tempo limite.
+4. **Recompensas de item e EP** além de marcos, e bônus por entregar mais do que o pedido.
+5. **Quadros em outras cidades/regiões**, cada um com facção e missões próprias.

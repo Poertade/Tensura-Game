@@ -130,6 +130,11 @@
       "ty": 14
     },
     {
+      "building_id": "quest_board",
+      "tx": 9,
+      "ty": 5
+    },
+    {
       "building_id": "workbench",
       "tx": 15,
       "ty": 4

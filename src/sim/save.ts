@@ -2,8 +2,9 @@ import Decimal from "break_infinity.js";
 import type { EquipSlot, GameData } from "../data/types.ts";
 import { exploredDims } from "./explore.ts";
 import { unitDef } from "./followers.ts";
+import { targetsOf } from "./quests.ts";
 import { createState, defaultAppearance, EQUIP_SLOTS, recomputeMax } from "./step.ts";
-import type { Follower, GameState, Npc } from "./types.ts";
+import type { Follower, GameState, Npc, Quest } from "./types.ts";
 import { refreshBlocked } from "./village.ts";
 
 export const SAVE_VERSION = 1;
@@ -16,6 +17,7 @@ export interface SaveData {
   ep: string; epTotal: string; levels: Record<string, number>;
   learned: string[]; hotbar: (string | null)[]; cooldowns: Record<string, number>;
   inventory: Record<string, number>; toolWear: Record<string, number>; equipment?: Partial<Record<EquipSlot, string | null>>; storage?: Record<string, number>; eventTimers?: Record<string, number>; reputation?: Record<string, number>; activeNight?: number; eventNights?: Record<string, number>;
+  quests?: Quest[]; questDay?: number; questSeq?: number; questsDone?: number;
   buildings: { uid: number; buildingId: string; tx: number; ty: number }[];
   npcs: Npc[]; followers: Follower[]; permLoss: { mp: number; ap: number };
   /** Nevoa do mapa como texto de "0"/"1". */
@@ -30,6 +32,7 @@ export function serializeState(s: GameState): SaveData {
     ep: s.ep.toString(), epTotal: s.epTotal.toString(), levels: { ...s.levels },
     learned: [...s.learned], hotbar: [...s.hotbar], cooldowns: { ...s.cooldowns },
     inventory: { ...s.inventory }, toolWear: { ...s.toolWear }, equipment: { ...s.equipment }, storage: { ...s.storage }, eventTimers: { ...s.eventTimers }, reputation: { ...s.reputation }, activeNight: s.activeNight, eventNights: { ...s.eventNights },
+    quests: s.quests.map((q) => ({ ...q })), questDay: s.questDay, questSeq: s.questSeq, questsDone: s.questsDone,
     buildings: s.buildings.filter((b) => !b.fixed).map((b) => ({ uid: b.uid, buildingId: b.buildingId, tx: b.tx, ty: b.ty })),
     npcs: s.npcs.map((n) => ({ ...n })), followers: s.followers.map((f) => ({ ...f })), permLoss: { ...s.permLoss },
     explored: Array.from(s.explored, (v) => (v ? "1" : "0")).join(""),
@@ -66,6 +69,13 @@ export function deserializeState(data: GameData, raw: unknown): GameState {
   for (const f of Object.values(data.factions)) s.reputation[f.id] = Math.max(data.balance.reputation.min, Math.min(data.balance.reputation.max, num(sv.reputation?.[f.id], f.start)));
   s.activeNight = Math.max(0, Math.floor(num(sv.activeNight, 0)));
   s.eventNights = Object.fromEntries(Object.entries(sv.eventNights ?? {}).filter(([id, v]) => data.events[id] && num(v, 0) > 0));
+  // missoes: so as que ainda tem modelo e alvo validos; sem quadro salvo, o sorteio do dia de createState fica
+  if (Array.isArray(sv.quests)) {
+    s.quests = sv.quests.filter((q) => { const t = data.quests[q?.templateId]; return t && targetsOf(t).includes(q.targetId) && num(q.count, 0) > 0 && num(q.uid, 0) > 0; })
+      .map((q) => ({ uid: q.uid, templateId: q.templateId, targetId: q.targetId, count: Math.floor(q.count), marks: Math.max(1, Math.floor(num(q.marks, 1))), accepted: !!q.accepted, progress: Math.max(0, Math.floor(num(q.progress, 0))), baseline: Math.max(0, Math.floor(num(q.baseline, 0))) }));
+    s.questDay = Math.floor(num(sv.questDay, s.questDay)); s.questSeq = Math.max(1, Math.floor(num(sv.questSeq, 1)), ...s.quests.map((q) => q.uid + 1));
+  }
+  s.questsDone = Math.max(0, Math.floor(num(sv.questsDone, 0)));
   s.permLoss = { mp: Math.max(0, num(sv.permLoss?.mp, 0)), ap: Math.max(0, num(sv.permLoss?.ap, 0)) };
 
   for (const b of sv.buildings ?? []) {

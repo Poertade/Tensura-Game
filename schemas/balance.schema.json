@@ -23,7 +23,8 @@
     "jobs",
     "time",
     "events",
-    "reputation"
+    "reputation",
+    "quests"
   ],
   "properties": {
     "resistance_base": {
@@ -386,6 +387,16 @@
           "type": "integer",
           "minimum": 1
         }
+      }
+    },
+    "quests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["board_size", "max_active", "currency_item_id"],
+      "properties": {
+        "board_size": { "description": "Missoes no quadro (renovado a cada dia).", "type": "integer", "minimum": 1 },
+        "max_active": { "description": "Missoes aceitas ao mesmo tempo.", "type": "integer", "minimum": 1 },
+        "currency_item_id": { "description": "Item pago como recompensa.", "type": "string", "x-ref": "items" }
       }
     },
     "reputation": {

@@ -10,6 +10,8 @@ import { hitNode, spawnNodes, tickNodes } from "./village.ts";
 import { damageFollower, resetFollowers, spawnNpcs, stepFollowers, unitDef } from "./followers.ts";
 import { hurtPlayer } from "./combat.ts";
 import { onBossKilled, stepBoss } from "./boss.ts";
+import { onQuestKill, refreshBoard } from "./quests.ts";
+import { timeOfDay } from "./time.ts";
 
 export const EMPTY_INPUT: InputState = {
   moveX: 0, moveY: 0, aimX: 0, aimY: 0, run: false, sneak: false, light: false, heavy: false,
@@ -157,7 +159,7 @@ export function createState(
     enemies: [], respawn: [], ep: new Decimal(0), epTotal: new Decimal(0), levels, events: [],
     learned: [], hotbar: Array(data.balance.hotbar_slots).fill(null), cooldowns: {}, warnings: [],
     inventory: {}, toolWear: {}, equipment: emptyEquipment(), nodes: [], buildings: [], blocked: new Set(),
-    npcs: [], followers: [], permLoss: { mp: 0, ap: 0 }, explored: newExplored(map, data.balance.world.map_cell), storage: {}, eventTimers: {}, reputation: initialReputation(data), activeNight: 0, eventNights: {},
+    npcs: [], followers: [], permLoss: { mp: 0, ap: 0 }, explored: newExplored(map, data.balance.world.map_cell), storage: {}, eventTimers: {}, reputation: initialReputation(data), activeNight: 0, eventNights: {}, quests: [], questDay: 0, questSeq: 1, questsDone: 0,
   };
   spawnEnemies(state, data);
   for (const b of map.buildings ?? []) state.buildings.push({ uid: state.nextUid++, buildingId: b.building_id, tx: b.tx, ty: b.ty, fixed: true });
@@ -165,6 +167,7 @@ export function createState(
   spawnNpcs(state, data, map);
   for (const id of data.races[raceId].starting_skills) grantSkill(state, data, id);
   revealAround(state, data, map);
+  refreshBoard(state, data, timeOfDay(state, data).day);
   return state;
 }
 
@@ -232,6 +235,7 @@ function killEnemy(state: GameState, data: GameData, e: Enemy): void {
   state.events.push({ type: "kill", x: e.x, y: e.y, ep });
   onEnemyKilled(state, data, e);
   onBossKilled(state, data, e);
+  onQuestKill(state, data, e);
 }
 
 /** Aplica dano a um inimigo (com resistencia) e devolve o dano efetivo. */
@@ -459,6 +463,8 @@ export function step(state: GameState, input: InputState, dt: number, data: Game
   const map = currentMap(data);
   state.events = [];
   state.time += dt;
+  const day = timeOfDay(state, data).day;
+  if (day !== state.questDay) refreshBoard(state, data, day);
   const p = state.player;
 
   if (p.hp <= 0) {

@@ -112,6 +112,11 @@
       "schema": "faction.schema.json"
     },
     {
+      "name": "quests",
+      "glob": "data/quests/*.json",
+      "schema": "quest.schema.json"
+    },
+    {
       "name": "stamps",
       "glob": "data/stamps/*.json",
       "schema": "stamp.schema.json"

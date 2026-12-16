@@ -77,5 +77,10 @@
     "friendly": 50,
     "hostile": -50,
     "hostile_aggro_multiplier": 1.5
+  },
+  "quests": {
+    "board_size": 4,
+    "max_active": 3,
+    "currency_item_id": "ash_mark"
   }
 }

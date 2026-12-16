@@ -1,0 +1,17 @@
+{
+  "id": "gather_materials",
+  "kind": "gather",
+  "title_key": "quest.gather_materials.title",
+  "desc_key": "quest.gather_materials.desc",
+  "faction_id": "cinzalto",
+  "item_ids": [
+    "wood",
+    "stone",
+    "fiber"
+  ],
+  "count_min": 8,
+  "count_max": 20,
+  "marks_base": 1,
+  "marks_per_unit": 0.5,
+  "reputation": 2
+}

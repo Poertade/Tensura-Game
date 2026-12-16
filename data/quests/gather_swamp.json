@@ -1,0 +1,16 @@
+{
+  "id": "gather_swamp",
+  "kind": "gather",
+  "title_key": "quest.gather_swamp.title",
+  "desc_key": "quest.gather_swamp.desc",
+  "faction_id": "travelers",
+  "item_ids": [
+    "reed",
+    "peat"
+  ],
+  "count_min": 6,
+  "count_max": 14,
+  "marks_base": 1,
+  "marks_per_unit": 0.8,
+  "reputation": 2
+}

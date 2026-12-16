@@ -1,0 +1,17 @@
+{
+  "id": "gather_ore",
+  "kind": "gather",
+  "title_key": "quest.gather_ore.title",
+  "desc_key": "quest.gather_ore.desc",
+  "faction_id": "cinzalto",
+  "item_ids": [
+    "ore",
+    "crystal"
+  ],
+  "count_min": 4,
+  "count_max": 10,
+  "marks_base": 2,
+  "marks_per_unit": 1.2,
+  "reputation": 3,
+  "min_reputation": 5
+}

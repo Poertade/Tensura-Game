@@ -1,0 +1,17 @@
+{
+  "id": "hunt_caves",
+  "kind": "hunt",
+  "title_key": "quest.hunt_caves.title",
+  "desc_key": "quest.hunt_caves.desc",
+  "faction_id": "travelers",
+  "enemy_ids": [
+    "cave_bat",
+    "stone_golem"
+  ],
+  "count_min": 3,
+  "count_max": 7,
+  "marks_base": 3,
+  "marks_per_unit": 1.8,
+  "reputation": 4,
+  "min_reputation": 5
+}

@@ -156,3 +156,12 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - Neblina: duas camadas de ruído periódico gerado em canvas (sem arquivo de arte), ancoradas ao mundo e derivando em sentidos opostos, na cor/opacidade da região; sobe ×1,5 à noite. Ambiente e neblina trocam suavemente ao cruzar regiões.
 - Cavernas: ambiente fixo escuro (também de dia); dependem da luz do jogador. Tochas colocáveis ficam para depois.
 - Bug evitado: `RenderTexture.resize` não atualizava o sprite; ao mudar o tamanho da tela cria-se uma nova textura.
+
+## 2026-12-16 (Fase 15: missões e quadro de avisos)
+- Escolhas do usuário: tipos coleta, caça e construção (chefe ficou de fora); modelos sorteados; recompensa em marcos de cinza e reputação (sem EP/itens); quadro como objeto no mundo + painel + rastreador.
+- Dados: `data/quests/*.json` (schema `quest.schema.json`, coleção `quests`) são **modelos**: tipo, facção que publica, lista de alvos possíveis (`item_ids`/`enemy_ids`/`building_ids`), faixa de quantidade, `marks_base` + `marks_per_unit`, `reputation`, `min_reputation` opcional. `balance.quests`: `board_size` 4, `max_active` 3, `currency_item_id` (marco de cinza). Textos por modelo em `quest.<id>.title/desc` com `{count}` e `{target}` (nome do alvo vem do próprio item/inimigo/construção).
+- Sorteio determinista por dia + vaga (`rand`), sem repetir modelo+alvo no mesmo quadro; ao virar o dia o quadro é refeito, mantendo as missões aceitas (o quadro sempre mostra `board_size` novas, além das aceitas). Missão abandonada some e não volta no mesmo dia.
+- Regras: **coleta** = entrega no quadro (itens consumidos; o progresso é o que há no inventário); **caça** = só conta mortes depois de aceitar (inclui mortes por subordinados, pois passam por `killEnemy`); **construção** = só conta construções feitas depois de aceitar (`baseline`; as prontas do mapa não contam). Recompensa só ao entregar no quadro.
+- Quadro = construção fixa `quest_board` (estação `quest_board`, `buildable: false` para não aparecer no menu de construção), colocada no carimbo da cidade. F perto abre o painel (aceitar/entregar/desistir); rastreador das aceitas no canto esquerdo.
+- Save: `quests`, `questDay`, `questSeq`, `questsDone` (opcionais; save antigo ganha o quadro do dia). Missões com modelo/alvo desconhecido são descartadas.
+- Arte: o quadro usa **placeholder** (caixa marrom) até o usuário aprovar um esboço (registrado em `tasks/questions.md`).
