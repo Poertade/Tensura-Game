@@ -17,7 +17,7 @@ const ink = STYLES[1].ink;
 // estilo por escala: a espessura final em pixels e a mesma nos 4 sprites
 const style = (S) => {
   const b = STYLES[1];
-  return { ...b, ringF: 'ff', outW: 2.3 / S, inW: 0.82 / S, dx: b.dx / S, dy: b.dy / S, fo: { ...b.fo, freq: b.fo.freq * S, scale: (b.fo.scale / S) * 0.8 }, ff: { ...b.ff, freq: b.ff.freq * S, scale: (b.ff.scale / S) * 0.8 } };
+  return { ...b, ringF: 'ff', outW: 1.85 / S, inW: 0.72 / S, dx: b.dx / S, dy: b.dy / S, fo: { ...b.fo, freq: b.fo.freq * S, scale: (b.fo.scale / S) * 0.8 }, ff: { ...b.ff, freq: b.ff.freq * S, scale: (b.ff.scale / S) * 0.8 } };
 };
 
 function kit(ST) {
