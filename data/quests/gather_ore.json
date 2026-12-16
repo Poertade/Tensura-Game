@@ -13,5 +13,6 @@
   "marks_base": 2,
   "marks_per_unit": 1.2,
   "reputation": 3,
-  "min_reputation": 5
+  "min_reputation": 5,
+  "min_board_level": 1
 }

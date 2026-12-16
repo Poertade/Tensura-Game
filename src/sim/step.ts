@@ -159,7 +159,7 @@ export function createState(
     enemies: [], respawn: [], ep: new Decimal(0), epTotal: new Decimal(0), levels, events: [],
     learned: [], hotbar: Array(data.balance.hotbar_slots).fill(null), cooldowns: {}, warnings: [],
     inventory: {}, toolWear: {}, equipment: emptyEquipment(), nodes: [], buildings: [], blocked: new Set(),
-    npcs: [], followers: [], permLoss: { mp: 0, ap: 0 }, explored: newExplored(map, data.balance.world.map_cell), storage: {}, eventTimers: {}, reputation: initialReputation(data), activeNight: 0, eventNights: {}, quests: [], questDay: 0, questSeq: 1, questsDone: 0,
+    npcs: [], followers: [], permLoss: { mp: 0, ap: 0 }, explored: newExplored(map, data.balance.world.map_cell), storage: {}, eventTimers: {}, reputation: initialReputation(data), activeNight: 0, eventNights: {}, quests: [], questBoardLevel: 0, questDay: 0, questSeq: 1, questsDone: 0,
   };
   spawnEnemies(state, data);
   for (const b of map.buildings ?? []) state.buildings.push({ uid: state.nextUid++, buildingId: b.building_id, tx: b.tx, ty: b.ty, fixed: true });

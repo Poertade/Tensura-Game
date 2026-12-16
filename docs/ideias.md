@@ -111,3 +111,10 @@
 3. **Missões raras/urgentes** por evento (onda na vila, ataque ao pântano) com tempo limite.
 4. **Recompensas de item e EP** além de marcos, e bônus por entregar mais do que o pedido.
 5. **Quadros em outras cidades/regiões**, cada um com facção e missões próprias.
+
+## Marco: quadro de pedra (upgrade)
+1. **Terceiro nível** (ferro/magisteel) com missões de chefe e recompensas em itens raros.
+2. **Upgrade com mão de obra**: morador artesão/lenhador reduz o custo ou acelera.
+3. **Aparência da vila reage ao progresso**: lanternas, bandeiras e cercas melhoram por nível.
+4. **Quadro paga em reputação extra** com a facção que mais publica missões.
+5. **Livro de registro** com histórico de missões concluídas e estatísticas.

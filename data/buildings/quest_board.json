@@ -10,5 +10,9 @@
   "cost": [],
   "blocks_movement": true,
   "provides_station": "quest_board",
-  "buildable": false
+  "buildable": false,
+  "level_asset_ids": [
+    "quest_board",
+    "quest_board_stone"
+  ]
 }

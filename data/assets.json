@@ -2907,7 +2907,21 @@
         "x": 0.5,
         "y": 0.8
       },
-      "placeholder_color": "#6a4a2e"
+      "placeholder_color": "#6a4a2e",
+      "file": "vila/construcoes/quest_board.png"
+    },
+    {
+      "id": "quest_board_stone",
+      "size": {
+        "w": 64,
+        "h": 80
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "placeholder_color": "#6a6a78",
+      "file": "vila/construcoes/quest_board_stone.png"
     }
   ]
 }

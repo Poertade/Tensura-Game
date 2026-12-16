@@ -100,6 +100,7 @@ async function main(): Promise<void> {
       for (const ev of state.events) {
         if (ev.type === "event_started") followers.toast(t(gameData.events[ev.eventId].announce_key));
         else if (ev.type === "boss_phase") { const k = gameData.enemies[ev.bossId].boss!.phases[ev.phase].announce_key; if (k) followers.toast(t(k)); }
+        else if (ev.type === "quest_board_upgraded") followers.toast(t("ui.quest.upgraded", { name: t(gameData.balance.quests.levels[ev.level].name_key) }));
         else if (ev.type === "quest_done") followers.toast(t("ui.quest.done", { marks: ev.marks }));
         else if (ev.type === "boss_down") followers.toast(t("ui.boss.down", { name: t(gameData.enemies[ev.bossId].name_key) }));
         else if (ev.type === "reputation") followers.toast(t("ui.rep.changed", { name: t(gameData.factions[ev.factionId].name_key), amount: repText(ev.amount), tier: t(`ui.rep.tier.${tierOf(gameData, ev.value)}`) }));

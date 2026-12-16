@@ -4,7 +4,7 @@ import { join } from "node:path";
 import Decimal from "break_infinity.js";
 import { buildGameData } from "../src/data/build.ts";
 import { createState, step, damageEnemy, EMPTY_INPUT } from "../src/sim/step.ts";
-import { abandonQuest, acceptQuest, activeQuests, boardNearPlayer, boardQuests, questComplete, questProgress, refreshBoard, targetsOf, turnInQuest } from "../src/sim/quests.ts";
+import { upgradeBoard, upgradeMissing, abandonQuest, acceptQuest, activeQuests, boardNearPlayer, boardQuests, questComplete, questProgress, refreshBoard, targetsOf, turnInQuest } from "../src/sim/quests.ts";
 import { deserializeState, serializeState } from "../src/sim/save.ts";
 import { placeBuilding } from "../src/sim/village.ts";
 import type { Quest } from "../src/sim/types.ts";
@@ -41,7 +41,7 @@ describe("missoes", () => {
   });
   it("o quadro e sorteado ao criar o estado, de forma determinista, sem repeticoes", () => {
     const a = createState(data, "human"), b = createState(data, "human");
-    expect(a.quests.length).toBe(data.balance.quests.board_size);
+    expect(a.quests.length).toBe(data.balance.quests.levels[0].board_size);
     expect(a.quests).toEqual(b.quests);
     const keys = a.quests.map((q) => q.templateId + q.targetId);
     expect(new Set(keys).size).toBe(keys.length);
@@ -54,13 +54,13 @@ describe("missoes", () => {
     step(s, EMPTY_INPUT, 1 / 60, data);
     expect(activeQuests(s).map((q) => q.uid)).toEqual([first.uid]);
     expect(boardQuests(s).some((q) => old.includes(q.uid))).toBe(false);
-    expect(boardQuests(s).length).toBe(data.balance.quests.board_size);
+    expect(boardQuests(s).length).toBe(data.balance.quests.levels[0].board_size);
   });
   it("limita as missoes aceitas e permite desistir", () => {
     const s = createState(data, "human");
     s.quests = [];
     const qs = [0, 1, 2, 3].map(() => give(s, "gather"));
-    for (const q of qs.slice(0, data.balance.quests.max_active)) expect(acceptQuest(s, data, q.uid)).toBe(true);
+    for (const q of qs.slice(0, data.balance.quests.levels[0].max_active)) expect(acceptQuest(s, data, q.uid)).toBe(true);
     expect(acceptQuest(s, data, qs[3].uid)).toBe(false);
     expect(abandonQuest(s, qs[0].uid)).toBe(true);
     expect(acceptQuest(s, data, qs[3].uid)).toBe(true);
@@ -110,6 +110,29 @@ describe("missoes", () => {
     s.player.x = b.tx + 0.5; s.player.y = b.ty + 1.5;
     expect(boardNearPlayer(s, data)).toBe(true);
   });
+  it("melhorar o quadro: cobra o custo, amplia o quadro e libera missoes dificeis", () => {
+    const s = createState(data, "human");
+    const hard = Object.values(data.quests).filter((t) => (t.min_board_level ?? 0) > 0).map((t) => t.id);
+    expect(hard.length).toBeGreaterThan(0);
+    expect(s.quests.some((q) => hard.includes(q.templateId))).toBe(false);
+    expect(upgradeBoard(s, data)).toBe(false); expect(upgradeMissing(s, data).length).toBeGreaterThan(0);
+    const l1 = data.balance.quests.levels[1];
+    for (const c of l1.upgrade_cost!) s.inventory[c.item_id] = c.count + 1;
+    const keep = boardQuests(s)[0]; acceptQuest(s, data, keep.uid);
+    expect(upgradeBoard(s, data)).toBe(true);
+    for (const c of l1.upgrade_cost!) expect(s.inventory[c.item_id]).toBe(1);
+    expect(s.questBoardLevel).toBe(1);
+    expect(boardQuests(s).length).toBe(l1.board_size);
+    expect(activeQuests(s).map((q) => q.uid)).toEqual([keep.uid]);
+    expect(upgradeBoard(s, data)).toBe(false); // nivel maximo
+    // recompensas maiores no nivel novo
+    const t = data.quests.gather_materials; s.time += data.balance.time.day_seconds;
+    step(s, EMPTY_INPUT, 1 / 60, data);
+    for (const q of boardQuests(s)) { const d = data.quests[q.templateId]; expect(q.marks).toBe(Math.max(1, Math.round(((d.marks_base ?? 0) + q.count * d.marks_per_unit) * l1.reward_mult))); }
+    expect(t).toBeDefined();
+    // o nivel persiste no save
+    expect(deserializeState(data, JSON.parse(JSON.stringify(serializeState(s)))).questBoardLevel).toBe(1);
+  });
   it("o save guarda o quadro e as aceitas, descartando modelos desconhecidos", () => {
     const s = createState(data, "human");
     acceptQuest(s, data, boardQuests(s)[0].uid);
@@ -120,6 +143,6 @@ describe("missoes", () => {
     expect(r.questDay).toBe(s.questDay);
     // save antigo (sem missoes): fica o quadro do dia
     delete raw.quests; delete raw.questDay;
-    expect(deserializeState(data, raw).quests.length).toBe(data.balance.quests.board_size);
+    expect(deserializeState(data, raw).quests.length).toBe(data.balance.quests.levels[0].board_size);
   });
 });

@@ -79,8 +79,30 @@
     "hostile_aggro_multiplier": 1.5
   },
   "quests": {
-    "board_size": 4,
-    "max_active": 3,
-    "currency_item_id": "ash_mark"
+    "currency_item_id": "ash_mark",
+    "levels": [
+      {
+        "name_key": "ui.quest.level.0",
+        "board_size": 4,
+        "max_active": 3,
+        "reward_mult": 1
+      },
+      {
+        "name_key": "ui.quest.level.1",
+        "board_size": 6,
+        "max_active": 5,
+        "reward_mult": 1.25,
+        "upgrade_cost": [
+          {
+            "item_id": "stone_brick",
+            "count": 10
+          },
+          {
+            "item_id": "plank",
+            "count": 4
+          }
+        ]
+      }
+    ]
   }
 }

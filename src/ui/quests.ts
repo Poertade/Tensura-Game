@@ -1,5 +1,5 @@
 import { gameData, t } from "../data/loader.ts";
-import { abandonQuest, acceptQuest, activeQuests, boardNearPlayer, boardQuests, questComplete, questProgress, targetNameKey, turnInQuest } from "../sim/quests.ts";
+import { abandonQuest, acceptQuest, activeQuests, boardLevel, boardNearPlayer, boardQuests, nextBoardLevel, questComplete, questProgress, targetNameKey, turnInQuest, upgradeBoard, upgradeMissing } from "../sim/quests.ts";
 import type { GameState, Quest } from "../sim/types.ts";
 import { BTN_CSS, PANEL_CSS, el, hud, itemIcon, setEnabled } from "./dom.ts";
 
@@ -36,15 +36,17 @@ export class QuestUi {
     if (this.isOpen && !near) this.close();
     this.updateTracker(s);
     if (!this.isOpen) return;
-    const key = JSON.stringify([s.quests, s.inventory, s.buildings.length]);
+    const key = JSON.stringify([s.quests, s.inventory, s.buildings.length, s.questBoardLevel]);
     if (key === this.key) return;
     this.key = key; this.panel.replaceChildren();
     const head = el("div", "display:flex;justify-content:space-between;margin-bottom:6px", this.panel);
     el("b", "font-size:16px", head).textContent = t("ui.quest.title");
     const x = el("button", BTN_CSS, head) as HTMLButtonElement;
     x.textContent = t("ui.quest.close"); x.addEventListener("click", () => this.close());
-    const active = activeQuests(s), cfg = gameData.balance.quests;
-    this.heading(t("ui.quest.active", { n: active.length, max: cfg.max_active }));
+    const active = activeQuests(s), lvl = boardLevel(s, gameData);
+    el("div", "opacity:.75;margin-bottom:2px", this.panel).textContent = t("ui.quest.level", { name: t(lvl.name_key), size: lvl.board_size, max: lvl.max_active, mult: Math.round(lvl.reward_mult * 100) });
+    this.upgradeRow(s);
+    this.heading(t("ui.quest.active", { n: active.length, max: lvl.max_active }));
     if (!active.length) el("div", "opacity:.6", this.panel).textContent = t("ui.quest.none_active");
     for (const q of active) this.row(q, true);
     this.heading(t("ui.quest.board"));
@@ -52,6 +54,21 @@ export class QuestUi {
     if (!board.length) el("div", "opacity:.6", this.panel).textContent = t("ui.quest.none_board");
     for (const q of board) this.row(q, false);
     el("div", "opacity:.55;font-size:11px;margin-top:8px", this.panel).textContent = t("ui.quest.footer", { done: s.questsDone });
+  }
+
+  /** Melhoria do quadro (madeira -> pedra): beneficios do proximo nivel, custo e botao. */
+  private upgradeRow(s: GameState): void {
+    const next = nextBoardLevel(s, gameData);
+    if (!next) { el("div", "opacity:.6;font-size:12px", this.panel).textContent = t("ui.quest.upgrade_max"); return; }
+    const box = el("div", "border:1px solid #6b5a8a;border-radius:8px;padding:6px 8px;margin:6px 0", this.panel);
+    el("b", "", box).textContent = t("ui.quest.upgrade_title", { name: t(next.name_key) });
+    el("div", "opacity:.85", box).textContent = t("ui.quest.upgrade_gain", { size: next.board_size, max: next.max_active, mult: Math.round(next.reward_mult * 100) });
+    const cost = (next.upgrade_cost ?? []).map((x) => `${x.count} ${t(gameData.items[x.item_id].name_key)}`).join(", ");
+    const missing = upgradeMissing(s, gameData), row = el("div", "display:flex;align-items:center;gap:8px;margin-top:4px", box);
+    el("span", `flex:1;${missing.length ? "color:#ffb347" : ""}`, row).textContent = t("ui.quest.upgrade_cost", { list: cost });
+    const b = el("button", BTN_CSS, row) as HTMLButtonElement;
+    b.textContent = t("ui.quest.upgrade"); setEnabled(b, missing.length === 0);
+    b.addEventListener("click", () => { upgradeBoard(this.state(), gameData); this.key = ""; });
   }
 
   private heading(text: string): void { el("div", "font-weight:700;margin:8px 0 2px;color:#9be7ff", this.panel).textContent = text; }
@@ -77,7 +94,7 @@ export class QuestUi {
       ab.addEventListener("click", () => { abandonQuest(this.state(), q.uid); this.key = ""; });
     } else {
       el("span", "flex:1", bar);
-      const full = activeQuests(s).length >= gameData.balance.quests.max_active;
+      const full = activeQuests(s).length >= boardLevel(s, gameData).max_active;
       const ac = el("button", BTN_CSS, bar) as HTMLButtonElement;
       ac.textContent = full ? t("ui.quest.full") : t("ui.quest.accept"); setEnabled(ac, !full);
       ac.addEventListener("click", () => { acceptQuest(this.state(), gameData, q.uid); this.key = ""; });
