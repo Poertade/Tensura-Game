@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Remove o contorno escuro da face de cima dos tiles de chao (64x42 logicos, PNG 2x).
+"""Remove o contorno escuro da face de cima dos tiles de chao e blocos altos (PNG 2x).
 
 Com --flatten tambem tira o sombreado em "pirâmide" (centro claro, bordas escuras) da face: subtrai a luz de baixa frequencia e
 mantem o desenho fino (folhas, pedras), de modo que os tiles vizinhos se emendam sem grade visivel.
@@ -12,7 +12,7 @@ import argparse, math, os, sys
 import numpy as np
 from PIL import Image
 
-W, H, CX, CY = 128, 84, 64.0, 32.0  # tile 2x: face de cima = losango 128x64 centrado em (64, 32)
+W, HS, CX, CY = 128, (84, 124), 64.0, 32.0  # tile 2x (chao 84 px; bloco alto 124 px): face de cima = losango 128x64 centrado em (64, 32)
 NORM_PX = 1.0 / math.hypot(1 / 64, 1 / 32)  # px por unidade de norma L1 (distancia perpendicular a aresta)
 
 def blur(ch: np.ndarray, sigma: float) -> np.ndarray:
@@ -51,7 +51,7 @@ if __name__ == "__main__":
     args = ap.parse_args()
     for f in args.files:
         im = Image.open(f)
-        if im.size != (W, H): print("pulado (nao e tile de chao):", f, im.size, file=sys.stderr); continue
+        if im.size[0] != W or im.size[1] not in HS: print("pulado (nao e tile de chao):", f, im.size, file=sys.stderr); continue
         res = strip(im, args.width, args.flatten)
         dst = os.path.join(args.dry, os.path.basename(f)) if args.dry else f
         if args.dry: os.makedirs(args.dry, exist_ok=True)
