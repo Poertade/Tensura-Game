@@ -125,3 +125,10 @@
 3. **Skills de chefes especiais por nomeação**: subordinados goblins herdam o Brado quando o Rei é derrotado.
 4. **Combos de estados**: atordoado + envenenado recebe dano extra; passivas que reagem a estados.
 5. **Ícones das essências** e das skills (hoje só texto) com arte aprovada.
+
+## Marco: NPCs em papel
+1. **Rig por peças** (braço, cabeça, saia) para NPCs respirarem e gesticularem ao falar, mantendo o recorte de papel.
+2. **Cenas de ofício**: Sela servindo canecas, Odo arrumando caixotes, Mira olhando o mapa, em ciclos curtos de pose.
+3. **Retratos de diálogo** em papel, com 2–3 expressões por NPC.
+4. **Variação por moradores adotados**: gerar rostos/roupas a partir das camadas do jogador, com paleta própria.
+5. **Reação à hora do dia**: NPCs com lanterna acesa à noite e trocando de posição (loja fecha, taberna lota).

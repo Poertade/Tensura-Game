@@ -847,12 +847,12 @@
     {
       "id": "npc_traveler",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "placeholder_color": "#8a6fb5",
       "file": "npcs/npc_traveler.png"
@@ -885,12 +885,12 @@
     {
       "id": "npc_traveler_b",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "file": "npcs/npc_traveler_b.png",
       "placeholder_color": "#8a6fb5"
@@ -1210,12 +1210,12 @@
     {
       "id": "npc_merchant",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "placeholder_color": "#c9a24b",
       "file": "mundo/npc_merchant.png"
@@ -1223,12 +1223,12 @@
     {
       "id": "npc_innkeeper",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "placeholder_color": "#7a1f3a",
       "file": "mundo/npc_innkeeper.png"
@@ -1497,12 +1497,12 @@
       "id": "npc_merchant_b",
       "placeholder_color": "#555555",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "file": "mundo/npc_merchant_b.png"
     },
@@ -1523,12 +1523,12 @@
       "id": "npc_innkeeper_b",
       "placeholder_color": "#555555",
       "size": {
-        "w": 64,
-        "h": 96
+        "w": 77,
+        "h": 115
       },
       "anchor": {
         "x": 0.5,
-        "y": 0.9583
+        "y": 0.96
       },
       "file": "mundo/npc_innkeeper_b.png"
     },
