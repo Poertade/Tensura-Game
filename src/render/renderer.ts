@@ -46,6 +46,8 @@ export class Renderer {
   private chunks = new Map<string, ChunkView>();
   private firstFrame = true;
   private ghost: Container | null = null;
+  /** Texturas de transicao entre terrenos (vizinho mascarado por gradiente), chave: asset|direcao. */
+  private blends = new Map<string, Texture | null>();
   /** Iluminacao do ciclo dia/noite: retangulo de tela inteira que multiplica as cores. */
   private light = new Graphics();
 
@@ -74,6 +76,39 @@ export class Renderer {
   private texFor(a: AssetDef, dir?: Dir): Texture | undefined {
     const file = a.directions ? a.directions[dir ?? "s"] : a.file;
     return file ? this.textures.get(file) : undefined;
+  }
+
+  /** Vizinho do tile em cada direcao: [dx, dy, coeficientes (u,v) da distancia da borda em relacao ao centro]. */
+  private static BLEND_DIRS: [number, number, number, number][] = [[1, 0, 1, 1], [-1, 0, -1, -1], [0, 1, -1, 1], [0, -1, 1, -1]];
+
+  /** Textura do tile vizinho com alfa em gradiente rumo a borda `dirIdx` (mistura suave entre terrenos). */
+  private blendTexture(a: AssetDef, dirIdx: number): Texture | null {
+    const key = `${a.id}|${dirIdx}`;
+    if (this.blends.has(key)) return this.blends.get(key) ?? null;
+    const tex = this.texFor(a);
+    const src = tex?.source.resource as CanvasImageSource | undefined;
+    let out: Texture | null = null;
+    if (tex && src) {
+      const w = tex.source.pixelWidth, h = tex.source.pixelHeight, k = w / 128;
+      const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+      const ctx = cv.getContext("2d")!;
+      ctx.drawImage(src, 0, 0, w, h);
+      const img = ctx.getImageData(0, 0, w, h), d = img.data;
+      const [, , cu, cv2] = Renderer.BLEND_DIRS[dirIdx];
+      const width = gameData.balance.world.blend_width, max = gameData.balance.world.blend_alpha;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const dx = (x / k - 64) / 64, dy = (y / k - 32) / 32;
+        const inside = Math.abs(dx) + Math.abs(dy) <= 1;
+        const e = cu * dx + cv2 * dy; // 1 na borda do tile voltada ao vizinho
+        let f = inside ? Math.min(1, Math.max(0, (e - (1 - width)) / width)) : 0;
+        f = f * f * (3 - 2 * f);
+        d[(y * w + x) * 4 + 3] *= f * max;
+      }
+      ctx.putImageData(img, 0, 0);
+      out = Texture.from(cv);
+    }
+    this.blends.set(key, out);
+    return out;
   }
 
   private makeSprite(a: AssetDef, dir?: Dir): Sprite | null {
@@ -168,6 +203,20 @@ export class Renderer {
       if (tt.tall) place(0, this.entities, tx + ty + 0.5);
       else if (tt.walkable || !tt.layers) {
         place(0, floor);
+        if (asset.file) Renderer.BLEND_DIRS.forEach(([ox, oy], i) => {
+          const nt = tileTypeAt(map, tx + ox, ty + oy);
+          if (!nt || nt === type) return;
+          const nd = map.tile_types[nt];
+          if (nd.tall || !(nd.walkable || !nd.layers)) return;
+          const nids = nd.variant_asset_ids ?? [nd.asset_id];
+          const na = gameData.assets[nids[((tx + ox) * 7 + (ty + oy) * 13) % nids.length]];
+          const bt = this.blendTexture(na, i);
+          if (!bt) return;
+          const ov = new Sprite(bt);
+          ov.anchor.set(asset.anchor.x, asset.anchor.y); ov.width = asset.size.w; ov.height = asset.size.h;
+          ov.position.set(p.x, p.y);
+          floor.addChild(ov);
+        });
         for (const d of decorFor(map, type, tx, ty)) {
           const da = gameData.assets[d.assetId], dp = toScreen(d.x, d.y);
           const node: Container = this.makeSprite(da) ?? this.tuftPlaceholder(da);

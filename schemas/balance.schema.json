@@ -265,13 +265,27 @@
         "load_chunks_per_frame",
         "map_cell",
         "reveal_radius",
-        "minimap_radius"
+        "minimap_radius",
+        "blend_width",
+        "blend_alpha"
       ],
       "properties": {
         "active_radius": {
           "description": "Inimigos alem desta distancia do jogador (tiles) ficam parados.",
           "type": "number",
           "minimum": 1
+        },
+        "blend_width": {
+          "description": "Largura (fracao do tile, 0-1) da transicao suave entre terrenos vizinhos.",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1
+        },
+        "blend_alpha": {
+          "description": "Opacidade maxima do terreno vizinho na borda (0.5 = mistura 50/50).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
         },
         "load_chunks_per_frame": {
           "type": "integer",

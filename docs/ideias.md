@@ -90,3 +90,10 @@
 3. **Espada de Escama de Tempestade** e escudos (Armoursaurus) como recompensa de chefes futuros.
 4. **Evolução por EP da própria peça** (matar com ela equipada), em vez de pagar EP da carteira.
 5. **Ferreiro anão (NPC)** que ensina esquemas e vende lingotes, ligado à reputação.
+
+## Marco: transição de terrenos
+1. **Ruído na máscara** da transição para bordas orgânicas em vez de retas.
+2. **Margem de água** com espuma/lama úmida na faixa de mistura.
+3. **Trilhas desgastadas**: estrada se espalha como terra batida onde há muito trânsito.
+4. **Variação de mistura por bioma** (pântano mais difuso, rocha mais seca) via dados.
+5. **Neve/musgo sazonal** como camada de mistura extra, ligada ao ciclo de dias.

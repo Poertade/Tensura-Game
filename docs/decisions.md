@@ -142,3 +142,8 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - `min_tool_power` nos recursos: minério pede poder ≥ 2 (picareta de pedra), cristal ≥ 3 (Magisteel inferior); poder insuficiente mostra "Ferramenta fraca demais". Trabalhadores só coletam o que o poder do trabalho alcança.
 - Extras do mod/mangá: clava goblin → kanabo (usa a coroa do Rei Goblin), máscara anti-magia, sapatos alados, pingente de cristal, talismã de chifre de ogro (amuletos), armadura de junco. Chefes de pérola e núcleo agora dão 3–4 unidades.
 - Painel de inventário (E) mostra equipamento (equipar/tirar/evoluir) e atributos; painéis laterais desceram para não cobrir o minimapa. Arte aprovada: ícones de equipamento = opção 1 (silhueta limpa recolorida por tier).
+
+## 2026-12-16 (transição suave entre terrenos)
+- Pedido do usuário: o chão mudava de cor e textura de uma vez nas fronteiras. Agora o renderer assa em runtime, por tile de chão, até 4 sobreposições (uma por vizinho de tipo diferente): a textura do tile vizinho com alfa em gradiente (smoothstep) que cresce rumo à borda compartilhada. Cada lado mistura o outro, então a fronteira fica ~50/50 e esmaece em ~55% do tile. Sem arte nova nem arquivos novos: texturas geradas em canvas e guardadas em cache por `asset|direção` (≤ ~4 por asset).
+- Parâmetros em `balance.json` (`world.blend_width`, `world.blend_alpha`). Blocos altos e rochas com camadas não participam (a silhueta deles continua nítida); água rasa e lama participam.
+- Limitação: o gradiente segue os 4 lados do losango (sem curva orgânica nos cantos); se incomodar, o próximo passo seria ruído na máscara.
