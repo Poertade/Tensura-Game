@@ -6,6 +6,8 @@ import type { GameState, SimEvent } from "../sim/types.ts";
 import type { Ghost } from "../ui/village.ts";
 import { tileTypeAt } from "../sim/world.ts";
 import { timeOfDay, tintAt } from "../sim/time.ts";
+import { regionAt } from "../sim/worldgen.ts";
+import { Lighting, type LightSpec } from "./lighting.ts";
 import { decorFor } from "./decor.ts";
 import { TILE_H, TILE_W, toScreen, toWorld } from "./iso.ts";
 
@@ -49,7 +51,8 @@ export class Renderer {
   /** Texturas de transicao entre terrenos (vizinho mascarado por gradiente), chave: asset|direcao. */
   private blends = new Map<string, Texture | null>();
   /** Iluminacao do ciclo dia/noite: retangulo de tela inteira que multiplica as cores. */
-  private light = new Graphics();
+  private lighting!: Lighting;
+  private lightByAsset = new Map<string, (typeof gameData.lighting.sources)[number]>();
 
   async init(): Promise<void> {
     await this.app.init({ resizeTo: window, background: 0x0d0b10, antialias: true });
@@ -58,8 +61,9 @@ export class Renderer {
     this.floor.sortableChildren = true;
     this.world.addChild(this.floor, this.fx, this.entities, this.floats);
     this.app.stage.addChild(this.world);
-    this.light.blendMode = "multiply";
-    this.app.stage.addChild(this.light);
+    this.lighting = new Lighting(this.app.renderer);
+    this.app.stage.addChild(this.lighting.fog, this.lighting.overlay);
+    for (const l of gameData.lighting.sources) this.lightByAsset.set(l.asset_id, l);
     for (const a of Object.values(gameData.assets)) {
       for (const file of [a.file, ...Object.values(a.directions ?? {})]) {
         const url = file ? urlOf(file) : undefined;
@@ -357,6 +361,24 @@ export class Renderer {
     }
   }
 
+  /** Monta a lista de luzes visiveis (fontes de dados + luz do jogador) e atualiza o mapa de luz e a neblina. */
+  private updateLighting(state: GameState, map: MapDef, dt: number, src: { x: number; y: number; assetId: string; uid: number }[]): void {
+    const L = gameData.lighting, W = this.app.screen.width, H = this.app.screen.height, tod = timeOfDay(state, gameData);
+    const wx = this.world.x, wy = this.world.y, lights: LightSpec[] = [];
+    const pp = toScreen(state.player.x, state.player.y);
+    const dark = Math.min(1, Math.max(0, (1 - this.lighting.luminance) * 2)); // luz propria so onde ha escuridao
+    if (dark > 0.02) lights.push({ x: pp.x, y: pp.y - (L.player_light.offset_y ?? 0), radius: L.player_light.radius, color: L.player_light.color, alpha: L.player_light.intensity * dark });
+    const vis = src.map((s) => ({ s, p: toScreen(s.x, s.y), d: Math.abs(s.x - state.player.x) + Math.abs(s.y - state.player.y) }))
+      .filter(({ s, p }) => { const def = this.lightByAsset.get(s.assetId)!, m = def.radius * 46; return p.x + wx > -m && p.x + wx < W + m && p.y + wy > -m && p.y + wy < H + m * 2; })
+      .sort((a, b) => a.d - b.d).slice(0, L.max_lights - lights.length);
+    for (const { s, p } of vis) {
+      const def = this.lightByAsset.get(s.assetId)!, ph = s.uid * 1.7;
+      const fl = 1 + (def.flicker ?? 0) * (Math.sin(state.time * 7.3 + ph) + Math.sin(state.time * 12.9 + ph * 2.3)) / 2;
+      lights.push({ x: p.x, y: p.y - (def.offset_y ?? 0), radius: def.radius * (0.97 + 0.03 * fl), color: def.color, alpha: def.intensity * fl });
+    }
+    this.lighting.update(W, H, dt, wx, wy, tintAt(gameData, tod.fraction), regionAt(map, state.player.x, state.player.y)?.id ?? null, tod.isNight, lights);
+  }
+
   private spawnFloat(text: string, x: number, y: number, fill: number, vy = -40): void {
     const t = new Text({ text, style: { fill, fontSize: 18, fontWeight: "bold", stroke: { color: 0x000000, width: 3 } } });
     t.anchor.set(0.5, 1);
@@ -368,7 +390,6 @@ export class Renderer {
 
   render(state: GameState, dt: number, fmtKill: (ep: SimEvent & { type: "kill" }) => string, fmtEvent: (e: SimEvent) => string | null, ghost: Ghost | null = null, ui: { selected: Set<number> } = { selected: new Set() }): void {
     const map = gameData.maps[gameData.balance.start_map];
-    this.light.clear().rect(0, 0, this.app.screen.width, this.app.screen.height).fill(tintAt(gameData, timeOfDay(state, gameData).fraction));
     this.streamChunks(map, state.player.x, state.player.y, this.firstFrame);
     this.firstFrame = false;
     const near = (x: number, y: number) => Math.abs(x - state.player.x) + Math.abs(y - state.player.y) <= 56; // dentro do que cabe na tela
@@ -440,8 +461,10 @@ export class Renderer {
       v.c.visible = n.respawn <= 0 || !!def.depleted_asset_id;
       v.c.alpha = n.hp < def.hp && n.respawn <= 0 ? 0.65 + 0.35 * (n.hp / def.hp) : 1;
     }
+    const lightSrc: { x: number; y: number; assetId: string; uid: number }[] = [];
     (map.props ?? []).forEach((pr, i) => {
       if (!near(pr.x, pr.y)) return;
+      if (this.lightByAsset.has(pr.asset_id)) lightSrc.push({ x: pr.x, y: pr.y, assetId: pr.asset_id, uid: i });
       const key = `p${i}`; alive.add(key);
       const v = this.view(key, gameData.assets[pr.asset_id]), sp = toScreen(pr.x, pr.y);
       v.c.position.set(sp.x, sp.y); v.c.zIndex = pr.x + pr.y;
@@ -451,7 +474,9 @@ export class Renderer {
       const def = gameData.buildings[b.buildingId], v = this.buildingView(b); alive.add(`b${b.uid}`);
       const cx = b.tx + def.footprint.w / 2, cy = b.ty + def.footprint.h / 2, sp = toScreen(cx, cy);
       v.c.position.set(sp.x, sp.y); v.c.zIndex = cx + cy + (def.footprint.w + def.footprint.h - 2) / 2;
+      if (this.lightByAsset.has(def.asset_id)) lightSrc.push({ x: cx, y: cy, assetId: def.asset_id, uid: 1000 + b.uid });
     }
+    this.updateLighting(state, map, dt, lightSrc);
     for (const [key, v] of this.views) if (!alive.has(key)) { v.c.destroy({ children: true }); this.views.delete(key); }
 
     this.swings = this.swings.filter((s) => (s.life -= dt) > 0);

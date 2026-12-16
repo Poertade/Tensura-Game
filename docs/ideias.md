@@ -97,3 +97,10 @@
 3. **Trilhas desgastadas**: estrada se espalha como terra batida onde há muito trânsito.
 4. **Variação de mistura por bioma** (pântano mais difuso, rocha mais seca) via dados.
 5. **Neve/musgo sazonal** como camada de mistura extra, ligada ao ciclo de dias.
+
+## Marco: luz e atmosfera (Fase 14)
+1. **Tochas e fogueiras construíveis** (luz própria para cavernas e acampamentos), com combustível.
+2. **Inimigos e luz**: noturnos evitam áreas iluminadas; morcegos e slimes atraídos pela luz do jogador.
+3. **Cristais que brilham** nas cavernas e flores bioluminescentes no pântano como luz ambiente.
+4. **Clima**: chuva e tempestade com relâmpagos que iluminam a tela por um instante.
+5. **Vaga-lumes** e partículas flutuantes por bioma, ligados ao ciclo dia/noite.
