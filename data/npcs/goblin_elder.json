@@ -1,7 +1,7 @@
 {
   "id": "goblin_elder",
   "name_key": "npc.goblin_elder.name",
-  "asset_id": "goblin_scout",
+  "asset_id": "goblin_elder",
   "portrait_asset_id": "portrait_goblin_elder",
   "named": false,
   "dialogue_id": "goblin_elder_talk",

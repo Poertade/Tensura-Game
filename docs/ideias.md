@@ -132,3 +132,10 @@
 3. **Retratos de diálogo** em papel, com 2–3 expressões por NPC.
 4. **Variação por moradores adotados**: gerar rostos/roupas a partir das camadas do jogador, com paleta própria.
 5. **Reação à hora do dia**: NPCs com lanterna acesa à noite e trocando de posição (loja fecha, taberna lota).
+
+## Marco: goblins em papel
+1. **Variantes de batedor** (arqueiro, xamã) reaproveitando partes do gerador, sem novo sistema.
+2. **Subordinados goblins** com acessório pelo nível/nome (faixa, cicatriz), para diferenciar no bando.
+3. **Direções para inimigos**: espelhar frente/costas conforme o alvo, em vez de sempre de frente.
+4. **Rei Goblin com troca de sprite** ao ficar com pouca vida (manto rasgado, coroa torta).
+5. **Sons e gritos de bando** quando 3+ goblins miram o jogador (só áudio de design, sem copiar).

@@ -32,6 +32,32 @@
       "placeholder_color": "#6aa84f"
     },
     {
+      "id": "hobgoblin",
+      "size": {
+        "w": 64,
+        "h": 64
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "file": "inimigos/hobgoblin.png",
+      "placeholder_color": "#6a8f3f"
+    },
+    {
+      "id": "goblin_elder",
+      "size": {
+        "w": 64,
+        "h": 64
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9375
+      },
+      "file": "inimigos/goblin_elder.png",
+      "placeholder_color": "#6aa84f"
+    },
+    {
       "id": "tile_grass_1",
       "size": {
         "w": 64,

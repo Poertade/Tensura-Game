@@ -1,7 +1,7 @@
 {
   "id": "hobgoblin",
   "name_key": "enemy.hobgoblin.name",
-  "asset_id": "goblin_scout",
+  "asset_id": "hobgoblin",
   "scale": 1.25,
   "stats": {
     "hp": 90,
