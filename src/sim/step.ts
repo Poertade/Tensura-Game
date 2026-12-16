@@ -196,11 +196,12 @@ export function buyUpgrade(state: GameState, data: GameData, id: string): boolea
   return true;
 }
 
-export type LearnStatus = "learned" | "locked" | "no_ep" | "ok";
+export type LearnStatus = "learned" | "locked" | "no_item" | "no_ep" | "ok";
 export function learnStatus(state: GameState, data: GameData, id: string): LearnStatus {
   const sk = data.skills[id];
   if (state.learned.includes(id)) return "learned";
   if ((sk.requires?.skills ?? []).some((r) => !state.learned.includes(r))) return "locked";
+  if ((sk.requires?.items ?? []).some((x) => (state.inventory[x.item_id] ?? 0) < x.count)) return "no_item";
   return state.ep.gte(sk.learn_cost_ep) ? "ok" : "no_ep";
 }
 
@@ -208,6 +209,10 @@ export function learnStatus(state: GameState, data: GameData, id: string): Learn
 export function learnSkill(state: GameState, data: GameData, id: string): boolean {
   if (learnStatus(state, data, id) !== "ok") return false;
   state.ep = state.ep.sub(data.skills[id].learn_cost_ep);
+  for (const x of data.skills[id].requires?.items ?? []) { // ex.: essencia de chefe, consumida ao aprender
+    const left = (state.inventory[x.item_id] ?? 0) - x.count;
+    if (left > 0) state.inventory[x.item_id] = left; else delete state.inventory[x.item_id];
+  }
   grantSkill(state, data, id);
   return true;
 }
@@ -283,6 +288,27 @@ function resolvePlayerAttack(state: GameState, data: GameData, eff: Effective): 
   p.pending = null;
 }
 
+// ---------- estados (atordoar, veneno) ----------
+/** Atordoa o inimigo (chefes sofrem so uma fracao); mantem o maior tempo restante. */
+export function applyStun(data: GameData, e: Enemy, duration: number): void {
+  const d = duration * (data.enemies[e.defId].boss ? data.balance.status.boss_stun_mult : 1);
+  e.stun = Math.max(e.stun ?? 0, d);
+}
+
+/** Tique de veneno e contagem do atordoamento; roda antes da IA de todos os inimigos vivos. */
+function tickStatus(state: GameState, data: GameData, dt: number): void {
+  const tick = data.balance.status.poison_tick_seconds;
+  for (const e of state.enemies) {
+    if (e.state === "dead") continue;
+    const po = e.poison;
+    if (po) {
+      po.remaining -= dt; po.tick -= dt;
+      if (po.tick <= 0) { po.tick += tick; damageEnemy(state, data, e, po.dps * tick, po.type); }
+      if (po.remaining <= 0 || (e.state as string) === "dead") e.poison = undefined;
+    }
+  }
+}
+
 // ---------- skills ----------
 function runBlock(state: GameState, data: GameData, sk: SkillDef, b: Block, ctx: { dealt: number }, eff: Effective): void {
   const p = state.player;
@@ -291,7 +317,11 @@ function runBlock(state: GameState, data: GameData, sk: SkillDef, b: Block, ctx:
       const arc = b.shape === "circle" ? 360 : b.arc_degrees ?? 90;
       state.events.push({ type: "swing", x: p.x, y: p.y, angle: p.facing, range: b.radius, arc, kind: "skill" });
       for (const e of enemiesInShape(state, data, p.facing, b.radius, arc)) {
-        for (const fx of b.effects) ctx.dealt += damageEnemy(state, data, e, fx.amount * eff.damage, fx.damage_type, fx.penetration ?? 0);
+        for (const fx of b.effects) {
+          if (fx.type === "damage") ctx.dealt += damageEnemy(state, data, e, fx.amount * eff.damage, fx.damage_type, fx.penetration ?? 0);
+          else if (fx.type === "stun") applyStun(data, e, fx.duration);
+          else e.poison = { dps: fx.dps * eff.damage, remaining: fx.duration, type: fx.damage_type ?? "poison", tick: data.balance.status.poison_tick_seconds };
+        }
       }
       break;
     }
@@ -397,6 +427,12 @@ function stepPlayer(state: GameState, input: InputState, dt: number, data: GameD
 
 function stepEnemy(state: GameState, e: Enemy, input: InputState, dt: number, data: GameData, map: MapDef, eff: Effective): void {
   const p = state.player, def = data.enemies[e.defId], atk = def.attacks[0], upt = data.balance.units_per_tile;
+  if ((e.stun ?? 0) > 0) { // atordoado: para tudo e perde o golpe em preparo
+    e.stun = (e.stun ?? 0) - dt; e.cooldown = Math.max(0, e.cooldown - dt);
+    if (e.stun <= 0) e.stun = undefined;
+    if (e.state === "windup") { e.state = "chase"; e.cooldown = Math.max(e.cooldown, atk.cooldown * 0.5); if (e.boss) { e.boss.tele = null; e.boss.attackId = null; } }
+    return;
+  }
   if (def.boss) { stepBoss(state, e, dt, data, map, input.sneak, eff); return; }
   e.cooldown = Math.max(0, e.cooldown - dt);
 
@@ -494,6 +530,7 @@ export function step(state: GameState, input: InputState, dt: number, data: Game
   if (p.hp <= 0) return;
   stepEvents(state, data, dt, map);
   stepFollowers(state, data, dt, map);
+  tickStatus(state, data, dt);
   const act = data.balance.world.active_radius;
   for (const e of state.enemies) if (e.state !== "dead" && (e.state !== "idle" || Math.abs(e.x - p.x) <= act && Math.abs(e.y - p.y) <= act)) stepEnemy(state, e, input, dt, data, map, eff);
   state.enemies = state.enemies.filter((e) => e.state !== "dead");

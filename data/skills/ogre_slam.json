@@ -1,0 +1,45 @@
+{
+  "id": "ogre_slam",
+  "name_key": "skill.ogre_slam.name",
+  "description_key": "skill.ogre_slam.desc",
+  "category": "unique",
+  "origin": "original",
+  "tags": [
+    "physical",
+    "stun",
+    "aoe"
+  ],
+  "activation": "active",
+  "learn_cost_ep": 140,
+  "blocks": [
+    {
+      "type": "area",
+      "shape": "circle",
+      "radius": 3,
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 70,
+          "damage_type": "physical"
+        },
+        {
+          "type": "stun",
+          "duration": 1.5
+        }
+      ]
+    }
+  ],
+  "cost": {
+    "resource": "ap",
+    "amount": 25
+  },
+  "cooldown": 8,
+  "requires": {
+    "items": [
+      {
+        "item_id": "plateau_ogre_essence",
+        "count": 1
+      }
+    ]
+  }
+}

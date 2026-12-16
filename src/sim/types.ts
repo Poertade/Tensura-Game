@@ -58,6 +58,8 @@ export interface Enemy {
   boss?: BossState;
   /** uid do chefe que invocou este inimigo. */
   summonedBy?: number;
+  /** Efeitos de estado: atordoado por `stun` s; veneno: dano/s, tempo restante, tipo e contagem para o proximo tique. */
+  stun?: number; poison?: { dps: number; remaining: number; type: string; tick: number };
 }
 export interface BossState {
   phase: number; attackId: string | null; tele: Telegraph | null; cds: Record<string, number>; summonTimer: number; returning: boolean;

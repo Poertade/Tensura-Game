@@ -17,6 +17,7 @@ export interface Balance {
   events: { max_active: number };
   reputation: { min: number; max: number; friendly: number; hostile: number; hostile_aggro_multiplier: number };
   quests: { currency_item_id: string; levels: QuestBoardLevel[] };
+  status: { boss_stun_mult: number; poison_tick_seconds: number };
   jobs: { danger_radius: number; arrive_margin: number; player_range: number };
   station_radius: number; build_range: number; gather: { bare_hand_power: number; heavy_multiplier: number }; player_respawn_seconds: number; start_map: string;
 }
@@ -115,7 +116,10 @@ export interface StampDef {
   buildings?: { building_id: string; tx: number; ty: number }[];
 }
 export type SkillCategory = "intrinsic" | "common" | "extra" | "unique" | "legendary";
-export type Effect = { type: "damage"; amount: number; damage_type: string; penetration?: number };
+export type Effect =
+  | { type: "damage"; amount: number; damage_type: string; penetration?: number }
+  | { type: "stun"; duration: number }
+  | { type: "poison"; dps: number; duration: number; damage_type?: string };
 export type Block =
   | { type: "area"; shape: "circle" | "cone"; radius: number; arc_degrees?: number; effects: Effect[] }
   | { type: "buff"; stat: string; mode: "add" | "mult"; value: number; duration?: number }
@@ -125,7 +129,7 @@ export type Block =
 export interface SkillDef {
   id: string; name_key: string; description_key: string; category: SkillCategory; origin: "mod" | "original";
   tags?: string[]; activation: "active" | "passive"; cost?: { resource: "mp" | "ap" | "hp"; amount: number };
-  cooldown?: number; learn_cost_ep: number; requires?: { skills?: string[] }; blocks: Block[];
+  cooldown?: number; learn_cost_ep: number; requires?: { skills?: string[]; items?: ItemStack[] }; blocks: Block[];
 }
 export interface Swatch { id: string; name_key: string; color: string }
 export interface AppearanceDef {

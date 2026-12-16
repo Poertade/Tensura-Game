@@ -98,6 +98,11 @@
           "item_id": "goblin_crown",
           "min": 1,
           "max": 1
+        },
+        {
+          "item_id": "goblin_king_essence",
+          "min": 2,
+          "max": 2
         }
       ],
       "reputation": [

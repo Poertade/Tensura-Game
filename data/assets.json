@@ -2922,6 +2922,54 @@
       },
       "placeholder_color": "#6a6a78",
       "file": "vila/construcoes/quest_board_stone.png"
+    },
+    {
+      "id": "icon_goblin_king_essence",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#d4a93a"
+    },
+    {
+      "id": "icon_plateau_ogre_essence",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#c0562e"
+    },
+    {
+      "id": "icon_bog_queen_essence",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#5fbf8a"
+    },
+    {
+      "id": "icon_ancient_golem_essence",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#6a8ad8"
     }
   ]
 }

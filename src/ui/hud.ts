@@ -58,7 +58,7 @@ export class Hud {
 
   private renderPanel(): void {
     const s = this.state();
-    const key = JSON.stringify([s.learned, s.ep.toString()]);
+    const key = JSON.stringify([s.learned, s.ep.toString(), s.inventory]);
     if (key === this.panelKey) return;
     this.panelKey = key;
     this.panel.replaceChildren();
@@ -74,6 +74,7 @@ export class Hud {
       const btn = el("button", "padding:3px 8px;background:#2a2238;color:#e8e2f0;border:1px solid #6b5a8a;border-radius:6px;cursor:pointer", head) as HTMLButtonElement;
       btn.textContent = status === "learned" ? t("ui.skills.learned")
         : status === "locked" ? t("ui.skills.requires", { name: sk.requires!.skills!.map((r) => t(gameData.skills[r].name_key)).join(", ") })
+        : status === "no_item" ? t("ui.skills.needs_item", { list: sk.requires!.items!.map((x) => `${x.count} ${t(gameData.items[x.item_id].name_key)}`).join(", ") })
         : t("ui.skills.learn", { cost: formatNumber(new Decimal(sk.learn_cost_ep)) });
       btn.disabled = status !== "ok";
       btn.style.opacity = status === "ok" ? "1" : "0.5";

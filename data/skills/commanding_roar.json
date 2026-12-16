@@ -1,0 +1,45 @@
+{
+  "id": "commanding_roar",
+  "name_key": "skill.commanding_roar.name",
+  "description_key": "skill.commanding_roar.desc",
+  "category": "unique",
+  "origin": "original",
+  "tags": [
+    "sound",
+    "stun",
+    "aoe"
+  ],
+  "activation": "active",
+  "learn_cost_ep": 120,
+  "blocks": [
+    {
+      "type": "area",
+      "shape": "circle",
+      "radius": 4,
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 15,
+          "damage_type": "physical"
+        },
+        {
+          "type": "stun",
+          "duration": 2.5
+        }
+      ]
+    }
+  ],
+  "cost": {
+    "resource": "mp",
+    "amount": 40
+  },
+  "cooldown": 12,
+  "requires": {
+    "items": [
+      {
+        "item_id": "goblin_king_essence",
+        "count": 1
+      }
+    ]
+  }
+}

@@ -20,7 +20,17 @@
     "learn_cost_ep": { "type": "number", "minimum": 0 },
     "requires": {
       "type": "object", "additionalProperties": false,
-      "properties": { "skills": { "type": "array", "items": { "type": "string", "x-ref": "skills" } } }
+      "properties": {
+        "skills": { "type": "array", "items": { "type": "string", "x-ref": "skills" } },
+        "items": {
+          "description": "Itens do inventario consumidos ao aprender (ex.: essencia de chefe).",
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["item_id", "count"],
+            "properties": { "item_id": { "type": "string", "x-ref": "items" }, "count": { "type": "integer", "minimum": 1 } }
+          }
+        }
+      }
     },
     "blocks": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/block" } }
   },
@@ -31,7 +41,20 @@
         { "$ref": "#/definitions/resource_gain" }, { "$ref": "#/definitions/sense" }
       ]
     },
-    "effect": { "oneOf": [{ "$ref": "#/definitions/damage" }] },
+    "effect": { "oneOf": [{ "$ref": "#/definitions/damage" }, { "$ref": "#/definitions/stun" }, { "$ref": "#/definitions/poison" }] },
+    "stun": {
+      "description": "Atordoa: o inimigo para de andar e atacar (interrompe golpe em preparo). Chefes sofrem so uma fracao (balance.status.boss_stun_mult).",
+      "type": "object", "additionalProperties": false, "required": ["type", "duration"],
+      "properties": { "type": { "const": "stun" }, "duration": { "type": "number", "exclusiveMinimum": 0 } }
+    },
+    "poison": {
+      "description": "Dano ao longo do tempo: `dps` por segundo durante `duration` (um tique a cada balance.status.poison_tick_seconds; sofre a resistencia do tipo). Reaplicar renova.",
+      "type": "object", "additionalProperties": false, "required": ["type", "dps", "duration"],
+      "properties": {
+        "type": { "const": "poison" }, "dps": { "type": "number", "exclusiveMinimum": 0 }, "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "damage_type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }
+      }
+    },
     "damage": {
       "type": "object", "additionalProperties": false, "required": ["type", "amount", "damage_type"],
       "properties": {

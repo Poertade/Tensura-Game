@@ -24,7 +24,8 @@
     "time",
     "events",
     "reputation",
-    "quests"
+    "quests",
+    "status"
   ],
   "properties": {
     "resistance_base": {
@@ -387,6 +388,16 @@
           "type": "integer",
           "minimum": 1
         }
+      }
+    },
+    "status": {
+      "description": "Efeitos de estado das skills (veneno e atordoamento).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["boss_stun_mult", "poison_tick_seconds"],
+      "properties": {
+        "boss_stun_mult": { "description": "Fracao da duracao do atordoamento que vale contra chefes.", "type": "number", "minimum": 0, "maximum": 1 },
+        "poison_tick_seconds": { "type": "number", "exclusiveMinimum": 0 }
       }
     },
     "quests": {

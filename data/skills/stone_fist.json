@@ -1,0 +1,46 @@
+{
+  "id": "stone_fist",
+  "name_key": "skill.stone_fist.name",
+  "description_key": "skill.stone_fist.desc",
+  "category": "unique",
+  "origin": "original",
+  "tags": [
+    "physical",
+    "stun",
+    "cone"
+  ],
+  "activation": "active",
+  "learn_cost_ep": 180,
+  "blocks": [
+    {
+      "type": "area",
+      "shape": "cone",
+      "radius": 2.8,
+      "arc_degrees": 120,
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 110,
+          "damage_type": "physical"
+        },
+        {
+          "type": "stun",
+          "duration": 2.5
+        }
+      ]
+    }
+  ],
+  "cost": {
+    "resource": "ap",
+    "amount": 40
+  },
+  "cooldown": 12,
+  "requires": {
+    "items": [
+      {
+        "item_id": "ancient_golem_essence",
+        "count": 1
+      }
+    ]
+  }
+}

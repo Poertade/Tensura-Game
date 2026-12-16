@@ -1,0 +1,29 @@
+{
+  "id": "warlord_presence",
+  "name_key": "skill.warlord_presence.name",
+  "description_key": "skill.warlord_presence.desc",
+  "category": "extra",
+  "origin": "original",
+  "tags": [
+    "passive",
+    "speed"
+  ],
+  "activation": "passive",
+  "learn_cost_ep": 80,
+  "blocks": [
+    {
+      "type": "buff",
+      "stat": "speed",
+      "mode": "mult",
+      "value": 1.08
+    }
+  ],
+  "requires": {
+    "items": [
+      {
+        "item_id": "goblin_king_essence",
+        "count": 1
+      }
+    ]
+  }
+}

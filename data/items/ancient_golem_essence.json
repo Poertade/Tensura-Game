@@ -1,0 +1,6 @@
+{
+  "id": "ancient_golem_essence",
+  "name_key": "item.ancient_golem_essence.name",
+  "kind": "material",
+  "icon_asset_id": "icon_ancient_golem_essence"
+}
