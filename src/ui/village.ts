@@ -4,6 +4,7 @@ import type { GameState } from "../sim/types.ts";
 import { craft, craftStatus, countOf, placeBuilding, placeStatus, type PlaceStatus } from "../sim/village.ts";
 import { EQUIP_SLOTS, equipItem, evolveItem, unequipSlot } from "../sim/step.ts";
 import { itemStatLines } from "../sim/describe.ts";
+import { itemIcon } from "./dom.ts";
 
 const el = (tag: string, css = "", parent?: HTMLElement) => {
   const e = document.createElement(tag); e.style.cssText = css; parent?.appendChild(e); return e;
@@ -69,7 +70,10 @@ export class VillageUi {
         const id = s.equipment[slot], def = id ? gameData.items[id] : null;
         const row = el("div", "border-top:1px solid #3a3050;padding:4px 0", this.inv);
         const head = el("div", "display:flex;justify-content:space-between;gap:8px", row);
-        el("span", "", head).innerHTML = `<span style="opacity:.7">${t(`ui.equip.slot.${slot}`)}:</span> <b>${def ? t(def.name_key) : t("ui.equip.empty")}</b>`;
+        const lab = el("span", "display:flex;align-items:center;gap:6px", head);
+        if (def) lab.appendChild(itemIcon(def.icon_asset_id));
+        el("span", "opacity:.7", lab).textContent = `${t(`ui.equip.slot.${slot}`)}:`;
+        el("b", "", lab).textContent = def ? t(def.name_key) : t("ui.equip.empty");
         if (def) {
           const b = el("button", BTN, head) as HTMLButtonElement; b.textContent = t("ui.equip.unequip");
           b.addEventListener("click", () => { unequipSlot(this.state(), gameData, slot); bar(); });
@@ -83,7 +87,9 @@ export class VillageUi {
         const def = gameData.items[id];
         const row = el("div", "border-top:1px solid #3a3050;padding:4px 0", this.inv);
         const head = el("div", "display:flex;justify-content:space-between;gap:8px;align-items:center", row);
-        el("span", "", head).textContent = t(def.name_key);
+        const lab = el("span", "display:flex;align-items:center;gap:6px", head);
+        lab.appendChild(itemIcon(def.icon_asset_id));
+        el("span", "", lab).textContent = t(def.name_key);
         const right = el("span", "display:flex;gap:6px;align-items:center", head);
         el("span", "", right).textContent = `×${s.inventory[id]}`;
         if (def.tool) el("span", "opacity:.8", right).textContent = `(${t("ui.inv.durability", { left: s.toolWear[id] ?? def.tool.durability, max: def.tool.durability })})`;
@@ -102,7 +108,9 @@ export class VillageUi {
         const st = craftStatus(s, gameData, r.id);
         const row = el("div", "border-top:1px solid #3a3050;padding:6px 0", this.craftP);
         const head = el("div", "display:flex;justify-content:space-between;gap:8px", row);
-        el("b", "", head).textContent = `${r.output.count > 1 ? r.output.count + "× " : ""}${t(gameData.items[r.output.item_id].name_key)}`;
+        const lab = el("span", "display:flex;align-items:center;gap:6px", head);
+        lab.appendChild(itemIcon(gameData.items[r.output.item_id].icon_asset_id));
+        el("b", "", lab).textContent = `${r.output.count > 1 ? r.output.count + "× " : ""}${t(gameData.items[r.output.item_id].name_key)}`;
         const b = el("button", BTN, head) as HTMLButtonElement;
         b.textContent = t("ui.craft.make"); b.disabled = st !== "ok"; b.style.opacity = st === "ok" ? "1" : "0.5";
         b.addEventListener("click", () => { craft(this.state(), gameData, r.id); this.keys.set(this.craftP, ""); });

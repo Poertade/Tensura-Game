@@ -2361,7 +2361,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#8a6a3a"
+      "placeholder_color": "#8a6a3a",
+      "file": "vila/icones/icon_wooden_axe.png"
     },
     {
       "id": "icon_wooden_pickaxe",
@@ -2373,7 +2374,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#8a6a3a"
+      "placeholder_color": "#8a6a3a",
+      "file": "vila/icones/icon_wooden_pickaxe.png"
     },
     {
       "id": "icon_goblin_club",
@@ -2385,7 +2387,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#8a5a2a"
+      "placeholder_color": "#8a5a2a",
+      "file": "vila/icones/icon_goblin_club.png"
     },
     {
       "id": "icon_kanabo",
@@ -2397,7 +2400,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#5a5a66"
+      "placeholder_color": "#5a5a66",
+      "file": "vila/icones/icon_kanabo.png"
     },
     {
       "id": "icon_reed_armor",
@@ -2409,7 +2413,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#7a9a5a"
+      "placeholder_color": "#7a9a5a",
+      "file": "vila/icones/icon_reed_armor.png"
     },
     {
       "id": "icon_anti_magic_mask",
@@ -2421,7 +2426,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#e8e2d0"
+      "placeholder_color": "#e8e2d0",
+      "file": "vila/icones/icon_anti_magic_mask.png"
     },
     {
       "id": "icon_winged_shoes",
@@ -2433,7 +2439,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#c8b87a"
+      "placeholder_color": "#c8b87a",
+      "file": "vila/icones/icon_winged_shoes.png"
     },
     {
       "id": "icon_crystal_pendant",
@@ -2445,7 +2452,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#7ac8d8"
+      "placeholder_color": "#7ac8d8",
+      "file": "vila/icones/icon_crystal_pendant.png"
     },
     {
       "id": "icon_ogre_horn_charm",
@@ -2457,7 +2465,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#d8cdb4"
+      "placeholder_color": "#d8cdb4",
+      "file": "vila/icones/icon_ogre_horn_charm.png"
     },
     {
       "id": "icon_low_magisteel_ingot",
@@ -2469,7 +2478,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#6a7a8a"
+      "placeholder_color": "#6a7a8a",
+      "file": "vila/icones/icon_low_magisteel_ingot.png"
     },
     {
       "id": "icon_low_magisteel_axe",
@@ -2481,7 +2491,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#6a7a8a"
+      "placeholder_color": "#6a7a8a",
+      "file": "vila/icones/icon_low_magisteel_axe.png"
     },
     {
       "id": "icon_low_magisteel_pickaxe",
@@ -2493,7 +2504,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#6a7a8a"
+      "placeholder_color": "#6a7a8a",
+      "file": "vila/icones/icon_low_magisteel_pickaxe.png"
     },
     {
       "id": "icon_low_magisteel_katana",
@@ -2505,7 +2517,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#6a7a8a"
+      "placeholder_color": "#6a7a8a",
+      "file": "vila/icones/icon_low_magisteel_katana.png"
     },
     {
       "id": "icon_low_magisteel_armor",
@@ -2517,7 +2530,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#6a7a8a"
+      "placeholder_color": "#6a7a8a",
+      "file": "vila/icones/icon_low_magisteel_armor.png"
     },
     {
       "id": "icon_high_magisteel_ingot",
@@ -2529,7 +2543,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#7a90a8"
+      "placeholder_color": "#7a90a8",
+      "file": "vila/icones/icon_high_magisteel_ingot.png"
     },
     {
       "id": "icon_high_magisteel_axe",
@@ -2541,7 +2556,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#7a90a8"
+      "placeholder_color": "#7a90a8",
+      "file": "vila/icones/icon_high_magisteel_axe.png"
     },
     {
       "id": "icon_high_magisteel_pickaxe",
@@ -2553,7 +2569,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#7a90a8"
+      "placeholder_color": "#7a90a8",
+      "file": "vila/icones/icon_high_magisteel_pickaxe.png"
     },
     {
       "id": "icon_high_magisteel_katana",
@@ -2565,7 +2582,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#7a90a8"
+      "placeholder_color": "#7a90a8",
+      "file": "vila/icones/icon_high_magisteel_katana.png"
     },
     {
       "id": "icon_high_magisteel_armor",
@@ -2577,7 +2595,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#7a90a8"
+      "placeholder_color": "#7a90a8",
+      "file": "vila/icones/icon_high_magisteel_armor.png"
     },
     {
       "id": "icon_mithril_ingot",
@@ -2589,7 +2608,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#c8d4e0"
+      "placeholder_color": "#c8d4e0",
+      "file": "vila/icones/icon_mithril_ingot.png"
     },
     {
       "id": "icon_mithril_axe",
@@ -2601,7 +2621,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#c8d4e0"
+      "placeholder_color": "#c8d4e0",
+      "file": "vila/icones/icon_mithril_axe.png"
     },
     {
       "id": "icon_mithril_pickaxe",
@@ -2613,7 +2634,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#c8d4e0"
+      "placeholder_color": "#c8d4e0",
+      "file": "vila/icones/icon_mithril_pickaxe.png"
     },
     {
       "id": "icon_mithril_katana",
@@ -2625,7 +2647,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#c8d4e0"
+      "placeholder_color": "#c8d4e0",
+      "file": "vila/icones/icon_mithril_katana.png"
     },
     {
       "id": "icon_mithril_armor",
@@ -2637,7 +2660,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#c8d4e0"
+      "placeholder_color": "#c8d4e0",
+      "file": "vila/icones/icon_mithril_armor.png"
     },
     {
       "id": "icon_orichalcum_ingot",
@@ -2649,7 +2673,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#d4a63a"
+      "placeholder_color": "#d4a63a",
+      "file": "vila/icones/icon_orichalcum_ingot.png"
     },
     {
       "id": "icon_orichalcum_axe",
@@ -2661,7 +2686,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#d4a63a"
+      "placeholder_color": "#d4a63a",
+      "file": "vila/icones/icon_orichalcum_axe.png"
     },
     {
       "id": "icon_orichalcum_pickaxe",
@@ -2673,7 +2699,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#d4a63a"
+      "placeholder_color": "#d4a63a",
+      "file": "vila/icones/icon_orichalcum_pickaxe.png"
     },
     {
       "id": "icon_orichalcum_katana",
@@ -2685,7 +2712,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#d4a63a"
+      "placeholder_color": "#d4a63a",
+      "file": "vila/icones/icon_orichalcum_katana.png"
     },
     {
       "id": "icon_orichalcum_armor",
@@ -2697,7 +2725,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#d4a63a"
+      "placeholder_color": "#d4a63a",
+      "file": "vila/icones/icon_orichalcum_armor.png"
     },
     {
       "id": "icon_pure_magisteel_ingot",
@@ -2709,7 +2738,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#9ab0e8"
+      "placeholder_color": "#9ab0e8",
+      "file": "vila/icones/icon_pure_magisteel_ingot.png"
     },
     {
       "id": "icon_pure_magisteel_axe",
@@ -2721,7 +2751,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#9ab0e8"
+      "placeholder_color": "#9ab0e8",
+      "file": "vila/icones/icon_pure_magisteel_axe.png"
     },
     {
       "id": "icon_pure_magisteel_pickaxe",
@@ -2733,7 +2764,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#9ab0e8"
+      "placeholder_color": "#9ab0e8",
+      "file": "vila/icones/icon_pure_magisteel_pickaxe.png"
     },
     {
       "id": "icon_pure_magisteel_katana",
@@ -2745,7 +2777,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#9ab0e8"
+      "placeholder_color": "#9ab0e8",
+      "file": "vila/icones/icon_pure_magisteel_katana.png"
     },
     {
       "id": "icon_pure_magisteel_armor",
@@ -2757,7 +2790,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#9ab0e8"
+      "placeholder_color": "#9ab0e8",
+      "file": "vila/icones/icon_pure_magisteel_armor.png"
     },
     {
       "id": "icon_adamantite_axe",
@@ -2769,7 +2803,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#6a3f9a"
+      "placeholder_color": "#6a3f9a",
+      "file": "vila/icones/icon_adamantite_axe.png"
     },
     {
       "id": "icon_adamantite_pickaxe",
@@ -2781,7 +2816,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#6a3f9a"
+      "placeholder_color": "#6a3f9a",
+      "file": "vila/icones/icon_adamantite_pickaxe.png"
     },
     {
       "id": "icon_adamantite_katana",
@@ -2793,7 +2829,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#6a3f9a"
+      "placeholder_color": "#6a3f9a",
+      "file": "vila/icones/icon_adamantite_katana.png"
     },
     {
       "id": "icon_adamantite_armor",
@@ -2805,7 +2842,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#6a3f9a"
+      "placeholder_color": "#6a3f9a",
+      "file": "vila/icones/icon_adamantite_armor.png"
     },
     {
       "id": "icon_hihiirokane_axe",
@@ -2817,7 +2855,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#f0cf6a"
+      "placeholder_color": "#f0cf6a",
+      "file": "vila/icones/icon_hihiirokane_axe.png"
     },
     {
       "id": "icon_hihiirokane_pickaxe",
@@ -2829,7 +2868,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#f0cf6a"
+      "placeholder_color": "#f0cf6a",
+      "file": "vila/icones/icon_hihiirokane_pickaxe.png"
     },
     {
       "id": "icon_hihiirokane_katana",
@@ -2841,7 +2881,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#f0cf6a"
+      "placeholder_color": "#f0cf6a",
+      "file": "vila/icones/icon_hihiirokane_katana.png"
     },
     {
       "id": "icon_hihiirokane_armor",
@@ -2853,7 +2894,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#f0cf6a"
+      "placeholder_color": "#f0cf6a",
+      "file": "vila/icones/icon_hihiirokane_armor.png"
     }
   ]
 }
