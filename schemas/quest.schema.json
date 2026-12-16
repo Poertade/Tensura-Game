@@ -21,6 +21,7 @@
     "marks_base": { "description": "Marcos de cinza fixos.", "type": "number", "minimum": 0 },
     "marks_per_unit": { "description": "Marcos de cinza por unidade pedida.", "type": "number", "minimum": 0 },
     "reputation": { "description": "Reputacao ganha com a faccao ao concluir.", "type": "number", "minimum": 0 },
+    "min_board_level": { "description": "So aparece em quadros deste nivel ou acima (0 = sempre).", "type": "integer", "minimum": 0 },
     "min_reputation": { "description": "So aparece no quadro com reputacao >= isto.", "type": "number" }
   }
 }

@@ -158,9 +158,10 @@ export class Renderer {
     return v;
   }
 
-  private buildingView(b: GameState["buildings"][number]): View {
-    const def = gameData.buildings[b.buildingId], key = `b${b.uid}`, asset = gameData.assets[def.asset_id];
+  private buildingView(b: GameState["buildings"][number], level: number): View {
+    const def = gameData.buildings[b.buildingId], key = `b${b.uid}`, asset = gameData.assets[def.level_asset_ids?.[level] ?? def.asset_id];
     let v = this.views.get(key);
+    if (v && v.asset !== asset) { v.c.destroy({ children: true }); this.views.delete(key); v = undefined; }
     if (!v) {
       const c = new Container(); const sprite = this.makeSprite(asset);
       c.addChild(sprite ?? this.boxPlaceholder(asset, def.footprint.w, def.footprint.h));
@@ -471,7 +472,7 @@ export class Renderer {
     });
     for (const b of state.buildings) {
       if (!near(b.tx, b.ty)) continue;
-      const def = gameData.buildings[b.buildingId], v = this.buildingView(b); alive.add(`b${b.uid}`);
+      const def = gameData.buildings[b.buildingId], v = this.buildingView(b, state.questBoardLevel); alive.add(`b${b.uid}`);
       const cx = b.tx + def.footprint.w / 2, cy = b.ty + def.footprint.h / 2, sp = toScreen(cx, cy);
       v.c.position.set(sp.x, sp.y); v.c.zIndex = cx + cy + (def.footprint.w + def.footprint.h - 2) / 2;
       if (this.lightByAsset.has(def.asset_id)) lightSrc.push({ x: cx, y: cy, assetId: def.asset_id, uid: 1000 + b.uid });

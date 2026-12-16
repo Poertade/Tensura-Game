@@ -113,5 +113,14 @@
   "quest.hunt_caves.title": "Perigo nas cavernas",
   "quest.hunt_caves.desc": "Derrote {count} × {target} nas cavernas.",
   "quest.build_houses.title": "Obras da vila",
-  "quest.build_houses.desc": "Construa {count} × {target} (conta só o que for construído depois de aceitar)."
+  "quest.build_houses.desc": "Construa {count} × {target} (conta só o que for construído depois de aceitar).",
+  "ui.quest.level.0": "Quadro de madeira",
+  "ui.quest.level.1": "Quadro de pedra",
+  "ui.quest.level": "{name} · {size} missões por dia · até {max} aceitas · recompensa {mult}%",
+  "ui.quest.upgrade_title": "Melhorar para {name}",
+  "ui.quest.upgrade_gain": "{size} missões por dia, até {max} aceitas, recompensa {mult}% e missões mais difíceis (minério, cristal, cavernas).",
+  "ui.quest.upgrade_cost": "Custo: {list}",
+  "ui.quest.upgrade": "Melhorar",
+  "ui.quest.upgrade_max": "Quadro no nível máximo.",
+  "ui.quest.upgraded": "Quadro melhorado: {name}!"
 }

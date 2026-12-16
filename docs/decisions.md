@@ -165,3 +165,9 @@ Formato: data · decisão · motivo. Decisões de design (não triviais) só ent
 - Quadro = construção fixa `quest_board` (estação `quest_board`, `buildable: false` para não aparecer no menu de construção), colocada no carimbo da cidade. F perto abre o painel (aceitar/entregar/desistir); rastreador das aceitas no canto esquerdo.
 - Save: `quests`, `questDay`, `questSeq`, `questsDone` (opcionais; save antigo ganha o quadro do dia). Missões com modelo/alvo desconhecido são descartadas.
 - Arte: o quadro usa **placeholder** (caixa marrom) até o usuário aprovar um esboço (registrado em `tasks/questions.md`).
+
+## 2026-12-16 (quadro de avisos: arte e upgrade madeira → pedra)
+- Arte aprovada pelo usuário ("comece no de madeira e faça upgrade para o de pedra"): opção 1 (madeira) = quadro inicial, opção 2 (pedra e ferro) = quadro melhorado. Em `assets/approved/vila/construcoes/quest_board.png` e `quest_board_stone.png`, registrados em `data/assets.json`.
+- Níveis do quadro em `balance.quests.levels[]` (nome, `board_size`, `max_active`, `reward_mult`, `upgrade_cost`): madeira 4 missões/dia, 3 aceitas, ×1; pedra 6, 5, ×1,25, custo 10 tijolos de pedra + 4 tábuas (do inventário). Modelos com `min_board_level: 1` (minério, cristal, cavernas) só aparecem no quadro de pedra.
+- Upgrade pelo botão "Melhorar" no próprio painel; mantém as missões aceitas e sorteia de novo as vagas livres com as regras do novo nível. O nível (`questBoardLevel`) vai no save; a construção `quest_board` troca de arte por `level_asset_ids` (índice = nível).
+- Mesmo bônus de recompensa vale para missões já sorteadas só a partir do próximo sorteio (marcos são fixados ao sortear).

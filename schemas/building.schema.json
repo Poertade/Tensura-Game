@@ -75,6 +75,11 @@
         }
       }
     },
+    "level_asset_ids": {
+      "description": "Arte por nivel (quadro de avisos: indice = nivel do quadro). Sem isso, usa asset_id.",
+      "type": "array",
+      "items": { "type": "string", "x-ref": "assets" }
+    },
     "buildable": {
       "description": "false = so existe colocada no mapa (ex.: quadro de avisos); nao aparece no menu de construcao.",
       "type": "boolean"

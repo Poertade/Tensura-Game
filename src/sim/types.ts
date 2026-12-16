@@ -30,6 +30,7 @@ export type SimEvent =
   | { type: "reputation"; factionId: string; amount: number; value: number; x?: number; y?: number }
   | { type: "boss_phase"; x: number; y: number; bossId: string; phase: number }
   | { type: "boss_down"; x: number; y: number; bossId: string }
+  | { type: "quest_board_upgraded"; level: number }
   | { type: "quest_done"; questId: string; marks: number }
   | { type: "player_died" };
 
@@ -118,6 +119,6 @@ export interface GameState {
   /** Noite em curso (0 de dia) e, por evento, a ultima noite em que ocorreu (recompensas ao amanhecer). */
   activeNight: number; eventNights: Record<string, number>;
   /** Quadro de avisos: missoes disponiveis (accepted=false) e aceitas; dia do ultimo sorteio e contadores. */
-  quests: Quest[]; questDay: number; questSeq: number; questsDone: number;
+  quests: Quest[]; questBoardLevel: number; questDay: number; questSeq: number; questsDone: number;
   events: SimEvent[];
 }
