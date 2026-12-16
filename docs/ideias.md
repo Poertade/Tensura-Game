@@ -139,3 +139,10 @@
 3. **Direções para inimigos**: espelhar frente/costas conforme o alvo, em vez de sempre de frente.
 4. **Rei Goblin com troca de sprite** ao ficar com pouca vida (manto rasgado, coroa torta).
 5. **Sons e gritos de bando** quando 3+ goblins miram o jogador (só áudio de design, sem copiar).
+
+## Marco: criaturas dos biomas em papel
+1. **Tom por bioma**: paleta mais sombria nas cavernas/pântano para as criaturas não destoarem da luz e da neblina.
+2. **Animação simples por squash**: slime pulsando, sapo inflando o papo, morcego batendo asas (2 quadros espelhados).
+3. **Golem com rachadura que acende** conforme perde vida (troca de sprite ou brilho aditivo).
+4. **Variantes raras** (slime dourado, morcego albino) como cor/tint via dados, sem arte nova.
+5. **Pegadas e rastros** por criatura (poças do slime, ondulações do sapo), só visuais.
