@@ -5,14 +5,17 @@
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { f, mix, mirX, symList, sm, rp, scal, ellD, strand, faceScale, renderParts, wrap, STYLES, LW, LH, PW, PH } from './papel_lib.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT = join(ROOT, 'assets', 'sketches', 'npcs_papel');
-const ST = { ...STYLES[1], ringF: 'ff', outW: 2.3 }; // contorno grosso usa o mesmo deslocamento do preenchimento: sem fresta nem segundo contorno
-const ink = ST.ink, iw = ST.inW;
+let ST = { ...STYLES[1], ringF: 'ff', outW: 2.3 }; // contorno grosso usa o mesmo deslocamento do preenchimento: sem fresta nem segundo contorno
+let ink = ST.ink, iw = ST.inW;
+// permite reaproveitar os construtores em outro gerador (retratos_papel.mjs) com outro estilo/escala
+export const setStyle = (s) => { ST = s; ink = s.ink; iw = s.inW; };
+const MAIN = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 // ---------------------------------------------------------------- KIT
 function kit() {
@@ -28,14 +31,15 @@ function kit() {
   };
   const eye = (cx, cy, o, iris, irisD, sx = 1) => {
     const rx = 2.7 * sx, ry = 3.35, ES = ST.eyeScale ?? 1, id = `ey${++n}`;
+    const lidW = ST.lidW ?? (1.45 * Math.max(iw, 0.9) + 0.3); // p√°lpebra; retratos passam ST.lidW compensado pela escala
     return `<g transform="translate(${cx} ${cy}) scale(${ES}) translate(${-cx} ${-cy})"><clipPath id="${id}"><path d="${ellD(cx, cy + 0.15, rx, ry)}"/></clipPath>` +
       `<path d="${ellD(cx, cy + 0.15, rx, ry)}" fill="#f4efe9"/>` +
       `<g clip-path="url(#${id})"><path d="${ellD(cx + o * 0.15 * sx, cy + 0.5, 2.25 * sx, 3.0)}" fill="${irisD}"/>` +
       `<path d="${ellD(cx + o * 0.15 * sx, cy + 1.7, 1.75 * sx, 1.7)}" fill="${iris}"/>` +
       `<path d="${ellD(cx + o * 0.1 * sx, cy + 0.6, 0.95 * sx, 1.7)}" fill="${ink}"/></g>` +
       `<path d="${ellD(cx - 0.95 * sx, cy - 1.0, 0.95 * sx, 0.95)}" fill="#fff"/><path d="${ellD(cx + 0.9 * sx, cy + 1.8, 0.45 * sx, 0.45)}" fill="#fff" opacity="0.95"/>` +
-      `<path d="M${f(cx - 2.95 * sx)} ${f(cy - 0.4)}Q${f(cx)} ${f(cy - 4.9)} ${f(cx + 2.95 * sx)} ${f(cy - 0.4)}" fill="none" stroke="${ink}" stroke-width="${f(1.45 * Math.max(iw, 0.9) + 0.3)}" stroke-linecap="round"/>` +
-      `<path d="M${f(cx + o * 2.7 * sx)} ${f(cy - 0.6)}l${f(o * 1.25)} -1.2" stroke="${ink}" stroke-width="0.9" stroke-linecap="round"/></g>`;
+      `<path d="M${f(cx - 2.95 * sx)} ${f(cy - 0.4)}Q${f(cx)} ${f(cy - 4.9)} ${f(cx + 2.95 * sx)} ${f(cy - 0.4)}" fill="none" stroke="${ink}" stroke-width="${f(lidW)}" stroke-linecap="round"/>` +
+      `<path d="M${f(cx + o * 2.7 * sx)} ${f(cy - 0.6)}l${f(o * 1.25)} -1.2" stroke="${ink}" stroke-width="${f((0.9 * lidW) / 1.605)}" stroke-linecap="round"/></g>`;
   };
   const brow = (d, col, w = 0.95) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="0.92"/>`;
   const limb = (x0, y0, x1, y1, w0, w1) => {
@@ -296,6 +300,8 @@ const NPCS = [
   ['npc_merchant', 'Odo', odoA], ['npc_merchant_b', 'Odo (b)', odoB],
   ['npc_traveler', 'Mira', miraA], ['npc_traveler_b', 'Mira (b)', miraB],
 ];
+export { selaA, selaB, odoA, odoB, miraA, miraB };
+if (MAIN) {
 mkdirSync(OUT, { recursive: true });
 const { chromium } = require('playwright');
 const browser = await chromium.launch();
@@ -340,3 +346,4 @@ writeFileSync(join(OUT, 'README.md'), `# NPCs da vila em recorte de papel (esbo√
 `);
 await browser.close();
 console.log('ok');
+}

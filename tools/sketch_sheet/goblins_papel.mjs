@@ -6,7 +6,7 @@
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { f, mix, mirX, symList, sm, rp, scal, ellD, strand, renderParts, filters, STYLES } from './papel_lib.mjs';
 
 const require = createRequire(import.meta.url);
@@ -15,7 +15,10 @@ const OUT = join(ROOT, 'assets', 'sketches', 'goblins_papel');
 const ink = STYLES[1].ink;
 
 // estilo por escala: a espessura final em pixels e a mesma nos 4 sprites
+export const cfg = { S: null }; // retratos_papel.mjs forca a escala para manter a espessura final em pixels
+const MAIN = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 const style = (S) => {
+  if (cfg.S) S = cfg.S;
   const b = STYLES[1];
   return { ...b, ringF: 'ff', outW: 1.85 / S, inW: 0.72 / S, dx: b.dx / S, dy: b.dy / S, fo: { ...b.fo, freq: b.fo.freq * S, scale: (b.fo.scale / S) * 0.8 }, ff: { ...b.ff, freq: b.ff.freq * S, scale: (b.ff.scale / S) * 0.8 } };
 };
@@ -223,6 +226,8 @@ function limb2(K, x0, y0, x1, y1, w) { return K.limb(x0, y0, x1, y1, w, w); }
 
 // ---------------------------------------------------------------- SAIDA
 const MONS = [['goblin_scout', 'Batedor', scout], ['hobgoblin', 'Hobgoblin', hobgoblin], ['goblin_elder', 'Ancião', elder], ['goblin_king', 'Rei Goblin', king]];
+export { scout, hobgoblin, elder, king };
+if (MAIN) {
 mkdirSync(OUT, { recursive: true });
 const { chromium } = require('playwright');
 const browser = await chromium.launch();
@@ -272,3 +277,4 @@ writeFileSync(join(OUT, 'README.md'), `# Goblins em recorte de papel (esboço, n
 `);
 await browser.close();
 console.log('ok');
+}
