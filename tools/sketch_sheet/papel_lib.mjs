@@ -1,7 +1,7 @@
 // Biblioteca do estilo recorte de papel (copiada de personagem_papel.mjs, que continua autonomo): utilidades de curvas, estilo 1 e render em 2 passes.
 // ---------------------------------------------------------------- UTIL
 const f = (n) => +n.toFixed(2);
-const hex2 = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const hex2 = (h) => { if (h.length === 4) h = '#' + [...h.slice(1)].map((c) => c + c).join(''); return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); };
 const toHex = (a) => '#' + a.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
 const mix = (a, b, t) => { const A = hex2(a), B = hex2(b); return toHex(A.map((v, i) => v + (B[i] - v) * t)); };
 const mirX = (pts) => pts.map(([x, y, c]) => [64 - x, y, c]);
