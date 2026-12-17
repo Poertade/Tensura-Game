@@ -36,7 +36,7 @@ export class DialogueUi {
     const pid = npc.variants?.[this.variant]?.portrait_asset_id ?? npc.portrait_asset_id;
     const asset = pid ? gameData.assets[pid] : undefined;
     const url = asset?.file ? urlOf(asset.file) : undefined;
-    if (url) { const img = el("img", "width:72px;height:72px;image-rendering:pixelated;border-radius:8px", head) as HTMLImageElement; img.src = url; }
+    if (url) { const img = el("img", "width:72px;height:72px;flex:none;box-sizing:border-box;border-radius:8px;background:#1d3626;border:2px solid #4a3a28;object-fit:cover;object-position:top", head) as HTMLImageElement; img.src = url; }
     else el("div", `width:72px;height:72px;flex:none;border-radius:8px;background:${asset?.placeholder_color ?? "#555"}`, head);
     const body = el("div", "flex:1", head);
     el("div", "font-weight:700;font-size:16px;margin-bottom:6px", body).textContent = t(npc.name_key);
