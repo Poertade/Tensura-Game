@@ -906,7 +906,8 @@
         "x": 0.5,
         "y": 0.5
       },
-      "placeholder_color": "#6aa84f"
+      "placeholder_color": "#6aa84f",
+      "file": "npcs/portrait_goblin_elder.png"
     },
     {
       "id": "npc_traveler_b",
