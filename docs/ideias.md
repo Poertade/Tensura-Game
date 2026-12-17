@@ -146,3 +146,10 @@
 3. **Golem com rachadura que acende** conforme perde vida (troca de sprite ou brilho aditivo).
 4. **Variantes raras** (slime dourado, morcego albino) como cor/tint via dados, sem arte nova.
 5. **Pegadas e rastros** por criatura (poças do slime, ondulações do sapo), só visuais.
+
+## Marco: chefes em papel (fim da redesenho dos seres)
+1. **Retratos de diálogo** em papel para Sela, Odo, Mira e o ancião goblin, com 2–3 expressões.
+2. **Rig por peças** só para chefes: braço/arma levantando no telégrafo de ataque, respiração parada.
+3. **Fases visuais dos chefes**: rachaduras, coroa torta ou brilho conforme a vida cai (troca de sprite por faixa de PV).
+4. **Efeito de contorno por filtro** e cel-shading por rampa, agora que todos os seres seguem o mesmo estilo.
+5. **Sombra e escala de bosses** tunáveis em dados (`style.json`), para chefes grandes não parecerem flutuar.
