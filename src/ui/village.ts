@@ -104,8 +104,10 @@ export class VillageUi {
     const status = Object.values(gameData.recipes).map((r) => craftStatus(s, gameData, r.id)).join();
     this.sync(this.craftP, JSON.stringify([s.inventory, status]), () => {
       el("div", "font-weight:700;font-size:16px;margin-bottom:8px", this.craftP).textContent = t("ui.craft.title");
-      for (const r of Object.values(gameData.recipes)) {
-        const st = craftStatus(s, gameData, r.id);
+      // o que da para criar agora vem primeiro, depois falta material, depois falta estacao (ordem dos dados preservada dentro de cada grupo)
+      const RANK = { ok: 0, no_items: 1, no_station: 2 } as const;
+      const sorted = Object.values(gameData.recipes).map((r, i) => ({ r, i, st: craftStatus(s, gameData, r.id) })).sort((a, b) => RANK[a.st] - RANK[b.st] || a.i - b.i);
+      for (const { r, st } of sorted) {
         const row = el("div", "border-top:1px solid #3a3050;padding:6px 0", this.craftP);
         const head = el("div", "display:flex;justify-content:space-between;gap:8px", row);
         const lab = el("span", "display:flex;align-items:center;gap:6px", head);

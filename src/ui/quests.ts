@@ -6,7 +6,7 @@ import { BTN_CSS, PANEL_CSS, el, hud, itemIcon, setEnabled } from "./dom.ts";
 /** Quadro de avisos: F perto do quadro abre; aceitar, entregar e desistir. O rastreador no canto mostra as missoes aceitas. */
 export class QuestUi {
   private panel = el("div", `${PANEL_CSS};right:16px;top:222px;width:400px;max-height:62%;overflow:auto;display:none`, hud());
-  private prompt = el("div", "left:50%;bottom:130px;transform:translateX(-50%);padding:5px 12px;background:#17121fdd;border:1px solid #6b5a8a;border-radius:8px;font-size:14px;display:none", hud());
+  private prompt = el("div", "left:50%;bottom:130px;transform:translateX(-50%);padding:5px 12px;background:#17121fdd;border:1px solid #6b5a8a;border-radius:8px;font-size:14px;display:none;z-index:1", hud());
   private tracker = el("div", "left:16px;top:244px;max-width:260px;padding:6px 10px;background:#17121fb0;border:1px solid #3a3050;border-radius:8px;font-size:12px;display:none;pointer-events:none", hud());
   private key = "";
   private trackKey = "";

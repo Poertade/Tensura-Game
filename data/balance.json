@@ -2,6 +2,7 @@
   "resistance_base": 0.5,
   "resistance_min": -3,
   "resistance_max": 10,
+  "player_resistance_max": 6,
   "units_per_tile": 32,
   "player_respawn_seconds": 2,
   "start_map": "overworld",

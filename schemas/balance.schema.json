@@ -44,6 +44,11 @@
       "type": "integer",
       "minimum": 0
     },
+    "player_resistance_max": {
+      "description": "Teto de pontos de resistencia do JOGADOR (equipamento + passivas); omitido = resistance_max. Evita imunidade por equipamento.",
+      "type": "integer",
+      "minimum": 0
+    },
     "units_per_tile": {
       "description": "Velocidades nos dados sao em unidades/s; 1 tile = units_per_tile unidades.",
       "type": "number",

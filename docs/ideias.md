@@ -153,3 +153,10 @@
 3. **Fases visuais dos chefes**: rachaduras, coroa torta ou brilho conforme a vida cai (troca de sprite por faixa de PV).
 4. **Efeito de contorno por filtro** e cel-shading por rampa, agora que todos os seres seguem o mesmo estilo.
 5. **Sombra e escala de bosses** tunáveis em dados (`style.json`), para chefes grandes não parecerem flutuar.
+
+## Marco: polimento
+1. **Fim de jogo mais difícil**: com teto de resistência 6 o hihiirokane ainda dá ~18 mil PV efetivos; chefes pós-Golem (ou modo "provação") para o topo da escada não ficar trivial.
+2. **Mobs comuns escalam com a região** (nível/HP por distância do centro ou por EP total), já que hoje caem sem equipamento.
+3. **Modo de balanceamento ao vivo**: tela de debug (`?debug=1`) com DPS recebido/causado e EP/min, para ajustar jogando.
+4. **Criação com "o que falta"**: mostrar na linha da receita quais materiais estão faltando e quantos.
+5. **Mapa**: rótulos de região sem duplicatas (hoje a mesma região aparece escrita duas vezes em pedaços separados).

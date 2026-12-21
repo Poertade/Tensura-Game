@@ -1,3 +1,4 @@
+import { hurtPlayer } from "../src/sim/combat.ts";
 import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -34,6 +35,14 @@ describe("numeros", () => {
     expect(resistanceMultiplier(2, 1, data.balance)).toBe(0.5); // penetracao
     expect(resistanceMultiplier(-1, 0, data.balance)).toBe(2); // fraqueza
     expect(resistanceMultiplier(99, 0, data.balance)).toBe(Math.pow(0.5, data.balance.resistance_max)); // teto
+  });
+  it("jogador tem teto proprio de resistencia (sem imunidade por equipamento)", () => {
+    const cap = data.balance.player_resistance_max!;
+    expect(cap).toBeLessThan(data.balance.resistance_max);
+    const st = createState(data, "human");
+    st.player.hp = st.player.maxHp = 1e6;
+    hurtPlayer(st, data, 1000, "physical", 99);
+    expect(1e6 - st.player.hp).toBeCloseTo(1000 * Math.pow(data.balance.resistance_base, cap), 6);
   });
   it("curvas e formatacao", () => {
     expect(curveAt({ kind: "exponential", base: 10, growth: 2 }, 3).toNumber()).toBe(80);

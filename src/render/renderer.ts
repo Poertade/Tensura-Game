@@ -15,7 +15,8 @@ import { TILE_H, TILE_W, toScreen, toWorld } from "./iso.ts";
 import { characterLayers } from "./character.ts";
 import { urlOf } from "./assetUrls.ts";
 
-/** Efeito de papel ativo? (data/style.json, desligavel com ?paper=0 na URL). */
+/** Efeito de papel ativo? (data/style.json, desligavel com ?paper=0 na URL; ?light=0 desliga luz e neblina). */
+const LIGHT_ON = new URLSearchParams(location.search).get("light") !== "0";
 const paperOn = (): boolean => gameData.style.paper.enabled && new URLSearchParams(location.search).get("paper") !== "0";
 
 /** Textura de papel ladrilhavel: tom de fundo + granulado + fibras curtas (multiplicada sobre o mundo). */
@@ -537,7 +538,9 @@ export class Renderer {
       v.c.position.set(sp.x, sp.y); v.c.zIndex = cx + cy + (def.footprint.w + def.footprint.h - 2) / 2;
       if (this.lightByAsset.has(def.asset_id)) lightSrc.push({ x: cx, y: cy, assetId: def.asset_id, uid: 1000 + b.uid });
     }
-    this.updateLighting(state, map, dt, lightSrc);
+    const lit = LIGHT_ON;
+    this.lighting.fog.visible = this.lighting.overlay.visible = lit; // ?light=0 desliga luz e neblina (diagnostico de desempenho)
+    if (lit) this.updateLighting(state, map, dt, lightSrc);
     this.applyBoil(state.time);
     if (this.grain) { this.grain.width = this.app.screen.width; this.grain.height = this.app.screen.height; this.grain.tilePosition.set(this.world.x, this.world.y); }
     for (const [key, v] of this.views) if (!alive.has(key)) { v.c.destroy({ children: true }); this.views.delete(key); }
