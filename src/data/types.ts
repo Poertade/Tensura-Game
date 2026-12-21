@@ -6,7 +6,7 @@ export interface Attack {
   damage: number; type: string; range: number; arc_degrees: number; windup: number; cooldown: number;
 }
 export interface Balance {
-  resistance_base: number; resistance_min: number; resistance_max: number; units_per_tile: number;
+  resistance_base: number; resistance_min: number; resistance_max: number; player_resistance_max?: number; units_per_tile: number;
   ep: { kill_rate: number; reduction_step: number; max_reduction: number };
   hotbar_slots: number; default_race: string;
   naming: { cost_multiplier: Record<NamingKind, number>; permanent_loss_chance: Record<NamingKind, number>; permanent_loss_fraction: number; default_hp_threshold: number };

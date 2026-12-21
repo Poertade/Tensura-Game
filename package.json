@@ -10,6 +10,7 @@
     "build": "vite build",
     "validate:data": "tsx tools/validate_data/cli.ts",
     "agent-msg": "tsx tools/agent_msg/cli.ts",
+    "balance": "tsx tools/balance_sim/report.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "npm run validate:data && npm run typecheck && npm run test && npm run build"
