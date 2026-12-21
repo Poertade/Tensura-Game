@@ -10,7 +10,7 @@ import { BTN_CSS, PANEL_CSS, el, hud, setEnabled } from "./dom.ts";
 /** Painel de subordinados (P), selecao, ordens estilo RTS e a dica de interacao (F). */
 export class FollowersUi {
   private panel = el("div", `${PANEL_CSS};left:16px;top:260px;width:320px;max-height:55%;overflow:auto;display:none`, hud());
-  private prompt = el("div", "left:50%;bottom:130px;transform:translateX(-50%);padding:5px 12px;background:#17121fdd;border:1px solid #6b5a8a;border-radius:8px;font-size:14px;display:none", hud());
+  private prompt = el("div", "left:50%;bottom:130px;transform:translateX(-50%);padding:5px 12px;background:#17121fdd;border:1px solid #6b5a8a;border-radius:8px;font-size:14px;display:none;z-index:1", hud());
   private toastEl = el("div", "left:50%;top:70px;transform:translateX(-50%);padding:5px 14px;background:#17121fee;border:1px solid #9be7ff;border-radius:8px;display:none", hud());
   private toastTimer = 0;
   private key = "";

@@ -6,7 +6,7 @@ import { BTN_CSS, PANEL_CSS, el, hud } from "./dom.ts";
 /** Deposito da vila: F perto de um bau abre; mover itens entre o inventario e o bau. */
 export class StorageUi {
   private panel = el("div", `${PANEL_CSS};right:16px;top:210px;width:360px;max-height:60%;overflow:auto;display:none`, hud());
-  private prompt = el("div", "left:50%;bottom:130px;transform:translateX(-50%);padding:5px 12px;background:#17121fdd;border:1px solid #6b5a8a;border-radius:8px;font-size:14px;display:none", hud());
+  private prompt = el("div", "left:50%;bottom:130px;transform:translateX(-50%);padding:5px 12px;background:#17121fdd;border:1px solid #6b5a8a;border-radius:8px;font-size:14px;display:none;z-index:1", hud());
   private key = "";
   isOpen = false;
 

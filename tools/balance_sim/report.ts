@@ -102,9 +102,9 @@ table(["conjunto", ...BASES.map((b) => `PV efetivo (base ${b})`)], GEARS.map((g)
 // ---------- 3. economia de EP ----------
 p("## 3. Economia de EP");
 p();
-const up = data.upgrades.find((u) => u.id === "hp")!;
-const levelsFor = (ep: number) => Math.floor(Math.log(1 + (ep * (up.cost.growth - 1)) / up.cost.base) / Math.log(up.cost.growth));
-p(`Melhoria de PV/MP: custo ${up.cost.base}·${up.cost.growth}^nível. EP total X compra ≈ \`ln(1+X·${(up.cost.growth - 1).toFixed(2)}/${up.cost.base})/ln(${up.cost.growth})\` níveis em **cada** atributo.`);
+const up = data.upgrades.find((u) => u.id === "hp")!.cost as { kind: "exponential"; base: number; growth: number };
+const levelsFor = (ep: number) => Math.floor(Math.log(1 + (ep * (up.growth - 1)) / up.base) / Math.log(up.growth));
+p(`Melhoria de PV/MP: custo ${up.base}·${up.growth}^nível. EP total X compra ≈ \`ln(1+X·${(up.growth - 1).toFixed(2)}/${up.base})/ln(${up.growth})\` níveis em **cada** atributo.`);
 p();
 table(["inimigo", "EP base", "EP/abate (epTotal 0)", "(100)", "(1000)", "(10000)", "abates p/ 500 EP (de 0)"], enemies.map((e) => {
   const g = (t: number) => epGain(data, new Decimal(t), e.ep_value).toNumber();
