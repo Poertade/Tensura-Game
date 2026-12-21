@@ -17,5 +17,5 @@ Jogo incremental + RPG de ação + city builder baseado em *Tensei Shitara Slime
 - `docs/design/prompt-original.md` — especificação original completa
 - `docs/decisions.md` — decisões técnicas · `docs/ideias.md` — ideias propostas
 - `docs/research/` — resumos da wiki/referências · `docs/design/` — design adaptado
-- `tasks/` — caixas de entrada (`pesquisador`, `programador`, `artista`) e `questions.md`
+- `tasks/` — caixas de entrada (`pesquisador-git`, `pesquisador-externo`, `juiz`, `programador`, `artista`) e `questions.md`
 - `.claude/agents/` — papéis dos subagentes
