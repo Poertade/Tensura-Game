@@ -1,0 +1,125 @@
+{
+  "id": "ash_colossus",
+  "name_key": "enemy.ash_colossus.name",
+  "asset_id": "ash_colossus",
+  "tags": [
+    "boss"
+  ],
+  "stats": {
+    "hp": 6000,
+    "speed": 60,
+    "aggro_radius": 10,
+    "radius": 0.7
+  },
+  "attacks": [
+    {
+      "id": "cinder_crush",
+      "damage": 55,
+      "type": "physical",
+      "range": 3.4,
+      "windup": 0.9,
+      "cooldown": 2.4,
+      "shape": "cone",
+      "radius": 3.4,
+      "arc_degrees": 120
+    },
+    {
+      "id": "cinder_wave",
+      "damage": 48,
+      "type": "physical",
+      "range": 5.0,
+      "windup": 1.3,
+      "cooldown": 7.0,
+      "shape": "circle",
+      "radius": 5.0
+    },
+    {
+      "id": "ember_rain",
+      "damage": 40,
+      "type": "physical",
+      "range": 12,
+      "windup": 1.0,
+      "cooldown": 3.5,
+      "shape": "ground",
+      "radius": 2.2
+    }
+  ],
+  "resistance_points": {
+    "physical": 2,
+    "fire": 3
+  },
+  "ep_value": 90000,
+  "boss": {
+    "leash": 36,
+    "regen_fraction": 0.1,
+    "phases": [
+      {
+        "hp_below": 1,
+        "attack_ids": [
+          "cinder_crush",
+          "ember_rain"
+        ]
+      },
+      {
+        "hp_below": 0.66,
+        "attack_ids": [
+          "cinder_crush",
+          "cinder_wave",
+          "ember_rain"
+        ],
+        "speed_mult": 1.0,
+        "announce_key": "boss.ash_colossus.phase2",
+        "summon": {
+          "enemy_id": "stone_golem",
+          "count": 2,
+          "interval_seconds": 25,
+          "max_alive": 4
+        }
+      },
+      {
+        "hp_below": 0.33,
+        "attack_ids": [
+          "cinder_crush",
+          "cinder_wave",
+          "ember_rain"
+        ],
+        "speed_mult": 1.3,
+        "announce_key": "boss.ash_colossus.phase3",
+        "summon": {
+          "enemy_id": "stone_golem",
+          "count": 3,
+          "interval_seconds": 18,
+          "max_alive": 6
+        }
+      }
+    ],
+    "rewards": {
+      "items": [
+        {
+          "item_id": "colossus_heart",
+          "min": 1,
+          "max": 1
+        },
+        {
+          "item_id": "awakened_shard",
+          "min": 4,
+          "max": 5
+        }
+      ],
+      "reputation": [
+        {
+          "faction_id": "cinzalto",
+          "amount": 15
+        },
+        {
+          "faction_id": "travelers",
+          "amount": 10
+        },
+        {
+          "faction_id": "goblins",
+          "amount": 5
+        }
+      ]
+    }
+  }
+}

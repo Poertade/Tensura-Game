@@ -98,7 +98,7 @@ export class MapUi {
     const known = (x: number, y: number) => isExplored(s, this.map, this.cell, x, y);
     const rr = radius === null ? 1.6 : 1.2 / Math.max(1, k / 3.5);
     for (const b of s.buildings) if (known(b.tx, b.ty)) { ctx.fillStyle = b.fixed ? "#c9a24a" : "#b8845a"; ctx.fillRect(b.tx, b.ty, rr * 1.6, rr * 1.6); }
-    for (const l of this.map.lairs ?? []) if (known(l.x, l.y)) { dot(l.x, l.y, rr * 1.5, "#e0413a"); dot(l.x, l.y, rr * 0.7, "#1a0a0a"); }
+    for (const l of this.map.lairs ?? []) if (known(l.x, l.y) && (l.requires_defeated ?? []).every((d) => s.bossesKilled.includes(d))) { dot(l.x, l.y, rr * 1.5, "#e0413a"); dot(l.x, l.y, rr * 0.7, "#1a0a0a"); }
     for (const n of s.npcs) if (known(n.x, n.y)) dot(n.x, n.y, rr, "#ffd45a");
     for (const f of s.followers) dot(f.x, f.y, rr, "#6fe3ff");
     ctx.translate(p.x, p.y); ctx.rotate(-Math.PI / 4); ctx.fillStyle = "#fff";

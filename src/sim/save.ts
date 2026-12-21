@@ -17,7 +17,7 @@ export interface SaveData {
   ep: string; epTotal: string; levels: Record<string, number>;
   learned: string[]; hotbar: (string | null)[]; cooldowns: Record<string, number>;
   inventory: Record<string, number>; toolWear: Record<string, number>; equipment?: Partial<Record<EquipSlot, string | null>>; storage?: Record<string, number>; eventTimers?: Record<string, number>; reputation?: Record<string, number>; activeNight?: number; eventNights?: Record<string, number>;
-  quests?: Quest[]; questBoardLevel?: number; questDay?: number; questSeq?: number; questsDone?: number;
+  quests?: Quest[]; questBoardLevel?: number; questDay?: number; questSeq?: number; questsDone?: number; bossesKilled?: string[];
   buildings: { uid: number; buildingId: string; tx: number; ty: number }[];
   npcs: Npc[]; followers: Follower[]; permLoss: { mp: number; ap: number };
   /** Nevoa do mapa como texto de "0"/"1". */
@@ -32,7 +32,7 @@ export function serializeState(s: GameState): SaveData {
     ep: s.ep.toString(), epTotal: s.epTotal.toString(), levels: { ...s.levels },
     learned: [...s.learned], hotbar: [...s.hotbar], cooldowns: { ...s.cooldowns },
     inventory: { ...s.inventory }, toolWear: { ...s.toolWear }, equipment: { ...s.equipment }, storage: { ...s.storage }, eventTimers: { ...s.eventTimers }, reputation: { ...s.reputation }, activeNight: s.activeNight, eventNights: { ...s.eventNights },
-    quests: s.quests.map((q) => ({ ...q })), questBoardLevel: s.questBoardLevel, questDay: s.questDay, questSeq: s.questSeq, questsDone: s.questsDone,
+    quests: s.quests.map((q) => ({ ...q })), questBoardLevel: s.questBoardLevel, questDay: s.questDay, questSeq: s.questSeq, questsDone: s.questsDone, bossesKilled: [...s.bossesKilled],
     buildings: s.buildings.filter((b) => !b.fixed).map((b) => ({ uid: b.uid, buildingId: b.buildingId, tx: b.tx, ty: b.ty })),
     npcs: s.npcs.map((n) => ({ ...n })), followers: s.followers.map((f) => ({ ...f })), permLoss: { ...s.permLoss },
     explored: Array.from(s.explored, (v) => (v ? "1" : "0")).join(""),
@@ -77,6 +77,7 @@ export function deserializeState(data: GameData, raw: unknown): GameState {
     s.questDay = Math.floor(num(sv.questDay, s.questDay)); s.questSeq = Math.max(1, Math.floor(num(sv.questSeq, 1)), ...s.quests.map((q) => q.uid + 1));
   }
   s.questsDone = Math.max(0, Math.floor(num(sv.questsDone, 0)));
+  s.bossesKilled = Array.isArray(sv.bossesKilled) ? sv.bossesKilled.filter((x): x is string => typeof x === "string" && !!data.enemies[x]) : [];
   s.permLoss = { mp: Math.max(0, num(sv.permLoss?.mp, 0)), ap: Math.max(0, num(sv.permLoss?.ap, 0)) };
 
   for (const b of sv.buildings ?? []) {

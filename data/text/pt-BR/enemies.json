@@ -15,5 +15,12 @@
   "boss.bog_queen.phase2": "A Rainha do Brejo chama os lodos do pântano!",
   "boss.bog_queen.phase3": "A Rainha do Brejo incha, furiosa!",
   "boss.ancient_golem.phase2": "As runas do Golem brilham e morcegos acordam!",
-  "boss.ancient_golem.phase3": "O Golem Ancestral desperta por completo!"
+  "boss.ancient_golem.phase3": "O Golem Ancestral desperta por completo!",
+  "enemy.goblin_king_awakened.name": "Rei Goblin Desperto",
+  "enemy.plateau_ogre_awakened.name": "Ogro do Planalto Desperto",
+  "enemy.bog_queen_awakened.name": "Rainha do Brejo Desperto",
+  "enemy.ancient_golem_awakened.name": "Golem Ancestral Desperto",
+  "enemy.ash_colossus.name": "Colosso de Cinzas",
+  "boss.ash_colossus.phase2": "O Colosso de Cinzas racha e chama golens das brasas!",
+  "boss.ash_colossus.phase3": "O Colosso de Cinzas arde por inteiro!"
 }

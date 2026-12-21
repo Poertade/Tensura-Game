@@ -45,7 +45,7 @@ describe("skills dos chefes", () => {
     expect(withItems).toHaveLength(8);
     for (const sk of withItems) for (const it of sk.requires!.items!) expect(drops.has(it.item_id), `${sk.id} -> ${it.item_id}`).toBe(true);
     // cada chefe ensina uma ativa e uma passiva
-    for (const boss of Object.values(data.enemies).filter((d) => d.boss)) {
+    for (const boss of Object.values(data.enemies).filter((d) => d.boss && !d.id.endsWith("_awakened") && d.id !== "ash_colossus")) { // Despertos e Colosso nao ensinam skills
       const mine = withItems.filter((s) => s.requires!.items!.some((i) => i.item_id === `${boss.id}_essence`));
       expect(mine.map((s) => s.activation).sort(), boss.id).toEqual(["active", "passive"]);
     }

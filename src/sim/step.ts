@@ -134,7 +134,11 @@ function spawnEnemies(state: GameState, data: GameData): void {
 
 function spawnOne(state: GameState, data: GameData, index: number): void {
   const s = currentMap(data).spawns[index];
-  const def = data.enemies[s.enemy_id];
+  const killed = (ids: string[]) => ids.every((d) => state.bossesKilled.includes(d));
+  if (s.requires_defeated && !killed(s.requires_defeated)) { state.respawn[index] = 5; return; } // covi ainda fechado: tenta de novo em 5 s
+  let id = s.enemy_id;
+  for (const v of s.variants ?? []) if (killed(v.requires_defeated)) id = v.enemy_id;
+  const def = data.enemies[id];
   state.enemies.push({
     uid: state.nextUid++, defId: def.id, spawnIndex: index, x: s.x, y: s.y, hp: def.stats.hp,
     state: "idle", timer: 0, cooldown: 0, facing: 0, target: 0,
@@ -159,7 +163,7 @@ export function createState(
     enemies: [], respawn: [], ep: new Decimal(0), epTotal: new Decimal(0), levels, events: [],
     learned: [], hotbar: Array(data.balance.hotbar_slots).fill(null), cooldowns: {}, warnings: [],
     inventory: {}, toolWear: {}, equipment: emptyEquipment(), nodes: [], buildings: [], blocked: new Set(),
-    npcs: [], followers: [], permLoss: { mp: 0, ap: 0 }, explored: newExplored(map, data.balance.world.map_cell), storage: {}, eventTimers: {}, reputation: initialReputation(data), activeNight: 0, eventNights: {}, quests: [], questBoardLevel: 0, questDay: 0, questSeq: 1, questsDone: 0,
+    npcs: [], followers: [], permLoss: { mp: 0, ap: 0 }, explored: newExplored(map, data.balance.world.map_cell), storage: {}, eventTimers: {}, reputation: initialReputation(data), activeNight: 0, eventNights: {}, quests: [], questBoardLevel: 0, questDay: 0, questSeq: 1, questsDone: 0, bossesKilled: [],
   };
   spawnEnemies(state, data);
   for (const b of map.buildings ?? []) state.buildings.push({ uid: state.nextUid++, buildingId: b.building_id, tx: b.tx, ty: b.ty, fixed: true });

@@ -126,5 +126,9 @@
   "item.goblin_king_essence.name": "Essência do Rei Goblin",
   "item.plateau_ogre_essence.name": "Essência do Ogro do Planalto",
   "item.bog_queen_essence.name": "Essência da Rainha do Brejo",
-  "item.ancient_golem_essence.name": "Essência do Golem Ancestral"
+  "item.ancient_golem_essence.name": "Essência do Golem Ancestral",
+  "item.awakened_shard.name": "Estilhaço do Despertar",
+  "item.colossus_heart.name": "Coração do Colosso",
+  "item.ashen_katana.name": "Katana das Cinzas",
+  "item.ashen_armor.name": "Armadura das Cinzas"
 }

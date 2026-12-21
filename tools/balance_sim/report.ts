@@ -32,6 +32,7 @@ const GEARS: Gear[] = [
   { name: "puro magisteel", weapon: "pure_magisteel_katana", armor: "pure_magisteel_armor" },
   { name: "adamantita", weapon: "adamantite_katana", armor: "adamantite_armor" },
   { name: "hihiirokane", weapon: "hihiirokane_katana", armor: "hihiirokane_armor", amulet: "ogre_horn_charm" },
+  { name: "cinzas", weapon: "ashen_katana", armor: "ashen_armor", amulet: "ogre_horn_charm" },
 ];
 const eq = (id?: string) => (id ? data.items[id]?.equipment : undefined);
 function gearStats(g: Gear) {
@@ -64,7 +65,7 @@ p("## 2. Confrontos: tempo para matar vs. tempo para morrer (s)");
 p("Razão = sobrevivência ÷ tempo de abate; <1 = perde, 1–3 = luta apertada, >10 = trivial.");
 p();
 const enemies = Object.values(data.enemies).filter((e) => e.attacks?.length).sort((a, b) => a.stats.hp - b.stats.hp);
-const gearIdx = [0, 2, 4, 6, 7, 8];
+const gearIdx = [0, 2, 4, 6, 7, 8, 9];
 table(["inimigo", "PV", "DPS", ...gearIdx.map((i) => GEARS[i].name)], enemies.map((e) => {
   const cells = gearIdx.map((i) => {
     const s = gearStats(GEARS[i]);
@@ -81,7 +82,7 @@ p();
 p("## 2b. Chefes no equipamento esperado, por base de resistência do jogador");
 p("Equipamento esperado = o que o jogador consegue fabricar ao chegar ao chefe (mithril exige a pérola da Rainha; orichalcum/puro exigem o núcleo do Golem). Alvo de design: razão ≈ 1,5–3 (difícil, mas vence com esquiva e skills).");
 p();
-const EXPECT: Record<string, number> = { goblin_king: 2, plateau_ogre: 3, bog_queen: 3, ancient_golem: 4 };
+const EXPECT: Record<string, number> = { goblin_king: 2, plateau_ogre: 3, bog_queen: 3, ancient_golem: 4, goblin_king_awakened: 7, plateau_ogre_awakened: 7, bog_queen_awakened: 7, ancient_golem_awakened: 7, ash_colossus: 8 };
 const BASES = [B.resistance_base, 0.7, 0.8, 0.85];
 const bosses = enemies.filter((e) => e.boss);
 table(["chefe", "equip. esperado", ...BASES.map((b) => `base ${b}`)], bosses.map((e) => {

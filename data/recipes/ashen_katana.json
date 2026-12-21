@@ -1,0 +1,22 @@
+{
+  "id": "ashen_katana",
+  "station": "forge",
+  "inputs": [
+    {
+      "item_id": "hihiirokane_katana",
+      "count": 1
+    },
+    {
+      "item_id": "awakened_shard",
+      "count": 6
+    },
+    {
+      "item_id": "colossus_heart",
+      "count": 1
+    }
+  ],
+  "output": {
+    "item_id": "ashen_katana",
+    "count": 1
+  }
+}
