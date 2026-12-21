@@ -1,0 +1,112 @@
+{
+  "id": "bog_queen_awakened",
+  "name_key": "enemy.bog_queen_awakened.name",
+  "asset_id": "bog_queen",
+  "tags": [
+    "boss"
+  ],
+  "stats": {
+    "hp": 4550,
+    "speed": 75,
+    "aggro_radius": 9,
+    "radius": 0.55
+  },
+  "attacks": [
+    {
+      "id": "tongue_lash",
+      "damage": 54,
+      "type": "physical",
+      "range": 4.5,
+      "windup": 0.7,
+      "cooldown": 3.0,
+      "shape": "cone",
+      "radius": 4.5,
+      "arc_degrees": 40
+    },
+    {
+      "id": "belly_flop",
+      "damage": 66,
+      "type": "physical",
+      "range": 3.4,
+      "windup": 1.1,
+      "cooldown": 7.0,
+      "shape": "circle",
+      "radius": 3.4
+    },
+    {
+      "id": "acid_spit",
+      "damage": 42,
+      "type": "physical",
+      "range": 10,
+      "windup": 1.0,
+      "cooldown": 4.0,
+      "shape": "ground",
+      "radius": 2.2
+    }
+  ],
+  "resistance_points": {
+    "physical": 1
+  },
+  "ep_value": 36000,
+  "boss": {
+    "leash": 28,
+    "regen_fraction": 0.1,
+    "phases": [
+      {
+        "hp_below": 1,
+        "attack_ids": [
+          "tongue_lash",
+          "acid_spit"
+        ]
+      },
+      {
+        "hp_below": 0.6,
+        "attack_ids": [
+          "tongue_lash",
+          "belly_flop",
+          "acid_spit"
+        ],
+        "speed_mult": 1.0,
+        "announce_key": "boss.bog_queen.phase2",
+        "summon": {
+          "enemy_id": "bog_slime",
+          "count": 2,
+          "interval_seconds": 20,
+          "max_alive": 4
+        }
+      },
+      {
+        "hp_below": 0.3,
+        "attack_ids": [
+          "tongue_lash",
+          "belly_flop",
+          "acid_spit"
+        ],
+        "speed_mult": 1.3,
+        "announce_key": "boss.bog_queen.phase3",
+        "summon": {
+          "enemy_id": "bog_slime",
+          "count": 3,
+          "interval_seconds": 14,
+          "max_alive": 6
+        }
+      }
+    ],
+    "rewards": {
+      "items": [
+        {
+          "item_id": "awakened_shard",
+          "min": 2,
+          "max": 3
+        }
+      ],
+      "reputation": [
+        {
+          "faction_id": "travelers",
+          "amount": 20
+        }
+      ]
+    }
+  },
+  "scale": 1.15
+}

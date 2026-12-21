@@ -1,0 +1,6 @@
+{
+  "id": "awakened_shard",
+  "name_key": "item.awakened_shard.name",
+  "kind": "material",
+  "icon_asset_id": "icon_awakened_shard"
+}

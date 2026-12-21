@@ -442,6 +442,39 @@
           "respawn_seconds": {
             "type": "number",
             "exclusiveMinimum": 0
+          },
+          "requires_defeated": {
+            "description": "O chefe so nasce depois que todos estes inimigos (chefes) ja foram derrotados.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "x-ref": "enemies"
+            }
+          },
+          "variants": {
+            "description": "Versoes do chefe usadas no (re)nascimento quando os requisitos estao cumpridos (vale a ultima que cumprir).",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "enemy_id",
+                "requires_defeated"
+              ],
+              "properties": {
+                "enemy_id": {
+                  "type": "string",
+                  "x-ref": "enemies"
+                },
+                "requires_defeated": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "x-ref": "enemies"
+                  }
+                }
+              }
+            }
           }
         }
       }

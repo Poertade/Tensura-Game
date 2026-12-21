@@ -1,0 +1,17 @@
+{
+  "id": "ashen_armor",
+  "name_key": "item.ashen_armor.name",
+  "kind": "equipment",
+  "icon_asset_id": "icon_ashen_armor",
+  "equipment": {
+    "slot": "armor",
+    "resist": {
+      "physical": 6,
+      "fire": 5,
+      "poison": 3
+    },
+    "stat_bonus": {
+      "hp": 300
+    }
+  }
+}

@@ -160,3 +160,10 @@
 3. **Modo de balanceamento ao vivo**: tela de debug (`?debug=1`) com DPS recebido/causado e EP/min, para ajustar jogando.
 4. **Criação com "o que falta"**: mostrar na linha da receita quais materiais estão faltando e quantos.
 5. **Mapa**: rótulos de região sem duplicatas (hoje a mesma região aparece escrita duas vezes em pedaços separados).
+
+## Marco: fim de jogo
+1. **Dica no jogo** de que o Golem desperta os chefes (diálogo de Sela/Odo ou quadro de avisos): hoje não há nenhuma pista.
+2. **Aura/tinta própria dos Despertos** (tom avermelhado ou brilho) para diferenciar do chefe base sem arte nova.
+3. **Missão de caça** "Desperto" no quadro de avisos, com recompensa em marcos de cinza.
+4. **Colosso com fases visuais** (rachaduras brilhando conforme a vida cai) quando houver arte.
+5. **Provação cronometrada**: matar os 4 Despertos em sequência sem sair do covil, para um título/recompensa extra.

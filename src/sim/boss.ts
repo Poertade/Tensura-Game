@@ -161,6 +161,7 @@ export function onBossKilled(state: GameState, data: GameData, e: Enemy): void {
   const boss = data.enemies[e.defId].boss;
   if (!boss) return;
   for (const m of state.enemies) if (m.summonedBy === e.uid) m.state = "dead";
+  if (!state.bossesKilled.includes(e.defId)) state.bossesKilled.push(e.defId);
   for (const it of boss.rewards?.items ?? []) {
     const n = it.min + Math.floor(rand(e.uid, it.item_id.length, 44) * (it.max - it.min + 1));
     state.inventory[it.item_id] = (state.inventory[it.item_id] ?? 0) + n;

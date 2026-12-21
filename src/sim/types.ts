@@ -122,5 +122,7 @@ export interface GameState {
   activeNight: number; eventNights: Record<string, number>;
   /** Quadro de avisos: missoes disponiveis (accepted=false) e aceitas; dia do ultimo sorteio e contadores. */
   quests: Quest[]; questBoardLevel: number; questDay: number; questSeq: number; questsDone: number;
+  /** Ids (defId) de chefes ja derrotados nesta partida; liberam covis/variantes (data/worlds lairs). */
+  bossesKilled: string[];
   events: SimEvent[];
 }

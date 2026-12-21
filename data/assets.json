@@ -3001,6 +3001,66 @@
       },
       "placeholder_color": "#6a8ad8",
       "file": "vila/icones/icon_ancient_golem_essence.png"
+    },
+    {
+      "id": "ash_colossus",
+      "size": {
+        "w": 128,
+        "h": 144
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95
+      },
+      "placeholder_color": "#8a4a3a"
+    },
+    {
+      "id": "icon_awakened_shard",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#c06fd0"
+    },
+    {
+      "id": "icon_colossus_heart",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#d9542f"
+    },
+    {
+      "id": "icon_ashen_katana",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#8a4a3a"
+    },
+    {
+      "id": "icon_ashen_armor",
+      "size": {
+        "w": 32,
+        "h": 32
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "placeholder_color": "#8a4a3a"
     }
   ]
 }

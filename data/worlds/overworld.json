@@ -602,28 +602,73 @@
       "x": 30,
       "y": 30,
       "radius": 8,
-      "respawn_seconds": 900
+      "respawn_seconds": 900,
+      "variants": [
+        {
+          "enemy_id": "goblin_king_awakened",
+          "requires_defeated": [
+            "ancient_golem"
+          ]
+        }
+      ]
     },
     {
       "enemy_id": "plateau_ogre",
       "x": 104,
       "y": 56,
       "radius": 8,
-      "respawn_seconds": 900
+      "respawn_seconds": 900,
+      "variants": [
+        {
+          "enemy_id": "plateau_ogre_awakened",
+          "requires_defeated": [
+            "ancient_golem"
+          ]
+        }
+      ]
     },
     {
       "enemy_id": "bog_queen",
       "x": 96,
       "y": 170,
       "radius": 8,
-      "respawn_seconds": 900
+      "respawn_seconds": 900,
+      "variants": [
+        {
+          "enemy_id": "bog_queen_awakened",
+          "requires_defeated": [
+            "ancient_golem"
+          ]
+        }
+      ]
     },
     {
       "enemy_id": "ancient_golem",
       "x": 164,
       "y": 100,
       "radius": 8,
-      "respawn_seconds": 900
+      "respawn_seconds": 900,
+      "variants": [
+        {
+          "enemy_id": "ancient_golem_awakened",
+          "requires_defeated": [
+            "ancient_golem"
+          ]
+        }
+      ]
+    },
+    {
+      "enemy_id": "ash_colossus",
+      "x": 160,
+      "y": 30,
+      "radius": 9,
+      "respawn_seconds": 1800,
+      "requires_defeated": [
+        "goblin_king_awakened",
+        "plateau_ogre_awakened",
+        "bog_queen_awakened",
+        "ancient_golem_awakened"
+      ]
     }
   ]
 }

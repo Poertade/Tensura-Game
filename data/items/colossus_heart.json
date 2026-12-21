@@ -1,0 +1,6 @@
+{
+  "id": "colossus_heart",
+  "name_key": "item.colossus_heart.name",
+  "kind": "material",
+  "icon_asset_id": "icon_colossus_heart"
+}

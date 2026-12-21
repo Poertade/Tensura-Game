@@ -82,7 +82,7 @@ export interface MapDef {
   chunks: { cx: number; cy: number; rows: string[] }[];
   resource_nodes: { resource_id: string; x: number; y: number }[];
   player_spawn: { x: number; y: number };
-  spawns: { enemy_id: string; x: number; y: number; respawn_seconds: number }[];
+  spawns: { enemy_id: string; x: number; y: number; respawn_seconds: number; requires_defeated?: string[]; variants?: LairVariant[] }[];
   npcs?: { npc_id: string; x: number; y: number }[];
   /** Cenario fixo (postes, barris...) e construcoes prontas (cidade). */
   props?: { asset_id: string; x: number; y: number; blocks: boolean }[];
@@ -90,8 +90,9 @@ export interface MapDef {
   /** Regioes nomeadas (mundo gerado). */
   regions?: RegionInfo[];
   /** Covis de chefes (marcados no mapa). */
-  lairs?: { enemy_id: string; x: number; y: number }[];
+  lairs?: { enemy_id: string; x: number; y: number; requires_defeated?: string[] }[];
 }
+export interface LairVariant { enemy_id: string; requires_defeated: string[] }
 export interface RegionInfo { id: string; name_key: string; centers: { x: number; y: number }[] }
 export interface WorldDef {
   id: string; seed: number; chunk_size: number; size_chunks: { w: number; h: number }; border_tile: string;
@@ -101,7 +102,7 @@ export interface WorldDef {
   roads?: { tile: string; width?: number; points: { x: number; y: number }[] }[];
   stamps?: { stamp_id: string; x: number; y: number }[];
   npcs?: { npc_id: string; x: number; y: number }[];
-  lairs?: { enemy_id: string; x: number; y: number; radius: number; respawn_seconds: number }[];
+  lairs?: { enemy_id: string; x: number; y: number; radius: number; respawn_seconds: number; requires_defeated?: string[]; variants?: LairVariant[] }[];
   regions: {
     id: string; name_key: string; ground: string; centers: { x: number; y: number }[];
     features?: { tile: string; scale: number; salt: number; min: number }[];

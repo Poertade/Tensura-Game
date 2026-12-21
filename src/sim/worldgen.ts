@@ -128,8 +128,8 @@ export function generateWorld(world: WorldDef, stamps: Record<string, StampDef>,
   }
   // covis de chefes: o chefe nasce no centro da arena limpa
   for (const l of world.lairs ?? []) {
-    out.spawns.push({ enemy_id: l.enemy_id, x: l.x, y: l.y, respawn_seconds: l.respawn_seconds });
-    (out.lairs ??= []).push({ enemy_id: l.enemy_id, x: l.x, y: l.y });
+    out.spawns.push({ enemy_id: l.enemy_id, x: l.x, y: l.y, respawn_seconds: l.respawn_seconds, requires_defeated: l.requires_defeated, variants: l.variants });
+    (out.lairs ??= []).push({ enemy_id: l.enemy_id, x: l.x, y: l.y, requires_defeated: l.requires_defeated });
   }
   // um no de recurso nunca fica em cima de um spawn ou de um bloqueio de cenario
   const spawnTiles = new Set(out.spawns.map((s) => `${Math.floor(s.x)},${Math.floor(s.y)}`));

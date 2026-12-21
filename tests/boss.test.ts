@@ -40,7 +40,7 @@ const run = (s: ReturnType<typeof createState>, secs: number, stop?: () => boole
 
 describe("covis e chefes", () => {
   it("cada chefe nasce no centro do covil, na regiao certa, em chao livre e sem recursos na arena", () => {
-    const where: Record<string, string> = { goblin_king: "floresta_sombria", plateau_ogre: "planalto_rochoso", bog_queen: "pantano_sombrio", ancient_golem: "cavernas_profundas" };
+    const where: Record<string, string> = { goblin_king: "floresta_sombria", plateau_ogre: "planalto_rochoso", bog_queen: "pantano_sombrio", ancient_golem: "cavernas_profundas", ash_colossus: "cavernas_profundas" };
     for (const l of data.worlds.overworld.lairs!) {
       expect(map.spawns.some((sp) => sp.enemy_id === l.enemy_id && sp.x === l.x && sp.y === l.y)).toBe(true);
       expect(regionAt(map, l.x, l.y)!.id).toBe(where[l.enemy_id]);
@@ -48,7 +48,7 @@ describe("covis e chefes", () => {
       expect(map.resource_nodes.some((n) => Math.hypot(n.x - l.x, n.y - l.y) <= l.radius)).toBe(false);
       expect(map.spawns.filter((sp) => sp.enemy_id !== l.enemy_id && Math.hypot(sp.x - l.x, sp.y - l.y) <= l.radius)).toHaveLength(0);
     }
-    expect(map.lairs).toHaveLength(4);
+    expect(map.lairs).toHaveLength(5);
   });
 
   it("o golpe do chefe avisa no chao e so machuca no fim do aviso", () => {
