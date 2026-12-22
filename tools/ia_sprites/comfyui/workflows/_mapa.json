@@ -1,0 +1,6 @@
+{
+  "t2i_anima": { "prompt": "5", "negativo": "6", "tamanho": "7", "seed": { "no": "8", "campo": "seed" }, "steps": "8", "lora": "4", "save": "10" },
+  "view_klein4b": { "ref": "4", "prompt": "7", "seed": { "no": "12", "campo": "noise_seed" }, "tamanho": [{ "no": "11" }, { "no": "14" }], "rgba": "45", "save_rgb": "18" },
+  "view_qwen2511": { "ref": "8", "prompt": "10", "seed": { "no": "15", "campo": "seed" }, "steps_no": "15", "lora_angulos": "4", "lora_lightning": "5", "rgba": "45", "save_rgb": "17" },
+  "cutout_birefnet": { "ref": "1", "rgba": "7" }
+}

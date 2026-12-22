@@ -1,0 +1,64 @@
+---
+# LoRA de ESTILO (recorte de papel + tinta + cor chapada) sobre a Anima, com o ostris/ai-toolkit (MIT).
+# Uso: copie para ai-toolkit/config/, ajuste os 3 caminhos marcados e rode:  python run.py config/ai-toolkit_anima_estilo.yaml
+# Ou crie o mesmo job pela interface (http://localhost:8675, modelo "Anima"). Chaves conferidas contra toolkit/config_modules.py e
+# extensions_built_in/diffusion_models/ui.tsx (arch "anima"). NAO foi treinado aqui (sem GPU).
+job: extension
+config:
+  name: "dst_estilo_v1"                 # vira o nome do .safetensors em output/dst_estilo_v1/
+  process:
+    - type: "sd_trainer"
+      training_folder: "output"
+      device: cuda:0
+      trigger_word: "dstpaper"          # palavra-gatilho; entra no inicio das legendas se faltar
+      network:
+        type: "lora"
+        linear: 16                      # rank; 16 basta para estilo (32 se o resultado ficar fraco)
+        linear_alpha: 16
+      save:
+        dtype: float16
+        save_every: 250
+        max_step_saves_to_keep: 6       # guarde varios: o melhor costuma ser o passo 750-1500, nao o ultimo
+      datasets:
+        - folder_path: "C:\\caminho\\para\\estilo_20_imagens"   # <- AJUSTE: pasta com img + .txt de mesmo nome
+          caption_ext: "txt"
+          caption_dropout_rate: 0.05
+          cache_latents_to_disk: true
+          resolution: [768, 1024]
+      train:
+        batch_size: 1
+        steps: 1500                     # ~75 passadas por imagem com 20 imagens; avalie as amostras a cada 250
+        gradient_accumulation: 1
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        noise_scheduler: "flowmatch"
+        timestep_type: "weighted"       # padrao da interface para Anima
+        optimizer: "adamw8bit"
+        lr: 1e-4
+        dtype: bf16
+        cache_text_embeddings: false    # com trigger_word nao use cache de embeddings
+      model:
+        name_or_path: "circlestone-labs/Anima-Base-v1.0-Diffusers"   # baixa do Hugging Face na 1a vez
+        arch: "anima"
+        quantize: false
+        quantize_te: false
+        low_vram: false                 # true se tiver 8 GB ou menos
+      sample:
+        sampler: "flowmatch"
+        sample_every: 250
+        width: 832
+        height: 1216
+        prompts:
+          - "[trigger], 1girl, full body, standing, long pink hair, white tunic, brown boots, simple background"
+          - "[trigger], 1boy, full body, standing, short black hair, leather armor, sword, simple background"
+          - "[trigger], goblin, full body, green skin, ragged cloth, club, simple background"
+          - "[trigger], 1girl, upper body, portrait, smile, simple background"
+        neg: "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, sepia, signature, artist name"
+        seed: 42
+        walk_seed: true
+        guidance_scale: 4
+        sample_steps: 30
+meta:
+  name: "[name]"
+  version: "1.0"

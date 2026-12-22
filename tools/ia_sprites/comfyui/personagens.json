@@ -1,0 +1,11 @@
+{
+  "_sobre": "Lista de personagens para o kit. Texto descritivo de ferramenta (ingles, tags para a Anima), nao texto de jogo. O usuario escolhe e edita; o agente nao inventa personagens novos.",
+  "estilo": "dst_papel",
+  "personagens": [
+    {
+      "id": "exemplo_heroina",
+      "prompt_base": "1girl, young adult woman, long hair, adventurer outfit, boots, belt, short cape",
+      "cabelo_roupa": "pink hair, green eyes, white tunic, brown boots"
+    }
+  ]
+}

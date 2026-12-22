@@ -1,0 +1,7 @@
+{
+  "name": "ia-sprites-kit",
+  "private": true,
+  "type": "module",
+  "description": "Kit local de geracao de sprites por IA (sd.cpp + recorte BiRefNet em Node). Dependencias so desta pasta.",
+  "dependencies": { "onnxruntime-node": "1.31.1" }
+}

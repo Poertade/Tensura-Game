@@ -1,0 +1,148 @@
+{
+ "_sobre": "Kit ia_sprites para PC com AMD Polaris (RX 580 8 GB) via stable-diffusion.cpp + Vulkan. Caminhos relativos a esta pasta. Edite perfis e downloads; o codigo nao tem prompts nem numeros.",
+ "sd_cli": "sd/sd-cli.exe",
+ "out_dir": "assets/ia_entrada",
+ "recorte": {
+  "modelo": "ia_modelos/birefnet-general-lite.onnx"
+ },
+ "saida": {
+  "w": 256,
+  "h": 384,
+  "margem": 8
+ },
+ "lora_dir": "ia_modelos/loras",
+ "negativo_padrao": "worst quality, low quality, blurry, jpeg artifacts, gradient, 3d render, photo, text, watermark, cropped, multiple characters",
+ "perfis": {
+  "sdxl": {
+   "_nota": "Checkpoint SDXL anime (Illustrious/NoobAI) escolhido pelo usuario; LoRAs de estilo SDXL funcionam aqui. Lento no RX 580.",
+   "modelo": "ia_modelos/checkpoints/sdxl_anime.safetensors",
+   "w": 832,
+   "h": 1216,
+   "steps": 28,
+   "cfg": 5.5,
+   "sampler": "euler_a",
+   "extra": [
+    "--offload-to-cpu",
+    "--vae-tiling"
+   ]
+  },
+  "sd15": {
+   "_nota": "Checkpoint SD 1.5 anime. Medido por terceiros no RX 580: ~72 s para 512x512.",
+   "modelo": "ia_modelos/checkpoints/sd15_anime.safetensors",
+   "w": 512,
+   "h": 768,
+   "steps": 20,
+   "cfg": 7,
+   "sampler": "euler_a",
+   "extra": [
+    "--vae-tiling"
+   ]
+  },
+  "anima": {
+   "_nota": "Anima (anime, 3,9 GB). LoRAs de SDXL NAO servem; so LoRAs feitas para Anima.",
+   "diffusion": "ia_modelos/diffusion_models/anima-base-v1.0.safetensors",
+   "llm": "ia_modelos/text_encoders/qwen_3_06b_base.safetensors",
+   "vae": "ia_modelos/vae/qwen_image_vae.safetensors",
+   "w": 832,
+   "h": 1216,
+   "steps": 30,
+   "cfg": 4,
+   "sampler": "euler",
+   "extra": [
+    "--offload-to-cpu",
+    "--vae-tiling"
+   ]
+  },
+  "klein4b": {
+   "_nota": "FLUX.2 Klein 4B para EDICAO por referencia (-r). Use GGUF Q4 ou Q8 de leejet/FLUX.2-klein-4B-GGUF; ajuste o nome do arquivo.",
+   "diffusion": "ia_modelos/diffusion_models/flux-2-klein-4b-Q4_K_M.gguf",
+   "llm": "ia_modelos/text_encoders/qwen_3_4b.safetensors",
+   "vae": "ia_modelos/vae/flux2-vae.safetensors",
+   "w": 768,
+   "h": 1152,
+   "steps": 4,
+   "cfg": 1.0,
+   "sampler": "euler",
+   "extra": [
+    "--offload-to-cpu",
+    "--vae-tiling"
+   ]
+  }
+ },
+ "vistas": {
+  "perfil": "klein4b",
+  "direcoes": [
+   "S",
+   "N",
+   "E"
+  ],
+  "manter": "Keep exactly the same character: same face, hair, outfit, colors, proportions and flat ink-and-paper art style. Full body from head to feet, centered, plain flat light grey background, no shadow, no text.",
+  "prompts": {
+   "S": "Front view: the character faces the viewer, standing.",
+   "N": "Back view: the character faces away from the viewer, only the back is visible, standing.",
+   "E": "Side view in profile: the character faces right, toward the right edge of the picture, standing."
+  }
+ },
+ "downloads": [
+  {
+   "destino": "ia_modelos/birefnet-general-lite.onnx",
+   "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx",
+   "gb": 0.21,
+   "licenca": "MIT (BiRefNet)",
+   "perfil": "recorte"
+  },
+  {
+   "destino": "ia_modelos/diffusion_models/anima-base-v1.0.safetensors",
+   "url": "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/diffusion_models/anima-base-v1.0.safetensors",
+   "gb": 3.89,
+   "licenca": "CircleStone NC v1.x (uso privado ok)",
+   "perfil": "anima"
+  },
+  {
+   "destino": "ia_modelos/text_encoders/qwen_3_06b_base.safetensors",
+   "url": "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors",
+   "gb": 1.11,
+   "licenca": "Apache-2.0",
+   "perfil": "anima"
+  },
+  {
+   "destino": "ia_modelos/vae/qwen_image_vae.safetensors",
+   "url": "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/vae/qwen_image_vae.safetensors",
+   "gb": 0.24,
+   "licenca": "Apache-2.0",
+   "perfil": "anima"
+  },
+  {
+   "destino": "ia_modelos/vae/flux2-vae.safetensors",
+   "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors",
+   "gb": 0.34,
+   "licenca": "Apache-2.0",
+   "perfil": "klein4b"
+  },
+  {
+   "destino": "ia_modelos/text_encoders/qwen_3_4b.safetensors",
+   "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors",
+   "gb": 8,
+   "licenca": "Apache-2.0",
+   "perfil": "klein4b",
+   "_nota": "bf16 (~8 GB em disco); com --offload-to-cpu cabe em 8 GB de VRAM se houver 16 GB de RAM. Alternativa menor: GGUF Q4 de unsloth/Qwen3-4B-GGUF."
+  }
+ ],
+ "manual": [
+  {
+   "destino": "ia_modelos/diffusion_models/flux-2-klein-4b-Q4_K_M.gguf",
+   "onde": "https://huggingface.co/leejet/FLUX.2-klein-4B-GGUF/tree/main (escolha Q4 ou Q8; ajuste o nome no perfil klein4b)",
+   "perfil": "klein4b"
+  },
+  {
+   "destino": "ia_modelos/checkpoints/sdxl_anime.safetensors",
+   "onde": "checkpoint SDXL anime a sua escolha (Illustrious/NoobAI); ajuste o nome no perfil sdxl",
+   "perfil": "sdxl"
+  },
+  {
+   "destino": "ia_modelos/loras/*.safetensors",
+   "onde": "LoRAs de estilo (ex.: as de Don't Starve citadas em docs/research/ia_imagem_local.md); chame no lote.json com \"lora\"",
+   "perfil": "sdxl"
+  }
+ ]
+}

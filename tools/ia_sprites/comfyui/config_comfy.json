@@ -1,0 +1,165 @@
+{
+  "_sobre": "Config do kit ia_sprites. Prompts e numeros ficam aqui (ferramenta), nao no jogo. Ajuste depois da primeira rodada.",
+  "comfy_url": "http://127.0.0.1:8188",
+  "out_dir": "assets/ia_entrada/comfyui",
+  "timeout_s": 1800,
+  "lora_estilo": {
+    "arquivo": "",
+    "forca": 0.9,
+    "_nota": "Nome do .safetensors em ComfyUI/models/loras (ex.: dst_estilo_v1.safetensors). Vazio = sem LoRA."
+  },
+  "concept": {
+    "w": 832,
+    "h": 1216,
+    "steps": 30,
+    "cfg": 4.0,
+    "n": 4,
+    "prefixo": "masterpiece, best quality, full body, standing, facing viewer, simple plain background, flat colors, thick ink outline, paper cutout style",
+    "sufixo": "tall slender anime proportions, large expressive eyes, cel shading with one shadow band",
+    "negativo": "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, sepia, gradient, 3d render, photo, text, watermark, cropped, multiple characters"
+  },
+  "views": {
+    "motor": "klein",
+    "w": 832,
+    "h": 1216,
+    "direcoes": [
+      "S",
+      "N",
+      "E"
+    ],
+    "qwen_angulos": true,
+    "qwen_lightning": true,
+    "manter": "Keep exactly the same character: same face, hair, outfit, colors, proportions and flat ink-and-paper art style. Full body from head to feet, centered, plain flat light background, no shadow, no text.",
+    "prompts": {
+      "S": "Front view: the character faces the viewer, standing.",
+      "N": "Back view: the character faces away from the viewer, only the back is visible, standing.",
+      "E": "Side view in profile: the character faces right, toward the right edge of the picture, standing.",
+      "W": "Side view in profile: the character faces left, toward the left edge of the picture, standing."
+    },
+    "prompts_qwen": {
+      "S": "Rotate the camera to the front view of the character.",
+      "N": "Rotate the camera 180 degrees to show the back of the character.",
+      "E": "Rotate the camera 90 degrees to the right.",
+      "W": "Rotate the camera 90 degrees to the left."
+    },
+    "manter_qwen": "Keep the same character, outfit and art style."
+  },
+  "saida": {
+    "w": 256,
+    "h": 384,
+    "margem": 8,
+    "_nota": "Tamanho de trabalho 2x do sprite do jogador (128x192). O pos-processo do jogo (papel, contorno) vem depois."
+  },
+  "modelos": [
+    {
+      "arquivo": "anima-base-v1.0.safetensors",
+      "tipo": "unet",
+      "pasta": "diffusion_models",
+      "gb": 3.89,
+      "usado_em": "conceito (Anima)",
+      "obrigatorio": true,
+      "licenca": "CircleStone NC v1.x (uso privado ok)",
+      "url": "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/diffusion_models/anima-base-v1.0.safetensors"
+    },
+    {
+      "arquivo": "qwen_3_06b_base.safetensors",
+      "tipo": "clip",
+      "pasta": "text_encoders",
+      "gb": 1.11,
+      "usado_em": "conceito (Anima)",
+      "obrigatorio": true,
+      "licenca": "Apache-2.0",
+      "url": "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors"
+    },
+    {
+      "arquivo": "qwen_image_vae.safetensors",
+      "tipo": "vae",
+      "pasta": "vae",
+      "gb": 0.24,
+      "usado_em": "conceito (Anima) e Qwen Edit",
+      "obrigatorio": true,
+      "licenca": "Apache-2.0",
+      "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors"
+    },
+    {
+      "arquivo": "flux-2-klein-4b-fp8.safetensors",
+      "tipo": "unet",
+      "pasta": "diffusion_models",
+      "gb": 4.07,
+      "usado_em": "vistas (Klein 4B)",
+      "obrigatorio": true,
+      "licenca": "Apache-2.0",
+      "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/main/flux-2-klein-4b-fp8.safetensors"
+    },
+    {
+      "arquivo": "qwen_3_4b_fp8_mixed.safetensors",
+      "tipo": "clip",
+      "pasta": "text_encoders",
+      "gb": 5.63,
+      "usado_em": "vistas (Klein 4B)",
+      "obrigatorio": true,
+      "licenca": "Apache-2.0",
+      "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors"
+    },
+    {
+      "arquivo": "flux2-vae.safetensors",
+      "tipo": "vae",
+      "pasta": "vae",
+      "gb": 0.34,
+      "usado_em": "vistas (Klein 4B)",
+      "obrigatorio": true,
+      "licenca": "Apache-2.0",
+      "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors"
+    },
+    {
+      "arquivo": "birefnet_v2_dis5k_bf16.safetensors",
+      "tipo": "bg",
+      "pasta": "background_removal",
+      "gb": 0.6,
+      "usado_em": "recorte (BiRefNet v2)",
+      "obrigatorio": true,
+      "licenca": "MIT",
+      "url": "https://huggingface.co/Comfy-Org/BiRefNet-v2/resolve/main/background_removal/birefnet_v2_dis5k_bf16.safetensors"
+    },
+    {
+      "arquivo": "qwen_image_edit_2511_int8_convrot.safetensors",
+      "tipo": "unet",
+      "pasta": "diffusion_models",
+      "gb": 20.5,
+      "usado_em": "vistas (opcional, motor qwen; >= 16-24 GB de VRAM)",
+      "obrigatorio": false,
+      "licenca": "Apache-2.0",
+      "url": "ver Comfy-Org/Qwen-Image-Edit_ComfyUI no Hugging Face"
+    },
+    {
+      "arquivo": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "tipo": "clip",
+      "pasta": "text_encoders",
+      "gb": 8.74,
+      "usado_em": "motor qwen",
+      "obrigatorio": false,
+      "licenca": "Apache-2.0",
+      "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors"
+    },
+    {
+      "arquivo": "qwen-image-edit-2511-multiple-angles-lora.safetensors",
+      "tipo": "lora",
+      "pasta": "loras",
+      "gb": 0.28,
+      "usado_em": "motor qwen (angulos)",
+      "obrigatorio": false,
+      "licenca": "nao verificada",
+      "url": "https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA/resolve/main/qwen-image-edit-2511-multiple-angles-lora.safetensors"
+    },
+    {
+      "arquivo": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+      "tipo": "lora",
+      "pasta": "loras",
+      "gb": 0.81,
+      "usado_em": "motor qwen (4 passos)",
+      "obrigatorio": false,
+      "licenca": "nao verificada",
+      "url": "https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning/resolve/main/Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
+    }
+  ]
+}

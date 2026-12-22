@@ -1,0 +1,16 @@
+# Dataset para o kohya-ss/sd-scripts (Apache-2.0), treino de LoRA da Anima (anima_train_network.py).
+# Formato conforme docs/config_README-en.md do repositorio. Ajuste image_dir.
+[general]
+resolution = [1024, 1024]       # buckets automaticos em torno de ~1 MP
+enable_bucket = true
+bucket_no_upscale = true
+caption_extension = ".txt"
+shuffle_caption = true
+keep_tokens_separator = "|||"   # na legenda: "dstpaper ||| 1girl, ..." mantem o gatilho sempre na frente
+
+[[datasets]]
+batch_size = 1
+
+  [[datasets.subsets]]
+  image_dir = "C:/caminho/para/estilo_20_imagens"
+  num_repeats = 10              # 20 imagens x 10 = 200 passos por epoca; 10 epocas ~ 2000 passos

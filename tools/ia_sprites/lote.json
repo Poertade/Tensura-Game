@@ -1,0 +1,22 @@
+{
+ "_sobre": "Lote de geracao. Cada item vira uma pasta em assets/ia_entrada/<id>/. 'txt2img' gera n imagens; 'vistas' gera S/N/E (+W espelho) a partir de uma referencia; 'recortar' tira o fundo e ancora nos pes. Itens ja gerados sao pulados; 'pular': true desliga o item.",
+ "itens": [
+  {
+   "id": "exemplo_heroina",
+   "modo": "txt2img",
+   "perfil": "sdxl",
+   "n": 2,
+   "seed": 1,
+   "prompt": "1girl, full body, standing, facing viewer, long pink hair, green eyes, white tunic, brown boots, simple plain background, flat colors, thick ink outline, paper cutout style",
+   "lora": []
+  },
+  {
+   "id": "exemplo_heroina",
+   "modo": "vistas",
+   "ref": "assets/ia_entrada/exemplo_heroina/txt2img_1.png",
+   "seed": 1,
+   "recortar": true,
+   "pular": true
+  }
+ ]
+}

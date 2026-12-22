@@ -1,0 +1,92 @@
+{
+ "1": {
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Entrada"
+  },
+  "inputs": {
+   "image": "in.png"
+  }
+ },
+ "2": {
+  "class_type": "LoadBackgroundRemovalModel",
+  "_meta": {
+   "title": "BiRefNet"
+  },
+  "inputs": {
+   "bg_removal_name": "birefnet_v2_dis5k_bf16.safetensors"
+  }
+ },
+ "3": {
+  "class_type": "RemoveBackground",
+  "_meta": {
+   "title": "Mascara"
+  },
+  "inputs": {
+   "bg_removal_model": [
+    "2",
+    0
+   ],
+   "image": [
+    "1",
+    0
+   ],
+   "resolution": 1024
+  }
+ },
+ "4": {
+  "class_type": "GrowMask",
+  "_meta": {
+   "title": "Ajuste de borda (expand)"
+  },
+  "inputs": {
+   "mask": [
+    "3",
+    0
+   ],
+   "expand": 0,
+   "tapered_corners": true
+  }
+ },
+ "5": {
+  "class_type": "InvertMask",
+  "_meta": {
+   "title": "Inverter (Join usa 1-mascara)"
+  },
+  "inputs": {
+   "mask": [
+    "4",
+    0
+   ]
+  }
+ },
+ "6": {
+  "class_type": "JoinImageWithAlpha",
+  "_meta": {
+   "title": "RGBA"
+  },
+  "inputs": {
+   "image": [
+    "1",
+    0
+   ],
+   "alpha": [
+    "5",
+    0
+   ]
+  }
+ },
+ "7": {
+  "class_type": "SaveImage",
+  "_meta": {
+   "title": "Saida RGBA"
+  },
+  "inputs": {
+   "images": [
+    "6",
+    0
+   ],
+   "filename_prefix": "ia_sprites/cutout"
+  }
+ }
+}
