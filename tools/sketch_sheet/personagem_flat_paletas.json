@@ -1,45 +1,281 @@
 {
-  "_nota": "Paletas do esboco personagem_flat (nao e data/ do jogo; so parametriza o gerador). Cabelo: base + ponta em 2 degraus (mid, end). Pele: base + sombra + rubor. Cores fora de docs/design/arte.md estao marcadas em LEIA.md.",
+  "_nota": "Rodada 2. Paleta FECHADA por variante: 1 tinta + 6 cabelo (H1 base, H2 sombra/camada de tras, H3 escuro/linha, HL realce, T1 e T2 pontas) + 3 pele + 4 olho (branco, iris, iris escura, iris clara) + 10 roupa = no maximo 24. Cabelo: H1 e H2 com contraste >= 3 contra tile_forest_1 e tile_mud_1, razao H1/H2 >= 1,6. Cores fora de docs/design/arte.md ainda dependem de aprovacao (ver LEIA.md).",
   "hair": {
-    "rosa_branco": { "base": "#ec8fb4", "mid": "#f8c4d9", "end": "#ffffff", "brow": "#a85d7a" },
-    "nevoa_ardosia": { "base": "#c4d0e4", "mid": "#8fa1c6", "end": "#4f628f", "brow": "#59658a" },
-    "noite_vinho": { "base": "#352b4a", "mid": "#7a1f3a", "end": "#c4466a", "brow": "#2a2238" },
-    "cobre_ouro": { "base": "#b4532f", "mid": "#dc9140", "end": "#f4d77e", "brow": "#7a3a22" }
+    "rosa_branco": {
+      "H1": "#f7a3c8",
+      "H2": "#d36a9f",
+      "H3": "#8a3568",
+      "HL": "#ffe3ef",
+      "T1": "#fcd3e4",
+      "T2": "#ffffff"
+    },
+    "nevoa_ardosia": {
+      "H1": "#dbe5f7",
+      "H2": "#8fa6d6",
+      "H3": "#46598f",
+      "HL": "#ffffff",
+      "T1": "#9cb2e2",
+      "T2": "#6a82bd"
+    },
+    "violeta_noite": {
+      "H1": "#c3aaf8",
+      "H2": "#9274e2",
+      "H3": "#3d2a80",
+      "HL": "#efe6ff",
+      "T1": "#e07fcb",
+      "T2": "#ffc9ee"
+    },
+    "cobre_ouro": {
+      "H1": "#f6a864",
+      "H2": "#cc6a2e",
+      "H3": "#74321a",
+      "HL": "#ffe6b0",
+      "T1": "#ffd27a",
+      "T2": "#fff3bd"
+    },
+    "menta": {
+      "H1": "#a6ecd2",
+      "H2": "#4fb398",
+      "H3": "#1f5e57",
+      "HL": "#f0fff8",
+      "T1": "#d8f6a8",
+      "T2": "#fffbd0"
+    }
   },
   "skin": {
-    "palida": { "base": "#f1d6c4", "shade": "#dfae9f", "blush": "#e98f9b", "lip": "#c4606f" },
-    "bronze": { "base": "#d9a579", "shade": "#b9745a", "blush": "#d9745f", "lip": "#a8484c" },
-    "ebano": { "base": "#8a5a41", "shade": "#5d3a2e", "blush": "#b0554c", "lip": "#7a2e3a" }
+    "palida": {
+      "S1": "#f8dfce",
+      "S2": "#e4b3a3",
+      "SB": "#ee8f9a"
+    },
+    "bronze": {
+      "S1": "#e0b086",
+      "S2": "#bb7a5a",
+      "SB": "#d9745f"
+    },
+    "ebano": {
+      "S1": "#ad7451",
+      "S2": "#74472f",
+      "SB": "#c8645a"
+    }
   },
   "eyes": {
-    "ouro": { "iris": "#e0b24a", "iris_d": "#8a5a1e", "iris_l": "#f3d98a" },
-    "rosa": { "iris": "#e0508e", "iris_d": "#8a1f55", "iris_l": "#f59bc2" },
-    "ardosia": { "iris": "#6a86c4", "iris_d": "#2f3f78", "iris_l": "#a8bde6" },
-    "musgo": { "iris": "#6fa55a", "iris_d": "#2f5a3a", "iris_l": "#b2d98f" }
+    "ouro": {
+      "EI": "#e6b445",
+      "ED": "#8a5a1e",
+      "EL": "#f6dc8c"
+    },
+    "rosa": {
+      "EI": "#e0508e",
+      "ED": "#8a1f55",
+      "EL": "#f8a2c8"
+    },
+    "ardosia": {
+      "EI": "#6a8ad0",
+      "ED": "#2f3f82",
+      "EL": "#aac0ee"
+    },
+    "musgo": {
+      "EI": "#6fae5a",
+      "ED": "#2f5a3a",
+      "EL": "#b8e096"
+    }
+  },
+  "expr": {
+    "calma": {
+      "brow": [
+        [
+          0,
+          0.3
+        ],
+        [
+          0,
+          -0.3
+        ]
+      ],
+      "mouth": "smile",
+      "gaze": [
+        1,
+        0.6
+      ],
+      "lid": 0,
+      "eye": "open",
+      "blush": 1
+    },
+    "travessa": {
+      "brow": [
+        [
+          -0.6,
+          0.9
+        ],
+        [
+          0.6,
+          1.4
+        ]
+      ],
+      "mouth": "smile",
+      "gaze": [
+        -1.2,
+        -0.7
+      ],
+      "lid": 0.6,
+      "eye": "open",
+      "blush": 1
+    },
+    "emburrada": {
+      "brow": [
+        [
+          0.6,
+          1.3
+        ],
+        [
+          0.6,
+          -1.3
+        ]
+      ],
+      "mouth": "frown",
+      "gaze": [
+        0,
+        0.9
+      ],
+      "lid": 1.1,
+      "eye": "open",
+      "blush": 0
+    },
+    "surpresa": {
+      "brow": [
+        [
+          -1.8,
+          -0.4
+        ],
+        [
+          -1.8,
+          0.4
+        ]
+      ],
+      "mouth": "open",
+      "gaze": [
+        0,
+        -0.4
+      ],
+      "lid": 0,
+      "eye": "open",
+      "big": 1,
+      "blush": 1
+    },
+    "feliz": {
+      "brow": [
+        [
+          -2.2,
+          0.3
+        ],
+        [
+          -2.2,
+          -0.3
+        ]
+      ],
+      "mouth": "open_smile",
+      "gaze": [
+        0,
+        0
+      ],
+      "lid": 0,
+      "eye": "happy",
+      "blush": 1
+    },
+    "sonolenta": {
+      "brow": [
+        [
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          -0.2
+        ]
+      ],
+      "mouth": "flat",
+      "gaze": [
+        0.8,
+        1.2
+      ],
+      "lid": 2.1,
+      "eye": "open",
+      "blush": 0
+    }
   },
   "variants": [
-    { "id": "rosa_branco_palida", "hair": "rosa_branco", "skin": "palida", "eyes": "rosa", "expr": "smirk" },
-    { "id": "nevoa_ardosia_bronze", "hair": "nevoa_ardosia", "skin": "bronze", "eyes": "ardosia", "expr": "gentle" },
-    { "id": "noite_vinho_ebano", "hair": "noite_vinho", "skin": "ebano", "eyes": "ouro", "expr": "pout" },
-    { "id": "cobre_ouro_palida", "hair": "cobre_ouro", "skin": "palida", "eyes": "musgo", "expr": "smirk" },
-    { "id": "rosa_branco_ebano", "hair": "rosa_branco", "skin": "ebano", "eyes": "ouro", "expr": "gentle" },
-    { "id": "noite_vinho_bronze", "hair": "noite_vinho", "skin": "bronze", "eyes": "rosa", "expr": "smirk" }
+    {
+      "id": "rosa_longo_palida",
+      "hair": "rosa_branco",
+      "shape": "longo",
+      "skin": "palida",
+      "eyes": "rosa",
+      "expr": "calma",
+      "pupil": "cross"
+    },
+    {
+      "id": "nevoa_bob_bronze",
+      "hair": "nevoa_ardosia",
+      "shape": "bob",
+      "skin": "bronze",
+      "eyes": "ardosia",
+      "expr": "travessa",
+      "pupil": "oval"
+    },
+    {
+      "id": "violeta_longo_ebano",
+      "hair": "violeta_noite",
+      "shape": "longo",
+      "skin": "ebano",
+      "eyes": "ouro",
+      "expr": "emburrada",
+      "pupil": "oval"
+    },
+    {
+      "id": "cobre_bob_palida",
+      "hair": "cobre_ouro",
+      "shape": "bob",
+      "skin": "palida",
+      "eyes": "musgo",
+      "expr": "surpresa",
+      "pupil": "cross"
+    },
+    {
+      "id": "rosa_bob_ebano",
+      "hair": "rosa_branco",
+      "shape": "bob",
+      "skin": "ebano",
+      "eyes": "ouro",
+      "expr": "feliz",
+      "pupil": "oval"
+    },
+    {
+      "id": "menta_longo_bronze",
+      "hair": "menta",
+      "shape": "longo",
+      "skin": "bronze",
+      "eyes": "rosa",
+      "expr": "sonolenta",
+      "pupil": "oval"
+    }
   ],
   "outfit": {
-    "ink": "#14121c",
-    "dress": "#2a2238",
-    "skirt": "#352b4c",
-    "dress_dark": "#1b1628",
-    "ruffle": "#575069",
-    "petticoat": "#d9d2e0",
-    "blouse": "#a29fb3",
-    "blouse_d": "#7d7a90",
-    "ribbon": "#7a1f3a",
-    "gold": "#c9a24b",
-    "stocking": "#5b5668",
-    "stocking_d": "#403b4d",
-    "lace": "#d9d2e0",
-    "shoe": "#1c1726",
-    "shoe_hl": "#5a4f72"
+    "ink": "#14101c",
+    "dress": "#5a4c88",
+    "dressD": "#33294f",
+    "skirt": "#7a6cb0",
+    "skirtD": "#54478a",
+    "lace": "#f1ecf7",
+    "laceD": "#b8afcf",
+    "rib": "#b72a55",
+    "ribD": "#72163a",
+    "gold": "#e6bc55",
+    "stock": "#948fb0"
+  },
+  "layout": {
+    "dy": 0,
+    "legSqueeze": 2,
+    "_nota": "dy: deslocamento vertical global (px); legSqueeze: encurta as pernas (px) a partir de y=138, para a cabeca ficar ~1/5 e a ultima linha opaca em y=184"
   }
 }

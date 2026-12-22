@@ -1,297 +1,348 @@
-// Esboco "2D chapado anime" do JOGADOR (vista S): cor lisa, 3 faixas de valor em formas duras, contorno unico, cabelo em mechas com ponta em chama.
-// Uso: node tools/sketch_sheet/personagem_flat.mjs [pasta_de_saida]   (precisa de `playwright` resolvivel; sem dependencias novas)
-// Saida padrao: assets/sketches/personagem_flat/ (opcao_1_s.png, var_<id>.png, opcao_1_s.svg, variantes.png). So esboco: nada vai para assets/approved.
-// Quadro 128x192 (mesmo do jogador atual), pes em x=64, y~185. Paletas e variantes em personagem_flat_paletas.json.
-import { createRequire } from 'node:module';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+// Esboco "2D chapado anime" do JOGADOR, rodada 2. Vistas S e E (W = E espelhada com a luz recomputada), 2 formas de cabelo (longo, bob).
+// Uso: node tools/sketch_sheet/personagem_flat.mjs [pasta_de_saida]     (SEM navegador e SEM dependencias: rasterizador proprio em flat_lib.mjs)
+// Saida padrao: assets/sketches/personagem_flat/<variante>_{s,e,w}.png. So esboco: nada vai para assets/approved nem data/assets.json.
+// Quadro 128x192 (o mesmo do jogador atual), pes em x=64, ultima linha opaca ~y=184. Luz unica de cima-esquerda (sombra dura = mascara - mascara deslocada).
+import { mkdirSync, readFileSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sm, rp, scal, ellD, mix, f } from './papel_lib.mjs';
-import { decodePng, encodePng } from './png_mini.mjs';
+import { cr, ellipse, rpoly, stroke, clipY, mirrorPts, rng, renderFlat, lintColors, contrast, hex } from './flat_lib.mjs';
 
-const require = createRequire(import.meta.url);
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..', '..');
-const PAL = JSON.parse(readFileSync(join(HERE, 'personagem_flat_paletas.json'), 'utf8'));
-const O = PAL.outfit, INK = O.ink;
-export const W = 128, H = 192;
+export const PAL = JSON.parse(readFileSync(join(HERE, 'personagem_flat_paletas.json'), 'utf8'));
+const LIGHT = [-0.51, -0.86]; // aponta para a fonte de luz (cima-esquerda)
 
-// ------------------------------------------------------------------ util
-const mx = (pts, dx = 0, dy = 0) => pts.map(([x, y, c]) => [128 - x + dx, y + dy, c]);
-const rnd = (seed, i) => { const t = Math.sin(seed * 127.1 + i * 311.7) * 43758.5453; return t - Math.floor(t); };
-// lingua de chama: regiao abaixo de y com tongues de altura h e largura w (variacao pseudo-aleatoria por semente)
-function tongues(x0, x1, y, h, w, seed) {
-  let d = `M${x0} ${y + 120}L${x0} ${y}`, x = x0, i = 0;
-  while (x < x1) {
-    const ww = w * (0.75 + 0.5 * rnd(seed, i)), hh = h * (0.55 + 0.9 * rnd(seed, i + 31)), xe = x + ww;
-    d += `Q${f(x + ww * 0.1)} ${f(y - hh * 0.3)} ${f(x + ww * 0.42)} ${f(y - hh)}Q${f(x + ww * 0.8)} ${f(y - hh * 0.28)} ${f(xe)} ${f(y)}`;
-    x = xe; i++;
-  }
-  return d + `L${f(x)} ${f(y + 120)}Z`;
-}
-
-// mecha afilada em S com ponta em chama (n linguas): linha central x0,y0 -> x1,y1, largura w0 -> w1, amp = ondulacao, k = ondas
-export function lockGeom({ x0, y0, x1, y1, w0, w1 = 1.6, amp = 2.5, k = 1, ph = 0, n = 2, ext = [0, -0.06, 0.04], hlSide = -1 }) {
-  const P = (t) => [x0 + (x1 - x0) * t + amp * Math.sin(2 * Math.PI * k * t + ph) * Math.sin(Math.PI * Math.min(1, t * 1.1)), y0 + (y1 - y0) * t];
-  const N = (t) => { const a = P(Math.max(0, t - 0.015)), b = P(t + 0.015), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy); return [-dy / l, dx / l]; };
-  const hw = (t) => ((w1 + (w0 - w1) * Math.pow(1 - Math.min(t, 1), 0.85)) / 2) * (1 + 0.16 * Math.sin(Math.PI * Math.min(1, t)));
-  const at = (t, u) => { const p = P(t), nn = N(Math.min(t, 0.98)); return [p[0] + nn[0] * u, p[1] + nn[1] * u]; };
-  const ts = [0, 0.12, 0.24, 0.36, 0.48, 0.6, 0.72, 0.8];
-  const sideA = ts.map((t) => at(t, hw(t))), sideB = ts.map((t) => at(t, -hw(t))).reverse();
-  const he = hw(0.8), tips = [];
-  for (let j = 0; j < n; j++) {
-    const u = he * (1 - (2 * j + 1) / n) * 1.2;
-    tips.push([...at(1 + (ext[j] ?? 0), u), 1]);
-    if (j < n - 1) tips.push([...at(0.885 + (j % 2 ? 0.01 : -0.01), he * (1 - (2 * j + 2) / n)), 1]);
-  }
-  const d = sm([...sideA, ...tips, ...sideB]);
-  const edge = (t0, t1, f0, f1, m = 7) => Array.from({ length: m }, (_, i) => { const t = t0 + ((t1 - t0) * i) / (m - 1); return at(t, hw(t) * (f0 + ((f1 - f0) * i) / (m - 1))); });
-  const a = edge(0.08, 0.46, 0.78 * -hlSide, 0.62 * -hlSide), b = edge(0.08, 0.46, 0.34 * -hlSide, 0.3 * -hlSide).reverse();
-  const hlD = sm([...a.slice(0, 1), ...a, [...b[0], 1], ...b.slice(1)].filter((_, i, arr) => i < arr.length), 0.8);
-  const flow = (u, t0 = 0.05, t1 = 0.7) => 'M' + edge(t0, t1, u, u, 5).map((p) => `${f(p[0])} ${f(p[1])}`).join('L');
-  return { d, hl: `<path d="${hlD}"/>`, flow: [flow(0.15), flow(-0.45, 0.12, 0.6)], tipY: P(1)[1] };
-}
-
-// ------------------------------------------------------------------ contexto de desenho
-function ctxNew() {
-  let n = 0;
-  const c = { outs: [], body: '', nid: (p) => `${p}${++n}` };
-  // part: preenche uma forma; contorno externo unico vai para c.outs (desenhado atras de tudo, so aparece fora da silhueta)
-  c.part = (d, fill, o = {}) => {
-    const { ow = 0.9, sh = null, dx = 1.5, dy = 1.1, inner = 0.55, innerCol = INK, tf = '', post = '', inside = '', over = '', outline = true, ov = null } = o;
-    if (outline) c.outs.push({ d, tf, w: ow * 2 * (tf ? 1.06 : 1) * 1.12 });
-    const id = c.nid('c');
-    let s = `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">`;
-    s += sh ? `<path d="${d}" fill="${sh}"/><path d="${d}" fill="${fill}" transform="translate(${f(-dx)} ${f(-dy)})"/>` : `<path d="${d}" fill="${fill}"/>`;
-    s += inside;
-    if (ov) { // faixa de sombra em formas duras por cima de cores internas (pontas): mascara = forma menos a mesma forma deslocada
-      const mid = c.nid('m');
-      s += `<mask id="${mid}" maskUnits="userSpaceOnUse" x="-10" y="-10" width="150" height="210"><rect x="-10" y="-10" width="150" height="210" fill="#fff"/><path d="${d}" fill="#000" transform="translate(${f(-ov.dx)} ${f(-ov.dy)})"/></mask><path d="${d}" fill="${ov.col}" opacity="${ov.op}" mask="url(#${mid})"/>`;
-    }
-    s += over + `</g>`;
-    if (inner > 0) s += `<path d="${d}" fill="none" stroke="${innerCol}" stroke-width="${inner}" stroke-linejoin="round"/>`;
-    s += post;
-    c.body += tf ? `<g transform="${tf}">${s}</g>` : s;
-  };
-  c.raw = (svg, tf = '') => { c.body += tf ? `<g transform="${tf}">${svg}</g>` : svg; };
+// ------------------------------------------------------------------ contexto
+function ctxNew(variant, view) {
+  const mir = view === 'w';
+  const c = { parts: [], stamps: [], v: variant, mir, view, n: 0, fringe: [], meta: { strands: [] } };
+  c.M = (pts) => (mir ? mirrorPts(pts) : pts);          // mapeia pontos de controle (espelha o desenho, a luz fica a mesma)
+  c.X = (x) => (mir ? 128 - x : x);
+  c.add = (id, shape, fill, o = {}) => { c.parts.push({ id, shape: Array.isArray(shape[0][0]) ? shape : [shape], fill, ...o }); return id; };
+  c.stamp = (x, y, k) => c.stamps.push([mir ? 127 - x : x, y, k]);
   return c;
 }
-const line = (d, w = 0.55, col = INK, extra = '') => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
-const dash = (d, col, w = 0.5, a = '1.1 0.9') => line(d, w, col, `stroke-dasharray="${a}"`);
+const sh = (col, dx = 1.8, dy = 1.3) => ({ col, dx, dy });
+const poly = (c, pts, o = {}) => cr(c.M(pts), o);
 
-// ------------------------------------------------------------------ personagem
-export function buildSvg(variant) {
-  const HAIR = PAL.hair[variant.hair], SK = PAL.skin[variant.skin], EY = PAL.eyes[variant.eyes], expr = variant.expr || 'smirk';
-  const c = ctxNew();
-  const HS = 0.98, HEAD = `translate(64 46) scale(${HS}) translate(-64 -46)`;
-  const sk = { base: SK.base, shade: SK.shade, line: mix(SK.shade, INK, 0.55) };
-  const hairLine = mix(HAIR.base, '#1a1030', 0.5);
-  const hairOv = { col: mix(HAIR.base, '#2a1040', 0.62), op: 0.36, dx: 2.4, dy: 1.7 };
-  const HB = { base: mix(HAIR.base, '#2a1a48', 0.22), mid: mix(HAIR.mid, '#2a1a48', 0.2), end: mix(HAIR.end, '#2a1a48', 0.18) }; // cabelo de tras: uma faixa mais escura (profundidade)
-  const hl = mix(HAIR.base, '#ffffff', 0.62);
-
-  // cabelo: base + 2 degraus de ponta em chama (formas) + sombra dura + realces + fios
-  const hairPart = (d, o = {}) => {
-    const C = o.back ? HB : HAIR;
-    let inside = '';
-    if (o.t1 != null) inside += `<path d="${tongues(20, 110, o.t1, 13, 12, o.seed ?? 1)}" fill="${C.mid}"/><path d="${tongues(20, 110, o.t1 + (o.gap ?? 8), 10, 10, (o.seed ?? 1) + 5)}" fill="${C.end}"/>`;
-    const over = (o.hl ?? '') && `<g fill="${o.back ? mix(HAIR.base, '#fff', 0.35) : hl}">${o.hl}</g>`;
-    const flow = (o.flow ?? []).slice(0, 1).map((p) => line(p, 0.8, mix(C.base, '#1a1030', 0.4))).join('');
-    c.part(d, C.base, { ow: 1.0, inner: 0.6, innerCol: mix(C.base, INK, 0.72), inside, ov: hairOv, over: over + flow, tf: HEAD, ...o.p });
+// ------------------------------------------------------------------ mecha: fita com perfil de largura, ponta afilada ou em lobulos (chama/onda)
+// o.pts centro da mecha (curva aberta); o.w [raiz, maximo, fim]; o.tb posicao do bojo; o.lobes n (>=2 ponta em lobulos irregulares); o.flame ondulacao em S
+// o.layer 'front' | 'back' | 'white'; o.tipAt inicio da cor da ponta; o.hl realce duro; o.line lados da linha interna
+function strand(c, id, o) {
+  const P0 = cr(c.M(o.pts), { closed: false, n: 12 }), S = [0];
+  for (let i = 1; i < P0.length; i++) S.push(S[i - 1] + Math.hypot(P0[i][0] - P0[i - 1][0], P0[i][1] - P0[i - 1][1]));
+  const len = S[S.length - 1];
+  const at0 = (t) => {
+    const s = t * len;
+    if (s >= len) { const a = P0[P0.length - 2], b = P0[P0.length - 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), tx = (b[0] - a[0]) / l, ty = (b[1] - a[1]) / l; return { p: [b[0] + tx * (s - len), b[1] + ty * (s - len)], n: [-ty, tx] }; }
+    let i = 1; while (i < S.length - 1 && S[i] < s) i++;
+    const k = (s - S[i - 1]) / (S[i] - S[i - 1] || 1), a = P0[i - 1], b = P0[i];
+    const p = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+    const j0 = Math.max(0, i - 2), j1 = Math.min(P0.length - 1, i + 1), dx = P0[j1][0] - P0[j0][0], dy = P0[j1][1] - P0[j0][1], l = Math.hypot(dx, dy) || 1;
+    return { p, n: [-dy / l, dx / l] };
   };
-
-  // ---------- 0. cabelo de tras: cupula + 6 mechas em S (3 por lado) com ponta em chama, atras do corpo
-  const backCore = sm([[64, 16.4], [72, 17.2], [78.5, 22], [81, 30], [80, 44], [75, 52], [64, 56], [53, 52], [48, 44], [47, 30], [49.5, 22], [56, 17.2]]);
-  hairPart(backCore, { back: true, p: { inner: 0.5 } });
-  const backLocks = [
-    { x0: 77, y0: 28, x1: 105, y1: 101, w0: 19, w1: 8, amp: 3.6, k: 1.0, ph: 0.6, n: 2, seed: 3 },
-    { x0: 51, y0: 28, x1: 22, y1: 96, w0: 19, w1: 8, amp: 3.8, k: 1.0, ph: 3.2, n: 2, seed: 5, hlSide: 1 },
-    { x0: 80, y0: 26, x1: 92, y1: 66, w0: 17, w1: 6, amp: 2, k: 0.8, ph: 1.4, n: 2, seed: 31 },
-    { x0: 48, y0: 26, x1: 35, y1: 62, w0: 17, w1: 6, amp: 2, k: 0.8, ph: 3.4, n: 2, seed: 33, hlSide: 1 },
-    { x0: 73, y0: 32, x1: 94, y1: 119, w0: 16, w1: 7, amp: 3.2, k: 1.15, ph: 2.4, n: 2, seed: 9 },
-    { x0: 55, y0: 32, x1: 33, y1: 121, w0: 16, w1: 7, amp: 3.4, k: 1.1, ph: 0.2, n: 2, seed: 15, hlSide: 1 },
-    { x0: 69, y0: 36, x1: 82, y1: 110, w0: 13, w1: 6, amp: 2.6, k: 1.2, ph: 4.0, n: 2, seed: 21 },
-    { x0: 59, y0: 36, x1: 46, y1: 112, w0: 13, w1: 6, amp: 2.6, k: 1.2, ph: 1.5, n: 2, seed: 27, hlSide: 1 },
-  ];
-  for (const L of backLocks) { const g = lockGeom(L); hairPart(g.d, { back: true, t1: L.y0 + (L.y1 - L.y0) * 0.5, gap: (L.y1 - L.y0) * 0.2, seed: L.seed, hl: g.hl, flow: g.flow }); }
-
-  // ---------- 1. pernas (pele, meia com listras e costura), sapatos
-  const legL = [[55.2, 111], [63.4, 111], [63, 128], [62.4, 146], [61, 160], [60.4, 175], [55.4, 175], [55.4, 160], [54.2, 146], [54, 128]];
-  const legR = [[64.6, 111], [72.8, 111], [73.4, 128], [73.4, 146], [72.6, 160], [72, 176], [67, 176], [66.6, 160], [65.4, 146], [64.8, 128]];
-  const stockInfo = (leg) => {
-    const d = sm(leg, 0.9), xs = leg.map((p) => p[0]), a = Math.min(...xs) - 2, b = Math.max(...xs) + 2;
-    const stripes = [121, 124, 127].map((y) => `<rect x="${a}" y="${y}" width="${b - a}" height="1" fill="${O.stocking_d}"/>`).join('') + [166, 169].map((y) => `<rect x="${a}" y="${y}" width="${b - a}" height="1.5" fill="${O.stocking_d}"/>`).join('');
-    return { d, stripes, a, b };
+  const lobes = o.lobes ?? 1, [w0, wm, we] = o.w, tb = o.tb ?? 0.32, flame = (o.flame ?? 1.2) * (c.mir ? -1 : 1);
+  const hw = (t) => {
+    if (t < tb) { const k = t / tb, e = k * k * (3 - 2 * k); return (w0 + (wm - w0) * e) / 2; }
+    const k = (t - tb) / (1 - tb);
+    return lobes >= 2 ? (wm + (we - wm) * k) / 2 : (wm * Math.pow(1 - k, 0.85) + 0.45) / 2 * (1 + 0.1 * Math.sin(Math.PI * k));
   };
-  for (const [leg, off] of [[legL, 0], [legR, 1]]) {
-    const s = stockInfo(leg), id = c.nid('lg'), xo = off ? 70.5 : 57.5;
-    const topY = 117.6, topD = `M${s.a} ${topY - 4}L${s.a} ${topY}${scal(s.a, s.b, topY, 3, 1.1)}L${s.b} ${topY - 4}Z`;
-    c.part(s.d, sk.base, { sh: sk.shade, dx: 2, dy: 0, innerCol: sk.line, ow: 0.9,
-      post: `<clipPath id="${id}"><path d="${s.d}"/></clipPath><g clip-path="url(#${id})"><rect x="${s.a}" y="${topY}" width="${s.b - s.a}" height="60" fill="${O.stocking}"/>` +
-        `<rect x="${s.b - 3.4}" y="${topY}" width="6" height="70" fill="${O.stocking_d}"/>` +
-        s.stripes + `<path d="${topD}" fill="${O.lace}"/>` +
-        dash(`M${xo} ${topY + 11}L${xo} 166`, O.lace, 1, '1 1.4') +
-        line(`M${s.a} ${topY}${scal(s.a, s.b, topY, 3, 1.1)}`, 0.7, mix(O.lace, INK, 0.62)) + `</g>` });
+  const at = (t, u) => { const f = at0(t), fo = flame * Math.sin(2 * Math.PI * 1.25 * Math.min(t, 1.2)) * Math.min(t, 1) ** 2; return [f.p[0] + f.n[0] * (u + fo), f.p[1] + f.n[1] * (u + fo)]; };
+  const R = rng(o.seed ?? 7), N = 30, L = [], Rt = [];
+  for (let i = 0; i <= N; i++) { const t = i / N; L.push(at(t, hw(t))); Rt.push(at(t, -hw(t))); }
+  let outline;
+  if (lobes >= 2) {
+    const he = hw(1), lw = (2 * he) / lobes, lean = (o.lean ?? 0.3) * (c.mir ? -1 : 1), base = o.lobeLen ?? Math.max(7, Math.min(13, he * 0.8));
+    const ctl = [[...at(1, he)]];
+    const Ls = Array.from({ length: lobes }, () => base * (0.55 + 0.9 * R()));
+    for (let j = 0; j < lobes; j++) {
+      const uc = he - (2 * j + 1) * (lw / 2) + lean * lw * 0.5;
+      ctl.push([...at(1 + Ls[j] / len, uc), 1]);
+      if (j < lobes - 1) ctl.push([...at(1 + (Math.min(Ls[j], Ls[j + 1]) * 0.28) / len, he - (2 * j + 2) * (lw / 2))]);
+    }
+    ctl.push([...at(1, -he)]);
+    const lob = cr(ctl, { closed: false, n: 6 });
+    outline = [...L, ...lob.slice(1, -1), ...Rt.reverse()];
+  } else {
+    outline = [...L, at(1.0 + 0.02, 0), ...Rt.reverse()];
   }
-  // sapatos Mary Jane (ponta aberta para fora), pe direito um pouco a frente
-  const shoeL = [[55.2, 174], [60.8, 174], [61.4, 178.4], [62.8, 181.4], [62.6, 184.6], [58, 185.4], [53, 184.6], [51.4, 181.8], [52.8, 179], [55, 177.6]];
-  const shoeR = [[67, 175], [72.6, 175], [73.4, 178.6], [75.2, 179.6], [77, 182], [76.4, 185.2], [71, 186.4], [66, 185.4], [65.8, 181], [66.4, 177.6]];
-  const shoe = (pts, sx, y0) => c.part(rp(pts, 1.6), O.shoe, { tf: 'translate(0 -2.4)', sh: mix(O.shoe, '#000', 0.4), dx: 1.2, dy: 0.9, ow: 1.0,
-    post: line(`M${sx - 3.2} ${y0 + 4.2}Q${sx} ${y0 + 5.6} ${sx + 3.2} ${y0 + 4.2}`, 0.9, O.gold) + `<circle cx="${sx}" cy="${y0 + 5.1}" r="0.9" fill="${O.gold}"/>` +
-      `<path d="M${sx - 3.6} ${y0 + 8}Q${sx - 1} ${y0 + 6.4} ${sx + 1.6} ${y0 + 7.6}" fill="none" stroke="${O.shoe_hl}" stroke-width="1" stroke-linecap="round"/>` });
-  shoe(shoeL, 57.4, 174); shoe(shoeR, 70.6, 175);
-
-  // ---------- 2. saia: anagua (babado claro), saia em sino, camada de babado, avental com pesponto
-  const tierTop = 100.6, hemY = 108.6, frillY = 113.6;
-  const petti = `M54.6 92C48 98 40 106 32.4 ${frillY - 2}${scal(32.4, 95.6, frillY - 2, 10, 1.8)}C88 106 80 98 73.4 92Z`;
-  c.part(petti, O.petticoat, { sh: mix(O.petticoat, '#6b5f8a', 0.5), dx: 1.8, dy: 1.6, ow: 0.9, innerCol: mix(O.petticoat, INK, 0.6),
-    post: dash(`M34.4 ${frillY - 4.4}${scal(34.4, 93.6, frillY - 4.4, 10, 1.6)}`, mix(O.petticoat, INK, 0.55), 0.8, '1 1.2') });
-  const skirt = `M57.4 77.6C54.4 85 47.6 94 38.6 ${tierTop + 2.4}L89.4 ${tierTop + 2.4}C80.4 94 73.6 85 70.6 77.6Z`;
-  const fold = (x0, x1, xt) => `<path d="M${xt} 78L${x0} ${hemY + 3}L${x1} ${hemY + 3}Z" fill="${mix(O.skirt, '#000', 0.4)}"/><path d="M${xt} 78L${x0 - 3} ${hemY + 3}L${x0} ${hemY + 3}Z" fill="${mix(O.skirt, '#fff', 0.1)}"/>`;
-  c.part(skirt, O.skirt, { sh: mix(O.skirt, '#000', 0.34), dx: 2.2, dy: 1.2, ow: 0.9,
-    inside: fold(42, 50, 59) + fold(54, 60, 62) + fold(68, 74, 66.4) + fold(78, 86, 69.6) });
-  const tier = `M36.6 ${tierTop - 0.4}Q64 ${tierTop - 3} 91.4 ${tierTop - 0.4}L94.4 ${hemY}${scal(94.4, 33.6, hemY, 10, 2.3)}Z`;
-  c.part(tier, O.ruffle, { sh: mix(O.ruffle, '#1f1a30', 0.42), dx: 2.2, dy: 1.3, ow: 0.9,
-    post: Array.from({ length: 12 }, (_, i) => line(`M${38.4 + i * 4.7} ${tierTop + 1.6}L${37.4 + i * 4.7} ${hemY}`, 0.8, mix(O.ruffle, INK, 0.6))).join('') +
-      dash(`M37.6 ${tierTop + 1.6}Q64 ${tierTop - 1} 90.4 ${tierTop + 1.6}`, mix(O.ruffle, '#fff', 0.55), 0.9, '1 1.2') });
-  // avental central com pesponto e cruz dourada
-  const apron = `M59.8 77.4L68.2 77.4L72.4 ${tierTop + 1.6}L55.6 ${tierTop + 1.6}Z`;
-  c.part(apron, O.dress_dark, { sh: mix(O.dress_dark, '#000', 0.4), dx: 1.5, dy: 1, ow: 0.8, outline: false, innerCol: INK,
-    post: dash(`M60.8 79.6L57.4 ${tierTop - 0.4}M67.2 79.6L70.6 ${tierTop - 0.4}`, mix(O.blouse, O.dress_dark, 0.3), 0.8, '1 1.2') +
-      `<path d="M63.4 88.6h1.2v2.2h2.2v1.2h-2.2v3.6h-1.2v-3.6h-2.2v-1.2h2.2z" fill="${O.gold}"/>` });
-  // ---------- 3. tronco: blusa, costuras, espartilho, botoes
-  const torso = rp([[53.6, 49.2], [58.6, 47.6], [64, 49], [69.4, 47.6], [74.4, 49.2], [75.8, 56], [73.6, 64], [70.8, 72], [70.8, 80.4], [57.2, 80.4], [57.2, 72], [54.4, 64], [52.2, 56]], 1.2);
-  c.part(torso, O.blouse, { sh: O.blouse_d, dx: 2.6, dy: 0.6, ow: 0.9,
-    post: dash('M58.5 53L58.5 73', mix(O.blouse, INK, 0.6), 1, '1 1.2') + dash('M69.5 53L69.5 73', mix(O.blouse, INK, 0.6), 1, '1 1.2') });
-  const bodice = rp([[56.8, 73.4], [71.2, 73.4], [71.4, 81.2], [56.6, 81.2]], 0.9);
-  c.part(bodice, O.dress, { sh: mix(O.dress, '#000', 0.3), dx: 1.6, dy: 0.8, ow: 0.8, outline: false,
-    post: line('M60.6 75L67.4 79.6M67.4 75L60.6 79.6', 0.55, O.blouse) + `<path d="M55.4 73.6L72.6 73.6" stroke="${O.gold}" stroke-width="0.8"/>` });
-  const button = (x, y) => `<circle cx="${x}" cy="${y}" r="1.3" fill="${O.gold}" stroke="${INK}" stroke-width="0.55"/>`;
-  c.raw(button(60.2, 66.4) + button(67.8, 66.4) + button(60.4, 70.8) + button(67.6, 70.8));
-  // ---------- 4. pescoco, gola sailor, laco
-  c.part(rp([[60.4, 40], [67.6, 40], [67.8, 50.4], [60.2, 50.4]], 1), sk.base, { sh: sk.shade, dx: 0, dy: 0, ow: 0.8, innerCol: sk.line, inside: `<path d="M58 40L70 40L70 45.4Q64 48 58 45.4Z" fill="${sk.shade}"/>` });
-  const collar = rp([[54.4, 49.4], [59.6, 46.8], [64, 51.4], [68.4, 46.8], [73.8, 49.4], [71.6, 57.4], [64, 64.6], [56.4, 57.4]], 1.0);
-  c.part(collar, O.dress, { sh: mix(O.dress, '#000', 0.3), dx: 1.4, dy: 0.8, ow: 0.8,
-    post: dash('M56.6 51.6L64 61.6L71.4 51.6', O.blouse, 0.9, '1 1.1') });
-  const bowL = 'M64 53.6Q58.4 48.6 55.2 51.2Q54 55.6 58.6 57Q62.6 57 64 54.8Z', bowR = 'M64 53.6Q69.6 48.6 72.8 51.2Q74 55.6 69.4 57Q65.4 57 64 54.8Z';
-  const bowSh = mix(O.ribbon, '#000', 0.36);
-  c.part(bowL, O.ribbon, { sh: bowSh, dx: 1.2, dy: 0.9, ow: 0.8, innerCol: INK, post: '' });
-  c.part(bowR, O.ribbon, { sh: bowSh, dx: 1.2, dy: 0.9, ow: 0.8, innerCol: INK, post: '' });
-  c.part(sm([[62.8, 55.4], [60.4, 63.4], [63.2, 61.8], [64.4, 56.4, 1]]), O.ribbon, { sh: bowSh, dx: 1, dy: 0.6, ow: 0.8, innerCol: INK });
-  c.part(sm([[65.2, 55.4], [68, 64.4], [64.8, 62.2], [63.8, 56.4, 1]]), O.ribbon, { sh: bowSh, dx: 1, dy: 0.6, ow: 0.8, innerCol: INK });
-  c.part(rp([[62.4, 52.4], [65.6, 52.4], [65.8, 56], [62.2, 56]], 1.2), mix(O.ribbon, '#fff', 0.12), { sh: bowSh, dx: 0.8, dy: 0.8, ow: 0.7, innerCol: INK });
-
-  const drawLock = (L) => { const g = lockGeom(L); hairPart(g.d, { t1: L.y0 + (L.y1 - L.y0) * 0.5, gap: (L.y1 - L.y0) * 0.2, seed: L.seed, hl: g.hl, flow: g.flow }); };
-  const frontLocks = [
-    { x0: 48.5, y0: 28, x1: 35, y1: 88, w0: 11, w1: 5.2, amp: 3.0, k: 1.0, ph: 0.3, n: 2, seed: 7, hlSide: 1 },
-    { x0: 79.5, y0: 28, x1: 94, y1: 92, w0: 11, w1: 5.2, amp: 3.0, k: 1.0, ph: 2.8, n: 2, seed: 11, early: true },
-    { x0: 51.5, y0: 33, x1: 47, y1: 72, w0: 7.6, w1: 4.4, amp: 1.5, k: 0.9, ph: 1.0, n: 2, seed: 13, hlSide: 1 },
-    { x0: 76.5, y0: 33, x1: 81, y1: 66, w0: 7.6, w1: 4.4, amp: 1.5, k: 0.9, ph: 4.0, n: 2, seed: 17 },
-  ];
-  for (const L of frontLocks.filter((l) => l.early)) drawLock(L);
-
-  // ---------- 5. bracos, punhos com babado, maos com forma (esq. pendurado; dir. com a mao na cintura: leitura de postura)
-  const sleeveCuff = (x0, x1, y) => `M${x0} ${y}L${x1} ${y + 0.4}L${x1} ${y + 3.2}${scal(x1, x0, y + 3.2, 3, 1.5)}Z`;
-  const cuffCol = { sh: mix(O.petticoat, '#6b5f8a', 0.55), dx: 1.4, dy: 0.7, ow: 0.8, innerCol: mix(O.petticoat, INK, 0.6) };
-  const sleeveL = [[52.8, 49.4], [48.4, 50.4], [45.4, 55.8], [44, 65], [43.6, 71], [44.6, 78], [46, 84.4], [53, 85], [52.6, 78], [52, 70], [52.6, 61], [53.4, 55.4]];
-  c.part(sm(sleeveL, 0.9), O.dress, { sh: mix(O.dress, '#000', 0.3), dx: 1.8, dy: 0, ow: 0.8, post: '' });
-  c.part(sm([[46.2, 87], [52, 87.4], [52.6, 92], [52, 97], [50.6, 100.2, 1], [48.8, 98.2], [47.4, 100, 1], [45.8, 96], [45.4, 91.4]]), sk.base, { sh: sk.shade, dx: 1.4, dy: 0.5, ow: 0.8, innerCol: sk.line,
-    post: line('M48.5 96.4L48.6 99.4M50 96.6L49.8 99.6', 0.7, sk.line) });
-  c.part(sm([[52, 88.6], [54.4, 91.4], [54.6, 94.6], [53.2, 94.8], [52.2, 92.8]]), sk.base, { sh: sk.shade, dx: 0.8, dy: 0.3, ow: 0.7, innerCol: sk.line, inner: 0.5 });
-  c.part(sleeveCuff(44.6, 53.8, 84), O.petticoat, cuffCol);
-  // direito: cotovelo para fora, antebraco volta a cintura
-  const sleeveR = [[75.2, 49.4], [79.6, 50.6], [83.4, 56], [86.6, 63.4], [89, 69.6], [88.4, 73], [85, 76.6], [80.6, 80.6], [77.4, 82.6], [73.6, 79.2], [78.4, 75.6], [81.6, 71.6], [81.8, 67], [79.6, 61], [76.6, 56.4], [75, 55]];
-  c.part(sm(sleeveR, 0.9), O.dress, { sh: mix(O.dress, '#000', 0.3), dx: 1.6, dy: 1.2, ow: 0.8, post: '' });
-  c.part(`M${75.4} 77.2L${79.8} 78.8L${80.4} 82.2L${77.6} 83.8L${74.2} 80.8Z`, O.petticoat, cuffCol);
-  c.part(sm([[68.6, 78.8], [73.6, 77.6], [75.2, 82], [74.6, 86.4, 1], [72.4, 85], [70.6, 87.2, 1], [68.8, 83.4]]), sk.base, { sh: sk.shade, dx: 1.2, dy: 0.8, ow: 0.8, innerCol: sk.line, post: line('M71.6 83.8L71.6 86.2M73 83.6L73.2 85.8', 0.7, sk.line) });
-
-  // ---------- 6. cabeca: rosto, sombra da franja, olhos, rubor
-  const faceD = sm([[64, 20.5], [70.6, 21.4], [75, 25.2], [76.4, 31], [75.6, 37.2], [72.6, 41.8], [68.2, 44.4], [64, 45], [59.8, 44.4], [55.4, 41.8], [52.4, 37.2], [51.6, 31], [53, 25.2], [57.4, 21.4]]);
-  const fringe = [[64, 16], [70.5, 16.8], [75.4, 20.6], [77.6, 27], [77.4, 34], [76.8, 40.5, 1], [75.2, 33.6], [75, 28, 1], [73.2, 26.8, 1], [70.8, 22.4, 1], [68.8, 26.4, 1], [66.6, 22.4, 1], [65.6, 25.8, 1], [63.6, 21, 1], [61.8, 26, 1], [59.4, 22.4, 1], [57.2, 26.8, 1], [55.4, 23.2, 1], [53.4, 27.6, 1], [52.6, 33.8], [51.2, 40.5, 1], [50.2, 34], [50.4, 26], [52.4, 20.6], [58, 16.8]];
-  const fringeD = sm(fringe);
-  const cast = `<path d="${fringeD}" fill="${sk.shade}" transform="translate(0.6 2.4)"/>`;
-  const blushC = mix(sk.base, SK.blush, 0.62);
-  c.part(faceD, sk.base, { sh: sk.shade, dx: 2.0, dy: 1.0, ow: 1.0, innerCol: sk.line, tf: HEAD, inside: cast,
-    post: `<ellipse cx="56" cy="40.4" rx="2.4" ry="1.15" fill="${blushC}"/><ellipse cx="72" cy="40.4" rx="2.4" ry="1.15" fill="${blushC}"/>` +
-      line('M55 41l1 -1.3M56.8 41l1 -1.3M71 41l1 -1.3M72.8 41l1 -1.3', 0.7, mix(SK.blush, INK, 0.2)) });
-  const eye = (cx, cy, s) => {
-    const rx = 4, ry = 4.6, id = c.nid('ey'), ix = cx + 0.45, iy = cy + 0.5, outer = cx + s * rx, inner = cx - s * rx;
-    const sclera = ellD(cx, cy, rx, ry);
-    return `<clipPath id="${id}"><path d="${sclera}"/></clipPath><path d="${sclera}" fill="#fbf6f8"/>` +
-      `<g clip-path="url(#${id})"><path d="${ellD(ix, iy, 3.3, 4.3)}" fill="${EY.iris_d}"/><path d="${ellD(ix, iy + 1.2, 3.3, 3.3)}" fill="${EY.iris}"/><path d="${ellD(ix, iy + 3.3, 2.5, 1.5)}" fill="${EY.iris_l}"/>` +
-      `<path d="${ellD(ix, iy + 0.6, 1.35, 2.1)}" fill="${INK}"/></g>` +
-      // palpebra superior grossa (arco), cilio em chicote no canto externo; linha fina na palpebra inferior
-      `<path d="M${f(inner - s * 0.3)} ${f(cy + 0.4)}Q${f(cx)} ${f(cy - 8.1)} ${f(outer + s * 0.2)} ${f(cy - 0.9)}" fill="none" stroke="${INK}" stroke-width="1.45" stroke-linecap="round"/>` +
-      `<path d="M${f(outer + s * 0.1)} ${f(cy - 1.2)}Q${f(outer + s * 1.2)} ${f(cy - 1.5)} ${f(outer + s * 2)} ${f(cy - 2.6)}" fill="none" stroke="${INK}" stroke-width="1.05" stroke-linecap="round"/>`;
-  };
-  c.raw(eye(58, 35.5, -1) + eye(70, 35.5, 1), HEAD);
-  // brilhos alinhados a grade de pixels (2x2 e 1x1 em branco puro), calculados depois da escala da cabeca
-  const Tx = (x) => 64 + (x - 64) * HS, Ty = (y) => 46 + (y - 46) * HS;
-  c.raw([[58, -1], [70, 1]].map(([cx]) => { const ix = cx + 0.45, iy = 36; return `<rect x="${Math.round(Tx(ix - 2))}" y="${Math.round(Ty(iy - 2.8))}" width="2" height="2" rx="0.5" fill="#fff"/><rect x="${Math.round(Tx(ix + 1.2))}" y="${Math.round(Ty(iy + 1.8))}" width="1" height="1" fill="#fff"/>`; }).join(''));
-
-  // ---------- 7. cabelo da frente: mechas laterais, calota + franja em mechas, ahoge, grampo
-  for (const L of frontLocks.filter((l) => !l.early)) drawLock(L);
-  hairPart(fringeD, {
-    hl: '<path d="M55 22Q64 14.2 74 21.8Q64 18.6 55 22Z"/><path d="M72.6 22.6L74 25.6L71.4 24Z"/><path d="M56.6 23.4L58 26L55.6 24.4Z"/>',
-    flow: ['M64.4 17Q62.6 21 63.4 24', 'M70 18Q69 21 69.4 24', 'M58 18Q58.6 21 58.2 24', 'M76 25Q75.6 31 76.2 37', 'M52 25Q52.2 31 51.6 37'],
-  });
-  // sobrancelhas e boca com personalidade (por expressao)
-  const browCol = HAIR.brow;
-  // boca em pixels (grade 1x, coordenadas finais do quadro, centro x=64): [x, y] ink; lip = [x, y] cor do labio
-  const px = (list, col) => list.map(([x, y]) => `<rect x="${x}" y="${y}" width="1" height="1" fill="${col}"/>`).join('');
-  const E = {
-    smirk: { bl: 'M54 28.8Q57.6 25.8 61.4 28.2', br: 'M66.8 28.6Q70.6 27.6 74 28.4', mouth: px([[61, 42], [62, 43], [63, 43], [64, 43], [65, 42], [66, 41], [67, 40]], INK) },
-    gentle: { bl: 'M54 29Q57.8 26.2 61.4 28.6', br: 'M66.6 28.6Q70.4 26.2 74 29', mouth: px([[61, 42], [62, 43], [63, 43], [64, 43], [65, 43], [66, 42]], INK) },
-    pout: { bl: 'M54 27.4Q57.8 27 61.6 29.6', br: 'M66.4 29.6Q70.2 27 74 27.4', mouth: px([[63, 41], [64, 41], [62, 42], [65, 42], [63, 43], [64, 43]], INK) + px([[63, 42], [64, 42]], SK.lip) },
-  }[expr];
-  c.raw(line(E.bl, 1.05, browCol) + line(E.br, 1.05, browCol) + line('M64.3 39.4Q64.9 40 65.6 39.6', 0.8, sk.line), HEAD);
-  c.raw(E.mouth);
-  // arrepio (ahoge baixo, para nao quebrar a proporcao da cabeca) e fio solto
-  hairPart(sm([[65.6, 17.6], [65, 15.4], [67.6, 13.6], [71, 14.6, 1], [68.6, 16], [68.4, 18.2]]), { p: { inner: 0.5 } });
-  hairPart(sm([[55.6, 18.6], [53.6, 16.4], [50.6, 17.2, 1], [53.8, 19.2]]), { p: { inner: 0.5 } });
-  // grampo de cruz dourado
-  c.raw(`<path d="M72.4 26.8h1.5v2.2h2.2v1.5h-2.2v3.6h-1.5v-3.6h-2.2v-1.5h2.2z" fill="${O.gold}" stroke="${INK}" stroke-width="0.5" stroke-linejoin="round"/>`, HEAD);
-
-  // ------------------------------------------------------------------ montagem
-  const mk = (off) => c.outs.map((o) => `<path d="${o.d}" stroke-width="${f(o.w)}" transform="${off ? 'translate(0.32 0.5) ' : ''}${o.tf}"/>`).join('');
-  const shadow = `<ellipse cx="64" cy="183.2" rx="23" ry="4.3" fill="#000" opacity="0.34"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${shadow}` +
-    `<g fill="${INK}" stroke="${INK}" stroke-linejoin="round" stroke-linecap="round">${mk(false)}${mk(true)}</g>${c.body}</svg>`;
+  const U = wm * 0.75, det = [];
+  // cor da ponta: lingua(s) de chama irregulares; zona 2 (T2) mais perto da ponta
+  if (o.tipAt != null) {
+    const zone = (ts, amp, seed) => {
+      const Rr = rng(seed), nT = Math.max(3, Math.round(wm / 3.8)), cs = Array.from({ length: nT }, (_, i) => -U * 0.85 + ((i + 0.3 + 0.4 * Rr()) / nT) * U * 1.7), ws = cs.map(() => U * (0.2 + 0.22 * Rr())), hs = cs.map(() => 0.45 + 0.55 * Rr());
+      const ptsz = [];
+      for (let i = 0; i <= 40; i++) { const u = U - (2 * U * i) / 40; let b = 0; cs.forEach((cc, k) => { b = Math.max(b, hs[k] * Math.max(0, 1 - Math.pow(Math.abs(u - cc) / ws[k], 1.1))); }); ptsz.push(at(ts - amp * b, u)); }
+      ptsz.push(at(1.7, -U), at(1.7, U)); return ptsz;
+    };
+    det.push({ shape: [zone(o.tipAt, o.tipAmp ?? 0.22, (o.seed ?? 7) + 3)], col: 'T1' });
+    if (o.tip2 !== false) det.push({ shape: [zone(o.tipAt + 0.09, 0.13, (o.seed ?? 7) + 9)], col: 'T2' });
+  }
+  // realce duro (>= 2 px) no lado da luz e fio interno
+  const mid = at0(0.3), side = Math.sign(mid.n[0] * LIGHT[0] + mid.n[1] * LIGHT[1]) || 1;
+  if (o.hl !== false && wm >= 7.5) {
+    const a = [], b = [], t0 = 0.08, t1 = o.hlEnd ?? 0.5;
+    for (let i = 0; i <= 12; i++) { const t = t0 + ((t1 - t0) * i) / 12, f = Math.pow(Math.sin((Math.PI * i) / 12), 0.55), h = hw(t); a.push(at(t, side * h * (0.62 + 0.17 * f))); b.push(at(t, side * h * (0.62 - 0.17 * f))); }
+    det.push({ shape: [[...a, ...b.reverse()]], col: 'HL' });
+  }
+  if (wm >= 9) {
+    const pts = []; for (let i = 0; i <= 10; i++) { const t = 0.14 + 0.5 * (i / 10); pts.push(at(t, -side * hw(t) * 0.35)); }
+    det.push({ shape: stroke(pts, 0.9), col: o.layer === 'back' ? 'H3' : 'H2' });
+  }
+  c.meta.strands.push({ id, w: wm, lobes: lobes >= 2 ? lobes : 1, layer: o.layer ?? 'front', hl: det.some((d) => d.col === 'HL') });
+  const back = o.layer === 'back', white = o.layer === 'white';
+  c.add(id, outline, white ? 'T2' : back ? 'H2' : 'H1', { shade: sh(white ? 'T1' : back ? 'H3' : 'H2', Math.min(2.4, hw(0.4) * 0.6), Math.min(1.7, hw(0.4) * 0.45)), det, line: { col: 'H3', sides: wm < 6.5 ? 'br' : 'all' }, noLineTo: [] });
+  return id;
 }
 
-// ------------------------------------------------------------------ saida
-export async function renderAll(outDir, { log = true } = {}) {
-  const { chromium } = require('playwright');
-  const browser = await chromium.launch();
-  const page = await browser.newPage({ deviceScaleFactor: 1, viewport: { width: W, height: H } });
-  const shot = async (svg) => {
-    await page.setContent(`<html><body style="margin:0;background:transparent">${svg}</body></html>`);
-    return page.screenshot({ clip: { x: 0, y: 0, width: W, height: H }, omitBackground: true });
-  };
-  mkdirSync(outDir, { recursive: true });
-  const res = {};
-  for (const v of PAL.variants) {
-    const svg = buildSvg(v);
-    const png = clampAlpha(await shot(svg));
-    res[v.id] = { svg, png };
-    writeFileSync(join(outDir, `var_${v.id}.png`), png);
-    if (log) console.log('ok', v.id);
+// ------------------------------------------------------------------ cabelo: formas
+function hairBackS(c, shape) {
+  const dome = shape === 'bob'
+    ? [[64, 13.6], [74, 14.6], [82, 21], [85, 31], [84.4, 46], [80, 58], [64, 62], [48, 58], [43.6, 46], [43, 31], [46, 21], [54, 14.6]]
+    : [[64, 14.2], [73, 15.2], [80, 21], [82.6, 31], [82, 44], [78, 54], [64, 58], [50, 54], [46, 44], [45.4, 31], [48, 21], [55, 15.2]];
+  c.add('hair_back', cr(c.M(dome)), 'H2', { shade: sh('H3', 2.4, 1.6), line: { col: 'H3' } });
+  if (shape === 'bob') {
+    const Bb = { layer: 'back', hl: false, tb: 0.35 };
+    strand(c, 'bk_l1', { ...Bb, pts: [[50, 28], [40, 44], [34.5, 60], [33.5, 74]], w: [12, 21, 19], lobes: 3, lobeLen: 9, flame: 1.4, tipAt: 0.76, seed: 3, lean: -0.4 });
+    strand(c, 'bk_r1', { ...Bb, pts: [[78, 28], [88, 44], [94, 60], [95, 72]], w: [12, 20, 18], lobes: 3, lobeLen: 10, flame: -1.2, tipAt: 0.76, seed: 5, lean: 0.4 });
+    strand(c, 'bk_l2', { ...Bb, pts: [[54, 34], [46, 52], [43, 66], [44, 80]], w: [9, 14, 12], lobes: 2, lobeLen: 8, flame: 0.8, tipAt: 0.74, seed: 8 });
+    strand(c, 'bk_r2', { ...Bb, pts: [[74, 34], [82, 52], [85, 66], [84, 78]], w: [9, 14, 12], lobes: 2, lobeLen: 8, flame: -0.8, tipAt: 0.74, seed: 11 });
+    return;
   }
-  const first = PAL.variants[0].id;
-  writeFileSync(join(outDir, 'opcao_1_s.svg'), res[first].svg);
-  writeFileSync(join(outDir, 'opcao_1_s.png'), res[first].png);
-  await browser.close();
+  const B = { layer: 'back', hl: false, tb: 0.34 };
+  strand(c, 'bk_l1', { ...B, pts: [[50, 27], [36, 43], [27, 62], [30, 80], [24, 98], [27, 112], [34, 122]], w: [12, 21, 18], lobes: 3, lobeLen: 12, flame: 3.4, tipAt: 0.78, seed: 3, lean: -0.45 });
+  strand(c, 'bk_r1', { ...B, pts: [[78, 27], [92, 43], [101, 62], [98, 80], [104, 94], [100, 108], [94, 114]], w: [12, 20, 17], lobes: 3, lobeLen: 13, flame: -3.2, tipAt: 0.78, seed: 5, lean: 0.45 });
+  strand(c, 'bk_l2', { ...B, pts: [[53, 32], [44, 54], [37, 76], [36, 98], [41, 112]], w: [10, 16, 13], lobes: 3, lobeLen: 9, flame: 2.8, tipAt: 0.8, seed: 21, lean: -0.3 });
+  strand(c, 'bk_r2', { ...B, pts: [[75, 32], [85, 54], [92, 76], [93, 98], [88, 118]], w: [10, 15, 12], lobes: 2, lobeLen: 10, flame: -2.6, tipAt: 0.8, seed: 27, lean: 0.3 });
+}
+
+function hairFrontS(c, shape) {
+  // mechas laterais (na frente dos ombros)
+  if (shape === 'bob') {
+    strand(c, 'sd_l1', { pts: [[52, 22], [46, 36], [43, 50], [43.5, 61]], w: [8, 12, 10], lobes: 2, lobeLen: 8, tb: 0.35, flame: 1.0, tipAt: 0.64, seed: 13, lean: -0.3 });
+    strand(c, 'sd_r1', { pts: [[76, 22], [82, 36], [85, 50], [84.5, 62]], w: [8, 12, 10], lobes: 2, lobeLen: 7, tb: 0.35, flame: -1.0, tipAt: 0.64, seed: 17, lean: 0.3 });
+    strand(c, 'sd_l2', { pts: [[54.5, 26], [51.5, 38], [51, 49]], w: [4, 7, 3], lobes: 1, tb: 0.35, flame: 0.8, seed: 19, tipAt: 0.7, tip2: false });
+    strand(c, 'sd_r2', { pts: [[73.5, 26], [76.5, 38], [77, 48]], w: [4, 7, 3], lobes: 1, tb: 0.35, flame: -0.8, seed: 23, tipAt: 0.7, tip2: false });
+  } else {
+    strand(c, 'sd_l1', { pts: [[52, 22], [46, 38], [42.5, 54], [42, 68], [44, 80]], w: [7, 11, 9], lobes: 2, lobeLen: 9, tb: 0.34, flame: 1.2, tipAt: 0.7, seed: 13, lean: -0.3 });
+    strand(c, 'sd_r1', { pts: [[76, 22], [82, 38], [86, 54], [87, 68], [85.5, 80]], w: [7, 11, 9], lobes: 2, lobeLen: 8, tb: 0.34, flame: -1.2, tipAt: 0.7, seed: 17, lean: 0.3 });
+    strand(c, 'sd_l2', { pts: [[54.5, 26], [51, 42], [49.5, 58], [50.5, 70]], w: [4.5, 7, 3], lobes: 1, tb: 0.35, flame: 1.1, seed: 19, tipAt: 0.7, tip2: false });
+    strand(c, 'sd_r2', { pts: [[73.5, 26], [77, 42], [79, 56], [78, 69]], w: [4.5, 7, 3], lobes: 1, tb: 0.35, flame: -1.1, seed: 23, tipAt: 0.7, tip2: false });
+  }
+}
+
+function fringeS(c, shape) {
+  const dome = [[64, 14.2], [72.4, 15], [78, 19.6], [79.6, 26.4], [77, 24.6, 1], [70.5, 21.4], [64, 20.4], [57.5, 21.4], [51, 24.6, 1], [48.4, 26.4], [50, 19.6], [55.6, 15]];
+  c.add('fr_dome', cr(c.M(dome)), 'H1', { shade: sh('H2', 2.4, 1.6), line: { col: 'H3' },
+    det: [{ shape: [cr(c.M([[54.4, 21], [59, 16.8], [66, 16.2], [72, 17.6], [66, 18.6], [59.6, 19.4], [55.4, 22.6]]))], col: 'HL' }, { shape: [cr(c.M([[73.5, 19], [76, 21.6], [75.4, 22.6], [73.2, 20.8]]))], col: 'HL' }] });
+  c.fringe.push('fr_dome');
+  const F = (id, o) => { strand(c, id, { lobes: 1, tb: 0.3, hl: o.w[1] >= 8, ...o }); c.fringe.push(id); };
+  if (shape === 'bob') { // franja repartida de lado, mechas largas para a direita
+    F('fr_1', { pts: [[60, 16], [53, 19.5], [49.5, 27], [49, 38]], w: [6, 10, 3], flame: 0.8, tipAt: 0.7, tip2: false, seed: 31 });
+    F('fr_2', { pts: [[61, 16], [56, 20.5], [54.5, 26], [55.5, 31.5]], w: [5, 8.5, 2], flame: 0.7, tipAt: 0.72, tip2: false, seed: 33 });
+    F('fr_3', { pts: [[62, 16], [60, 21], [59.5, 26], [61, 30]], w: [4, 6, 2], flame: 0.4, tipAt: 0.75, tip2: false, seed: 35 });
+    F('fr_4', { pts: [[62.5, 16], [66, 20], [70, 24], [73.5, 26.6]], w: [5, 8, 2], flame: -0.5, tipAt: 0.7, tip2: false, seed: 37 });
+    F('fr_5', { pts: [[63.4, 15.8], [70, 17.4], [75, 22], [78, 30], [78.6, 40]], w: [6, 11, 3], flame: -1.0, tipAt: 0.7, tip2: false, seed: 39 });
+    F('fr_w', { pts: [[64.5, 15.6], [65, 20.5], [64.2, 25.4], [65.4, 28.6]], w: [3.5, 4.4, 1.4], flame: 0.5, layer: 'white', hl: false, seed: 41 });
+  } else {
+    F('fr_1', { pts: [[62, 16], [55, 19.5], [51, 27], [50.5, 39]], w: [6, 10, 3], flame: 0.9, tipAt: 0.68, tip2: false, seed: 31 });
+    F('fr_2', { pts: [[62.6, 16], [57.5, 21], [55.6, 25.6], [56.4, 29.2]], w: [4.4, 8, 2], flame: 0.6, tipAt: 0.7, tip2: false, seed: 33 });
+    F('fr_w', { pts: [[63.4, 15.8], [62.6, 20.6], [62.4, 25], [63.4, 28.6]], w: [3.2, 4.6, 1.4], flame: 0.4, layer: 'white', hl: false, seed: 41 });
+    F('fr_3', { pts: [[65.2, 16], [66.4, 20.6], [67, 25], [68.8, 28]], w: [4, 6.4, 2], flame: -0.4, tipAt: 0.72, tip2: false, seed: 35 });
+    F('fr_4', { pts: [[66, 16], [71, 19.4], [73.6, 24.5], [74.6, 30.4]], w: [4.6, 8, 2], flame: -0.8, tipAt: 0.7, tip2: false, seed: 37 });
+    F('fr_5', { pts: [[66.6, 15.6], [73, 17.8], [77.4, 23.5], [78.8, 32], [78.4, 40.5]], w: [6, 10, 3], flame: -1.0, tipAt: 0.68, tip2: false, seed: 39 });
+  }
+  // arrepio (ahoge) e grampo
+  c.add('ahoge', cr(c.M([[65.4, 16.4], [64.6, 13.6], [66.6, 11.2], [70, 11.4, 1], [67.8, 13.6], [68.2, 16.6]])), 'H1', { shade: sh('H2', 1, 1), line: { col: 'H3', sides: 'br' } });
+  c.add('clip', rpoly(c.M([[72.4, 26], [74.4, 26], [74.4, 28.2], [76.6, 28.2], [76.6, 30.2], [74.4, 30.2], [74.4, 32.4], [72.4, 32.4], [72.4, 30.2], [70.2, 30.2], [70.2, 28.2], [72.4, 28.2]]), 0.3, 2), 'gold', {});
+}
+
+// ------------------------------------------------------------------ rosto (S)
+function bowPixel(c, x, y, k) { c.stamp(x, y, k); }
+function mouthStamps(c, kind, x0, y, mirrorable = true) {
+  // x0 = coluna esquerda; centro de simetria x=64 (colunas 62..65 para 4 px)
+  const P = {
+    smile: [[0, 0, 'ink'], [1, 1, 'ink'], [2, 1, 'ink'], [3, 0, 'ink']],
+    flat: [[0, 1, 'ink'], [1, 1, 'ink'], [2, 1, 'ink'], [3, 1, 'ink']],
+    frown: [[0, 1, 'ink'], [1, 0, 'ink'], [2, 0, 'ink'], [3, 1, 'ink']],
+    open: [[1, 0, 'ink'], [2, 0, 'ink'], [0, 1, 'ink'], [3, 1, 'ink'], [1, 1, 'SB'], [2, 1, 'SB'], [1, 2, 'ink'], [2, 2, 'ink']],
+    open_smile: [[0, 0, 'ink'], [1, 0, 'ink'], [2, 0, 'ink'], [3, 0, 'ink'], [1, 1, 'ink'], [2, 1, 'ink'], [1, 2, 'SB'], [2, 2, 'SB']],
+  }[kind];
+  for (const [dx, dy, k] of P) c.stamp(x0 + dx, y + dy, k);
+}
+function eyePart(c, id, cx, cy, s, ex, pupil, faceId, opts = {}) {
+  const rx = (opts.rx ?? 4.3) * (ex.big ? 1.12 : 1), ry = (opts.ry ?? 4.9) * (ex.big ? 1.12 : 1);
+  const [gx, gy] = ex.gaze, lid = ex.lid;
+  const gxs = c.mir ? -gx : gx; // olhar para a mesma direcao fisica do desenho (espelha com a vista)
+  const icx = cx + gxs, icy = cy + 0.6 + gy;
+  const lashPts = (extra = 0) => [[cx - s * rx * 1.02, cy + 0.2 + lid * 0.4], [cx - s * rx * 0.6, cy - ry * 0.78 + lid * 0.7], [cx, cy - ry - 0.3 + lid], [cx + s * rx * 0.62, cy - ry * 0.8 + lid * 0.8], [cx + s * rx * 1.05, cy - 0.7 + lid * 0.5], [cx + s * (rx * 1.05 + 1.8 + extra), cy - 2.4 + lid * 0.4]];
+  if (ex.eye === 'happy') {
+    const arc = cr([[cx - s * rx * 1.05, cy + 1.4], [cx - s * rx * 0.5, cy - 1.2], [cx, cy - 2.4], [cx + s * rx * 0.55, cy - 1.0], [cx + s * rx * 1.1, cy + 1.6]], { closed: false, n: 8 });
+    c.add(id + '_arc', stroke(arc, (t) => 1.5 - 0.4 * Math.abs(t - 0.5), true), 'ink', {});
+    return;
+  }
+  const scl = ellipse(cx, cy, rx, ry, 0, 32);
+  const dets = [];
+  dets.push({ shape: [ellipse(icx, icy, 3.35, 4.3, 0, 28)], col: 'ED' });
+  dets.push({ shape: [ellipse(icx, icy + 1.0, 3.2, 3.3, 0, 28)], col: 'EI' });
+  dets.push({ shape: [ellipse(icx, icy + 3.0, 2.3, 1.3, 0, 24)], col: 'EL' });
+  let pr;
+  if (pupil === 'cross') { const px = Math.floor(icx), py = Math.floor(icy + 0.8); dets.push({ shape: [ellipse(px + 0.5, py + 0.5, 2.3, 2.3, 0, 20)], col: 'ink' }); pr = { px, py }; }
+  else dets.push({ shape: [ellipse(icx, icy + 0.7, 1.4, 2.2, 0, 20)], col: 'ink' });
+  if (lid > 0) dets.push({ shape: [[[cx - rx - 2, cy - ry - 2], [cx + rx + 2, cy - ry - 2], [cx + rx + 2, cy - ry + lid + 0.3 * s], [cx, cy - ry + lid + 0.6], [cx - rx - 2, cy - ry + lid - 0.3 * s]]], col: 'S2' });
+  c.add(id, scl, 'EW', { det: dets });
+  c.add(id + '_lash', stroke(cr(lashPts(), { closed: false, n: 6 }), (t) => (t < 0.85 ? 1.5 - 0.3 * Math.abs(t - 0.4) : 1.1), true), 'ink', {});
+  c.add(id + '_low', stroke(cr([[cx - s * rx * 0.2, cy + ry - 0.2], [cx + s * rx * 0.55, cy + ry - 0.35], [cx + s * rx * 1.0, cy + ry - 1.3]], { closed: false, n: 5 }), 0.8, true), 'ink', {});
+  // brilhos em grade de pixel (coordenadas fisicas finais; luz sempre de cima-esquerda): 2x2 e 1x1
+  const put = (x, y, k = 'EW') => c.stamps.push([x, y, k]);
+  const g2x = Math.round(icx - 3.0), g2y = Math.round(icy - 3.6);
+  put(g2x, g2y); put(g2x + 1, g2y); put(g2x, g2y + 1); put(g2x + 1, g2y + 1);
+  put(Math.round(icx + 1.8), Math.round(icy + 2.6));
+  if (pr) for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) put(pr.px + dx, pr.py + dy);
+}
+function brow(c, id, cx, cy, s, bo) { // sobrancelha em tinta fixa; bo = [deslocamento y, inclinacao (positivo = canto interno desce)]
+  const [dy, tilt] = bo, y = cy - 8.6 + dy;
+  const pts = [[cx - s * 3.8, y + tilt * 0.9 * s * -1], [cx, y - 0.9 + (tilt > 0 ? 0.3 : 0)], [cx + s * 3.6, y + 0.6 + tilt * 0.9 * s]];
+  c.add(id, stroke(cr(pts, { closed: false, n: 6 }), (t) => 1.4 - 0.5 * t, true), 'ink', {});
+}
+function faceS(c) {
+  const v = c.v, ex = PAL.expr[v.expr];
+  const faceD = [[64, 20.5], [70.6, 21.4], [75, 25.2], [76.4, 31], [75.8, 37.4], [73, 42.8], [68.6, 47.4], [64, 49.2], [59.4, 47.4], [55, 42.8], [52.2, 37.4], [51.6, 31], [53, 25.2], [57.4, 21.4]];
+  const dets = [];
+  if (ex.blush) dets.push({ shape: [ellipse(55.8, 41.2, 2.6, 1.2), ellipse(72.2, 41.2, 2.6, 1.2)], col: 'SB' });
+  c.add('neck', rpoly(c.M([[60.4, 44], [67.6, 44], [67.8, 51], [60.2, 51]]), 1, 3), 'S1', { shade: sh('S2', 0, 0), cast: [{ from: 'face', dx: 0, dy: 3.4, col: 'S2' }], line: { col: 'ink', sides: 'br' } });
+  c.add('face', cr(c.M(faceD)), 'S1', { shade: sh('S2', 2.0, 1.2), cast: c.fringe.map((f) => ({ from: f, dx: 0.5, dy: 2.4, col: 'S2' })), det: dets, line: { col: 'ink' } });
+  const eyes = (c.view === 's') ? [[57.6, 35.8, -1], [70.4, 35.8, 1]] : [];
+  eyes.forEach(([cx, cy, s], i) => eyePart(c, 'eye' + i, c.X(cx), cy, c.mir ? -s : s, ex, v.pupil, 'face'));
+  if (ex.eye !== 'happy' || true) { /* sobrancelhas */ }
+  c.add('brow0', stroke(cr([[54.2, 27.4 + ex.brow[0][0] - ex.brow[0][1] * 0.8], [57.4, 26.4 + ex.brow[0][0]], [61.2, 27.2 + ex.brow[0][0] + ex.brow[0][1] * 1.2]], { closed: false, n: 6 }), (t) => 1.4 - 0.5 * t, true), 'ink', {});
+  c.add('brow1', stroke(cr([[73.8, 27.4 + ex.brow[1][0] + ex.brow[1][1] * 0.8], [70.6, 26.4 + ex.brow[1][0]], [66.8, 27.2 + ex.brow[1][0] - ex.brow[1][1] * 1.2]], { closed: false, n: 6 }), (t) => 1.4 - 0.5 * t, true), 'ink', {});
+  // nariz (2 px, simetrico), boca (4 px simetrica)
+  c.stamp(63, 40, 'S2'); c.stamp(64, 40, 'S2');
+  mouthStamps(c, ex.mouth, 62, 44);
+}
+
+// ------------------------------------------------------------------ corpo (S)
+function scallop(x0, x1, y, n, depth, down = true) { const pts = []; for (let i = 0; i < n; i++) { const a = x0 + ((x1 - x0) * i) / n, b = x0 + ((x1 - x0) * (i + 1)) / n; for (let s = 0; s <= 6; s++) { const t = s / 6; pts.push([a + (b - a) * t, y + (down ? 1 : -1) * Math.sin(Math.PI * t) * depth]); } } return pts; }
+function bodyS(c) {
+  const v = c.v;
+  // ---- pernas: contraposto (peso na perna esquerda; direita relaxada, joelho para dentro, pe mais a frente)
+  const legL = [[54.6, 106], [64.4, 106], [64, 122], [63.4, 136], [62.9, 146.4], [62, 152], [61.9, 160], [60.8, 168], [60.2, 175], [55.4, 175], [55.2, 168], [54.4, 160], [54.4, 152], [53.8, 146.4], [53.8, 136], [54, 122]];
+  const legR = [[64.6, 106], [74.4, 106], [74.6, 122], [74.4, 136], [73.9, 146], [72.6, 152], [72.6, 160], [72.5, 168], [72.8, 175.4], [67.8, 175.4], [67.6, 168], [66, 160], [65.4, 152], [64.4, 146], [64.2, 136], [64.4, 122]];
+  const lace = (x0, x1, y) => [...scallop(x0, x1, y, 4, 1.6), [x1, y - 3], [x0, y - 3]];
+  for (const [nm, leg] of [['L', legL], ['R', legR]]) {
+    const xs = leg.map((p) => p[0]), a = Math.min(...xs) - 1, b = Math.max(...xs) + 1;
+    const lp = cr(leg), skin = clipY(lp, 120.6, false), stk = clipY(lp, 120.6, true);
+    c.add('legs_' + nm, skin, 'S1', { shade: sh('S2', 1.8, 0), cast: [], line: null });
+    c.add('stock_' + nm, stk, 'stock', { shade: sh('skirtD', 2.0, 0.6), det: [{ shape: [lace(a, b, 121.4)], col: 'lace' }, { shape: [[[a, 125.6], [b, 125.6], [b, 126.6], [a, 126.6]], [[a, 168], [b, 168], [b, 170], [a, 170]]], col: 'skirtD' }, { shape: [ellipse(nm === 'L' ? 58.8 : 69.2, 147, 2.6, 2.2)], col: 'laceD' }, { shape: [ellipse(nm === 'L' ? 59.6 : 70, 147.6, 2.6, 2.2)], col: 'stock' }], line: null });
+  }
+  // ---- sapatos Mary Jane
+  const shoe = (id, pts, ox, y0) => c.add(id, cr(pts), 'dressD', { shade: sh('ink', 1.6, 1.0), det: [{ shape: stroke([[ox - 3.4, y0 + 3.4], [ox, y0 + 4.6], [ox + 3.4, y0 + 3.4]], 1.2), col: 'gold' }, { shape: [ellipse(ox, y0 + 4.5, 1.1, 1.1)], col: 'gold' }, { shape: [ellipse(ox - 1.8, y0 + 6.3, 2.4, 0.9, -0.2)], col: 'skirt' }], line: { col: 'ink', sides: 'all' } });
+  shoe('shoe_L', [[53.8, 172], [60, 172], [60.6, 175.4], [62.2, 178], [62, 181.2], [56.6, 182], [51.6, 181.4], [50.8, 178.6], [52, 175.6]], 56.4, 172);
+  shoe('shoe_R', [[66.4, 172.6], [72.6, 172.6], [73.2, 176], [75, 178.6], [75.2, 182], [69.8, 183.2], [64.8, 182.4], [64.6, 178.6], [65.2, 175.6]], 69.4, 173);
+  // ---- saia: anagua (babado claro), saia em sino com dobras, camada de babado, avental
+  const hemL = 108, hemR = 109.2, sk = 31;
+  const pet = [[55, 92], [64, 91.4], [73, 92], [82, 99], [92, 108], [98, 114.4], ...scallop(98, 30, 114.4, 11, 2.4), [30, 114.4], [36, 108], [46, 99]];
+  c.add('petti', c.M(pet), 'lace', { shade: sh('laceD', 2.2, 1.6), line: { col: 'laceD' } });
+  const skirtP = [[57.4, 77], [70.6, 77], [77, 86], [85, 97], [90.6, hemR], [64, hemR + 2.4], [37.4, hemL], [43, 97], [51, 86]];
+  const fold = (x0, x1, xt) => [[xt, 78], [x0, hemL + 3], [x1, hemL + 3]];
+  c.add('skirt', cr(c.M(skirtP), { n: 5 }), 'dress', { shade: sh('dressD', 2.6, 1.4), det: [{ shape: [fold(42, 50, 59), fold(54, 61, 62.4), fold(67, 74, 66.4), fold(78, 86, 70)].map((p) => c.M(p)), col: 'dressD' }], line: { col: 'dressD' } });
+  const tier = [[39.6, 100.4], [64, 97.8], [88.4, 100.4], [91.4, hemR + 1.6], ...scallop(91.4, 36.6, hemL + 4.4, 10, 2.6), [36.6, hemL + 1.6]];
+  c.add('tier', cr(c.M(tier), { n: 3 }), 'skirt', { shade: sh('skirtD', 2.2, 1.3), det: [{ shape: Array.from({ length: 9 }, (_, i) => c.M([[42.4 + i * 5.4, 101.4], [43.6 + i * 5.4, 101.4], [43.8 + i * 5.4, hemL + 4.6], [42.6 + i * 5.4, hemL + 4.6]])), col: 'skirtD' }], line: { col: 'skirtD' } });
+  c.add('apron', c.M([[59.6, 77], [68.4, 77], [73.4, 100.4], [54.6, 100.4]]), 'dressD', { shade: sh('ink', 1.6, 1.0), det: [{ shape: [c.M([[63, 88], [65, 88], [65, 90.4], [67.4, 90.4], [67.4, 92.4], [65, 92.4], [65, 96.6], [63, 96.6], [63, 92.4], [60.6, 92.4], [60.6, 90.4], [63, 90.4]])], col: 'gold' }], line: { col: 'ink' } });
+  // ---- tronco: blusa, espartilho, botoes, pesponto em tracos de 2 px
+  const sy = [0.9, -0.4]; // ombros inclinados (contraposto)
+  const torso = [[53.4, 50.4 + sy[0]], [58.4, 48.2], [64, 49.6], [69.6, 48.2], [74.6, 50.4 + sy[1]], [75.6, 57], [73.6, 65], [70.8, 73], [71, 80.6], [57, 80.6], [57.2, 73], [54.6, 65], [52.4, 57.8]];
+  c.add('torso', rpoly(c.M(torso), 1.4, 3), 'laceD', { shade: sh('skirt', 2.2, 0.8), line: { col: 'ink', sides: 'br' } });
+  c.add('bodice', rpoly(c.M([[56.4, 69.6], [71.6, 69.6], [72.2, 81.6], [55.8, 81.6]]), 0.8, 2), 'dress', { shade: sh('dressD', 1.6, 0.8), det: [{ shape: [stroke(c.M([[60, 71.5], [68, 79.6]]), 0.9), stroke(c.M([[68, 71.5], [60, 79.6]]), 0.9)].flat(), col: 'laceD' }, { shape: [[[55, 69], [73, 69], [73, 70.6], [55, 70.6]]].map((p) => c.M(p)), col: 'gold' }], line: { col: 'dressD' } });
+  c.add('buttons', [[60.2, 62.4], [67.8, 62.4], [60.4, 66.4], [67.6, 66.4]].flatMap(([x, y]) => [ellipse(c.X(x), y, 1.3, 1.3, 0, 10)]), 'gold', {});
+  // ---- gola e laco
+  c.add('collar', cr(c.M([[54.4, 50.4], [59.6, 47.2], [64, 52], [68.4, 47.2], [73.6, 50.4], [71.6, 58.4], [64, 66], [56.4, 58.4]]), { n: 4 }), 'dress', { shade: sh('dressD', 1.4, 0.8), det: [{ shape: [stroke(c.M([[56.4, 53], [64, 62.6], [71.6, 53]]), 1.0)].flat(), col: 'lace' }], line: { col: 'dressD' } });
+  const bowS = { shade: sh('ribD', 1.3, 0.9), line: { col: 'ribD' } };
+  c.add('bow_l', cr(c.M([[64, 54.6], [59.2, 49.6], [54.8, 51.4], [54.2, 55.6], [58.4, 58], [62.8, 56.8]]), { n: 5 }), 'rib', bowS);
+  c.add('bow_r', cr(c.M([[64, 54.6], [68.8, 49.6], [73.2, 51.4], [73.8, 55.6], [69.6, 58], [65.2, 56.8]]), { n: 5 }), 'rib', bowS);
+  c.add('bow_t1', cr(c.M([[62.6, 56], [60.2, 64.4], [63, 62.6], [64.4, 57.4, 1]]), { n: 5 }), 'rib', bowS);
+  c.add('bow_t2', cr(c.M([[65.4, 56], [68, 65.4], [64.8, 63], [63.6, 57.4, 1]]), { n: 5 }), 'rib', bowS);
+  c.add('bow_k', rpoly(c.M([[62.2, 52.6], [65.8, 52.6], [66, 56.4], [62, 56.4]]), 1.2, 3), 'rib', { shade: sh('ribD', 0.9, 0.9), line: { col: 'ribD' } });
+  // ---- bracos: esquerdo pendurado, direito com a mao na cintura; maos com dedos separados e polegar
+  const cuff = (x0, x1, y, n) => [[x0, y], [x1, y + 0.6], ...scallop(x1, x0, y + 3.8, n, 1.6)];
+  c.add('slv_L', cr(c.M([[52.6, 51.5], [48.6, 52], [45.8, 56.6], [44.4, 64], [43.8, 72], [44.4, 80], [45.8, 86], [53.2, 86.4], [52.4, 78], [51.6, 70], [52.2, 62], [53.4, 56.4]]), { n: 5 }), 'dress', { shade: sh('dressD', 1.8, 0.4), line: { col: 'dressD' } });
+  c.add('hand_L', cr(c.M([[45.4, 88.4], [52.6, 88.6], [53.6, 93.4], [52.8, 98], [51.8, 101.8, 1], [50.4, 98.4], [49.8, 102.4, 1], [48.6, 98.6], [47.4, 101.8, 1], [46.4, 98], [45.2, 94]]), { n: 4 }), 'S1', { shade: sh('S2', 1.2, 0.5), line: { col: 'ink', sides: 'all' } });
+  c.add('thumb_L', cr(c.M([[52.4, 90], [55.2, 92.6], [55.6, 96], [54, 97], [52.6, 94.4]]), { n: 4 }), 'S1', { shade: sh('S2', 0.8, 0.4), line: { col: 'ink', sides: 'all' } });
+  c.add('cuff_L', c.M(cuff(44, 54.2, 84, 3)), 'lace', { shade: sh('laceD', 1.4, 0.8), line: { col: 'laceD' } });
+  c.add('slv_R', cr(c.M([[75.4, 51.2], [79.8, 52], [83.6, 56.8], [87, 63.6], [89.4, 70], [88.6, 74], [85, 77.8], [80.4, 81.4], [77.4, 83.2], [73.8, 80], [78.4, 76.2], [81.4, 72.4], [81.6, 67.6], [79.4, 61.8], [76.6, 57], [74.6, 55.4]]), { n: 5 }), 'dress', { shade: sh('dressD', 1.6, 1.0), line: { col: 'dressD' } });
+  c.add('hand_R', cr(c.M([[68.4, 79.4], [73.6, 78.4], [75.4, 82.4], [74.8, 87.4, 1], [73.4, 85], [72.4, 88, 1], [71.2, 85.2], [70, 87.8, 1], [69, 84.4], [67.8, 82]]), { n: 4 }), 'S1', { shade: sh('S2', 1.1, 0.7), line: { col: 'ink', sides: 'all' } });
+  c.add('cuff_R', c.M([[75.4, 77.2], [80.2, 78.8], [80.8, 82.2], [77.8, 84], [74.4, 81]]), 'lace', { shade: sh('laceD', 1.2, 0.8), line: { col: 'laceD' } });
+}
+
+// ------------------------------------------------------------------ montagem S
+function buildS(variant) {
+  const c = ctxNew(variant, 's');
+  hairBackS(c, variant.shape);
+  bodyS(c);
+  faceS(c);
+  hairFrontS(c, variant.shape);
+  fringeS(c, variant.shape);
+  const face = c.parts.find((p) => p.id === 'face'); face.cast = c.fringe.map((f) => ({ from: f, dx: 0.5, dy: 2.4, col: 'S2' }));
+  const br = c.parts.filter((p) => p.id.startsWith('brow')); c.parts = c.parts.filter((p) => !p.id.startsWith('brow')); c.parts.push(...br);
+  return c;
+}
+
+import { buildE } from './personagem_flat_e.mjs';
+export function buildVariant(variant, view) { return view === 's' ? buildS(variant) : buildE(variant, view, { strand, ctxNew, hairBackS, scallop, eyePart, mouthStamps, PAL, sh, LIGHT }); }
+
+export function palFor(v) {
+  const o = PAL.outfit, h = PAL.hair[v.hair], s = PAL.skin[v.skin], e = PAL.eyes[v.eyes];
+  return { ink: o.ink, H1: h.H1, H2: h.H2, H3: h.H3, HL: h.HL, T1: h.T1, T2: h.T2, S1: s.S1, S2: s.S2, SB: s.SB, EW: '#ffffff', EI: e.EI, ED: e.ED, EL: e.EL,
+    dress: o.dress, dressD: o.dressD, skirt: o.skirt, skirtD: o.skirtD, lace: o.lace, laceD: o.laceD, rib: o.rib, ribD: o.ribD, gold: o.gold, stock: o.stock };
+}
+
+const mapPts = (sp, dy) => (typeof sp[0] === 'number' ? [sp[0], sp[1] + dy, ...(sp.length > 2 ? [sp[2]] : [])] : sp.map((q) => mapPts(q, dy)));
+export function renderVariant(v, view) {
+  const c = buildVariant(v, view), pal = palFor(v);
+  const DY = PAL.layout.dy; // sobe o quadro todo: contorno inferior (2-4 px) faz a ultima linha opaca cair em y=184
+  const SQ = PAL.layout.legSqueeze, warp = (q) => [q[0], q[1] + DY - (q[1] < 138 ? 0 : SQ * Math.min(1, (q[1] - 138) / 37)), ...(q.length > 2 ? [q[2]] : [])];
+  const mapW = (sp) => (typeof sp[0] === 'number' ? warp(sp) : sp.map(mapW));
+  for (const p of c.parts) { const leg = /^(legs_|stock_|shoe_)/.test(p.id); const f = leg ? mapW : (sp) => mapPts(sp, DY); p.shape = f(p.shape); for (const d of p.det ?? []) d.shape = f(d.shape); }
+  c.stamps = c.stamps.map(([x, y, k]) => [x, y + DY, k]);
+  const seed = view === 's' ? 1 : 2;
+  const out = renderFlat(c.parts, pal, { stamps: c.stamps, seed, shadow: { cx: 64, cy: 183.2 + DY + 1, rx: 23, ry: 4.4, alpha: 96 }, outline: { wMin: 2.0, wMax: 4.0 } });
+  out.meta = c.meta;
+  return out;
+}
+
+// ------------------------------------------------------------------ saida + lint que FALHA o gerador
+export function lintVariant(v, out, view) {
+  const errs = [], pal = palFor(v);
+  const L = lintColors(out.px, 24);
+  if (!L.ok) errs.push(`${v.id}_${view}: ${L.colors} cores > 24`);
+  const used = new Set(); for (let i = 0; i < out.px.length; i += 4) if (out.px[i + 3]) used.add([out.px[i], out.px[i + 1], out.px[i + 2]].join(','));
+  const palSet = new Set(Object.values(pal).map((h) => hex(h).join(',')));
+  for (const u of used) if (!palSet.has(u)) errs.push(`${v.id}_${view}: cor fora da paleta ${u}`);
+  const ink = hex(pal.ink);
+  for (let i = 0; i < out.px.length; i += 4) { const a = out.px[i + 3]; if (a > 0 && a < 255 && (out.px[i] !== ink[0] || out.px[i + 1] !== ink[1] || out.px[i + 2] !== ink[2])) { errs.push(`${v.id}_${view}: pixel semitransparente que nao e tinta`); break; } }
+  const r12 = contrast(pal.H1, pal.H2), r23 = contrast(pal.H2, pal.H3);
+  if (r12 < 1.6) errs.push(`${v.id}: H1/H2 ${r12.toFixed(2)} < 1,6`);
+  if (r23 < 1.5) errs.push(`${v.id}: H2/H3 ${r23.toFixed(2)} < 1,5`);
+  for (const k of ['H1', 'H2', 'H3', 'HL', 'T1', 'T2', 'S1', 'S2', 'SB', 'EW', 'EI', 'ED', 'EL', 'dress', 'dressD', 'skirt', 'skirtD', 'lace', 'laceD', 'rib', 'ribD', 'gold', 'stock']) if (contrast(pal[k], pal.ink) < 1.35) errs.push(`${v.id}: ${k} nao e mais claro que a tinta (contraste ${contrast(pal[k], pal.ink).toFixed(2)})`);
+  for (const t of ['#37302f', '#39322f']) for (const k of ['H1', 'H2']) if (contrast(pal[k], t) < 3) errs.push(`${v.id}: ${k} x tile ${t} = ${contrast(pal[k], t).toFixed(2)} < 3`);
+  return errs;
+}
+
+export async function renderAll(outDir, { log = true, views = ['s', 'e', 'w'] } = {}) {
+  mkdirSync(outDir, { recursive: true });
+  const errs = [], res = {};
+  for (const v of PAL.variants) for (const view of views) {
+    const out = renderVariant(v, view);
+    errs.push(...lintVariant(v, out, view));
+    res[`${v.id}_${view}`] = out;
+    writeFileSync(join(outDir, `${v.id}_${view}.png`), out.png);
+    if (log) console.log('ok', v.id, view);
+  }
+  if (errs.length) { console.error('LINT FALHOU:\n' + errs.join('\n')); process.exitCode = 1; }
   return res;
 }
-// Pixels semitransparentes: o rasterizador devolve RGB nao pre-multiplicado com ruido de arredondamento; trava cada canal ao maximo do contorno (nao clareia nada; so tira ruido).
-export function clampAlpha(buf) {
-  const img = decodePng(buf), ink = [parseInt(INK.slice(1, 3), 16), parseInt(INK.slice(3, 5), 16), parseInt(INK.slice(5, 7), 16)];
-  for (let i = 0; i < img.px.length; i += 4) {
-    const a = img.px[i + 3];
-    if (a > 0 && a < 255) for (let k = 0; k < 3; k++) img.px[i + k] = Math.min(img.px[i + k], ink[k]);
-  }
-  return encodePng(img);
-}
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  await renderAll(process.argv[2] ? resolve(process.argv[2]) : join(ROOT, 'assets', 'sketches', 'personagem_flat'));
+  const dir = process.argv[2] ? resolve(process.argv[2]) : join(ROOT, 'assets', 'sketches', 'personagem_flat');
+  await renderAll(dir);
 }

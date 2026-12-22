@@ -1,77 +1,76 @@
-// Paineis de conferencia do esboco personagem_flat: 1x (tamanho do jogo), 3x (suave), recortes 8x (vizinho mais proximo) e teste sobre tiles reais.
-// Uso: node tools/sketch_sheet/personagem_flat_painel.mjs [pasta_esboco] [--refs=<ref1>,<ref2> --out=<arquivo>]
-//  - sem --refs: gera <pasta>/painel_1x_3x.png e <pasta>/teste_tiles.png (nada privado).
-//  - com --refs: gera so o painel PRIVADO em --out (refs na mesma altura de personagem); NUNCA aponte --out para dentro do repositorio.
-import { createRequire } from 'node:module';
+// Paineis de conferencia do esboco personagem_flat (rodada 2), SEM navegador: ampliacao sempre por vizinho mais proximo (nada e suavizado).
+// Uso: node tools/sketch_sheet/personagem_flat_painel.mjs [pasta_esboco]
+// Gera em <pasta>: painel_1x_3x.png, variantes.png, teste_tiles.png (3x, 6 variantes x 4 tiles), teste_tiles_1x.png, teste_tiles_ew.png (vistas E e W em floresta e lama, 3x).
+// O painel PRIVADO com as referencias fica fora do repositorio (scratchpad); este script nao as le.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { canvas, paste, decodePng, encodePng } from './flat_lib.mjs';
+import { PAL } from './personagem_flat.mjs';
 
-const require = createRequire(import.meta.url);
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..', '..');
-const args = process.argv.slice(2);
-const opt = (k) => args.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
-const DIR = resolve(args.find((a) => !a.startsWith('--')) ?? join(ROOT, 'assets', 'sketches', 'personagem_flat'));
-const refs = opt('refs')?.split(',');
-const OUT = opt('out');
-const PAL = JSON.parse(readFileSync(join(HERE, 'personagem_flat_paletas.json'), 'utf8'));
-const b64 = (p) => `data:image/${p.endsWith('.webp') ? 'webp' : 'png'};base64,${readFileSync(p).toString('base64')}`;
-const ap = (n) => b64(join(ROOT, 'assets', 'approved', n));
-const me = b64(join(DIR, 'opcao_1_s.png'));
-const variants = PAL.variants.map((v) => ({ id: v.id, src: b64(join(DIR, `var_${v.id}.png`)) }));
+const DIR = resolve(process.argv[2] ?? join(ROOT, 'assets', 'sketches', 'personagem_flat'));
+const img = (p) => decodePng(readFileSync(p));
+const ap = (n) => img(join(ROOT, 'assets', 'approved', n));
+const me = (id, view) => img(join(DIR, `${id}_${view}.png`));
+const save = (cv, name) => writeFileSync(join(DIR, name), encodePng({ w: cv.w, h: cv.h, px: cv.px }));
+const BG = [58, 66, 58, 255];
 
-// recortes 8x [rotulo, x, y, w, h]
-const CROPS = [['rosto', 44, 12, 40, 40], ['ponta do cabelo', 22, 84, 40, 36], ['maos e cintura', 38, 72, 62, 32], ['barra da saia', 28, 98, 72, 22], ['pernas e meia', 50, 118, 28, 30], ['pes e contorno', 46, 166, 36, 24]];
-const css = `body{margin:0;background:#2b2f36;color:#e8e6ee;font:12px sans-serif}.row{display:flex;gap:16px;align-items:flex-start;padding:10px 14px}.cap{font:12px sans-serif;color:#cfd3dc;margin:0 0 4px}
-.px{image-rendering:pixelated}.ck{background:#46604a}.crop{display:inline-block;overflow:hidden;background:#46604a;position:relative}`;
-const crop = (src, [lab, x, y, w, h], s) => `<div style="display:inline-block;margin:0 10px 10px 0"><div class="cap">${lab} (${s}x)</div><div class="crop" style="width:${w * s}px;height:${h * s}px"><img class="px" src="${src}" style="position:absolute;left:${-x * s}px;top:${-y * s}px;width:${128 * s}px;height:${192 * s}px"></div></div>`;
-// cena: grade de tiles em losango (128x84, centro do losango em (64,32)), pes do sprite no centro do tile
-function scene(tile, label, extra = '') {
-  const t = ap(`mundo/${tile}.png`), ox = 250, oy = 150, cells = [], sp = [];
-  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) cells.push(`<img class="px" src="${t}" style="position:absolute;left:${ox + (j - i) * 64}px;top:${oy + (i + j) * 32}px;z-index:${(i + j) * 10}">`);
-  const ent = (i, j, src, w, h, ax, ay) => `<img class="px" src="${src}" width="${w}" height="${h}" style="position:absolute;left:${ox + (j - i) * 64 + 64 - ax}px;top:${oy + (i + j) * 32 + 32 - ay}px;z-index:${(i + j) * 10 + 5}">`;
-  sp.push(ent(3, 1, ap('personagem/player_s.png'), 128, 192, 64, 184.3), ent(2, 2, me, 128, 192, 64, 184.3), ent(1, 3, ap('mundo/npc_merchant.png'), 154, 230, 77, 220.8), ent(2, 1, ap('mundo/forest_bush_1.png'), 64, 80, 32, 73.6), ent(1, 2, ap('mundo/prop_barrel.png'), 64, 64, 32, 56));
-  return `<div><div class="cap">${label}: jogador atual | novo | mercador aprovado | arbusto, barril (1x = pixels do PNG)</div><div style="position:relative;width:640px;height:430px;overflow:hidden;background:#1d2128">${cells.join('')}${sp.join('')}${extra}</div></div>`;
+// celula 1x: tiles isometricos (losangos 128x84) ao redor do tile central, sprite com os pes (64,184) no centro do losango
+function cell(cv, tileName, sprite, ox, oy, sc, w = 168, h = 250) {
+  const tile = ap(`mundo/${tileName}.png`);
+  const sub = canvas(w, h, [20, 22, 28, 255]);
+  // tile central: origem (20,158) => centro (84,200); vizinhos pela malha isometrica
+  for (const [dx, dy] of [[-128, 0], [128, 0], [0, -84], [0, 84], [-64, -42], [64, -42], [-64, 42], [64, 42], [-192, 42], [192, 42], [-64, -126], [64, -126], [-128, -84], [128, -84], [0, 0], [-192, -42], [192, -42], [-128, 84], [128, 84]].sort((p, q) => p[1] - q[1])) paste(sub, tile, 20 + dx, 158 + dy, 1);
+  paste(sub, sprite, 20, 200 - 184, 1);
+  paste(cv, sub, ox, oy, sc);
 }
 
-const { chromium } = require('playwright');
-const browser = await chromium.launch();
-const shot = async (html, file, w) => {
-  const page = await browser.newPage({ deviceScaleFactor: 1, viewport: { width: w, height: 800 } });
-  await page.setContent(`<html><head><style>${css}</style></head><body><div id="root" style="width:${w}px">${html}</div></body></html>`);
-  await page.waitForTimeout(300);
-  await page.locator('#root').screenshot({ path: file });
-  await page.close();
-};
-
-if (!refs) {
-  // ---- painel publico: 1x, 3x, recortes 8x, todas as variantes
-  const html = `<div class="row"><div><div class="cap">1x (128x192, tamanho do PNG do jogo) sobre cor de grama escura</div><div class="ck" style="padding:8px"><img class="px" src="${me}" width="128" height="192"></div></div>
-<div><div class="cap">3x (suave, como o jogo escalaria)</div><div class="ck" style="padding:8px"><img src="${me}" width="384" height="576"></div></div>
-<div><div class="cap">jogador atual (1x) e mercador aprovado (1x)</div><div class="ck" style="padding:8px;display:flex;gap:6px;align-items:flex-end"><img class="px" src="${ap('personagem/player_s.png')}" width="128" height="192"><img class="px" src="${ap('mundo/npc_merchant.png')}" width="154" height="230"></div></div></div>
-<div class="row" style="flex-wrap:wrap">${CROPS.map((c) => crop(me, c, 8)).join('')}</div>
-<div class="row"><div><div class="cap">todas as variantes, 1x</div><div class="ck" style="padding:8px;display:flex;gap:4px">${variants.map((v) => `<img class="px" src="${v.src}" width="128" height="192">`).join('')}</div></div></div>
-<div class="row"><div><div class="cap">todas as variantes, 3x (suave)</div><div class="ck" style="padding:8px;display:flex;gap:6px">${variants.slice(0, 3).map((v) => `<img src="${v.src}" width="384" height="576">`).join('')}</div></div></div>
-<div class="row"><div class="ck" style="padding:8px;display:flex;gap:6px">${variants.slice(3).map((v) => `<img src="${v.src}" width="384" height="576">`).join('')}</div></div>`;
-  await shot(html, join(DIR, 'painel_1x_3x.png'), 1280);
-  await shot(`<div class="row">${scene('tile_forest_1', 'tile_forest_1')}${scene('tile_road_1', 'tile_road_1')}</div><div class="row">${scene('tile_plaza_1', 'tile_plaza_1')}${scene('tile_mud_1', 'tile_mud_1')}</div>
-<div class="row"><div><div class="cap">3x sobre tile_forest_1 (3x3 tiles)</div><div style="position:relative;width:1150px;height:820px;overflow:hidden;background:#1d2128;zoom:1">${(() => {
-    const t = ap('mundo/tile_forest_1.png'); let s = '';
-    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) s += `<img src="${t}" style="position:absolute;left:${500 + (j - i) * 192}px;top:${290 + (i + j) * 96}px;width:384px;height:252px;z-index:${(i + j) * 10}">`;
-    return s + `<img src="${me}" style="position:absolute;left:500px;top:${290 + 192 + 96 - 553}px;width:384px;height:576px;z-index:50">`;
-  })()}</div></div></div>`, join(DIR, 'teste_tiles.png'), 1320);
-} else {
-  // ---- painel privado: refs na mesma altura de personagem (170 px de altura util do esboco a 1x)
-  const r1 = b64(refs[0]), r2 = b64(refs[1]);
-  const H1 = 170; // altura (pixels do esboco) do personagem de 15 a 185
-  const R1 = { x: 150, y: 140, w: 410, h: 660, ch: 635 }; // recorte da ref 1 e altura do personagem nela
-  const R2 = { x: 52, y: 22, w: 46, h: 62, ch: 56 };
-  const refBox = (src, R, s, label) => { const k = (H1 * s) / R.ch; return `<div><div class="cap">${label}</div><div class="ck" style="padding:8px"><div style="width:${R.w * k}px;height:${R.h * k}px;overflow:hidden;position:relative"><img src="${src}" style="position:absolute;left:${-R.x * k}px;top:${-R.y * k}px;width:${(src === r1 ? 721 : 261) * k}px"></div></div></div>`; };
-  const html = `<div class="row">${refBox(r1, R1, 1, 'ref 1 (1x, mesma altura)')}${refBox(r2, R2, 1, 'ref 2 DST (1x)')}<div><div class="cap">novo (1x)</div><div class="ck" style="padding:8px"><img class="px" src="${me}" width="128" height="192"></div></div><div><div class="cap">atual (1x)</div><div class="ck" style="padding:8px"><img class="px" src="${ap('personagem/player_s.png')}" width="128" height="192"></div></div></div>
-<div class="row">${refBox(r1, R1, 3, 'ref 1 (3x)')}${refBox(r2, R2, 3, 'ref 2 DST (3x)')}<div><div class="cap">novo (3x)</div><div class="ck" style="padding:8px"><img src="${me}" width="384" height="576"></div></div></div>
-<div class="row" style="flex-wrap:wrap">${CROPS.map((c) => crop(me, c, 8)).join('')}</div>`;
-  await shot(html, resolve(OUT), 1700);
+// ---------------------------------------------------------------- teste_tiles: TODAS as variantes (S), 3x, 4 tiles; e 1x
+const TILES = ['tile_forest_1', 'tile_road_1', 'tile_plaza_1', 'tile_mud_1'];
+{
+  const sc = 3, w = 168, h = 250, gap = 6, V = PAL.variants;
+  const cv = canvas(V.length * (w * sc + gap) + gap, TILES.length * (h * sc + gap) + gap, [8, 8, 10, 255]);
+  TILES.forEach((t, r) => V.forEach((v, c) => cell(cv, t, me(v.id, 's'), gap + c * (w * sc + gap), gap + r * (h * sc + gap), sc)));
+  save(cv, 'teste_tiles.png');
+  const c1 = canvas(V.length * (w + 4) + 4, TILES.length * (h + 4) + 4, [8, 8, 10, 255]);
+  TILES.forEach((t, r) => V.forEach((v, c) => cell(c1, t, me(v.id, 's'), 4 + c * (w + 4), 4 + r * (h + 4), 1)));
+  save(c1, 'teste_tiles_1x.png');
+  // vistas E e W, floresta e lama
+  const ce = canvas(V.length * (w * sc + gap) + gap, 4 * (h * sc + gap) + gap, [8, 8, 10, 255]);
+  [['tile_forest_1', 'e'], ['tile_forest_1', 'w'], ['tile_mud_1', 'e'], ['tile_mud_1', 'w']].forEach(([t, vw], r) => V.forEach((v, c) => cell(ce, t, me(v.id, vw), gap + c * (w * sc + gap), gap + r * (h * sc + gap), sc)));
+  save(ce, 'teste_tiles_ew.png');
 }
-await browser.close();
+
+// ---------------------------------------------------------------- variantes.png: 6 variantes x (S, E, W) a 2x sobre fundo neutro
+{
+  const sc = 2, V = PAL.variants, cw = 128 * sc + 6, ch = 192 * sc + 6;
+  const cv = canvas(V.length * cw + 6, 3 * ch + 6, BG);
+  V.forEach((v, c) => ['s', 'e', 'w'].forEach((vw, r) => paste(cv, me(v.id, vw), 6 + c * cw, 6 + r * ch, sc)));
+  save(cv, 'variantes.png');
+}
+
+// ---------------------------------------------------------------- painel_1x_3x.png
+{
+  const V = PAL.variants, pS = ap('personagem/player_s.png'), pE = ap('personagem/player_e.png'), merc = ap('mundo/npc_merchant.png'), inn = ap('mundo/npc_innkeeper.png');
+  const cv = canvas(2760, 2150, BG);
+  // linha 1 (1x, tamanho do jogo): jogador atual (S, E), mercador, estalajadeira, e as 6 variantes S + 3 vistas da 1a
+  let x = 10; const y1 = 10;
+  for (const s of [pS, pE, merc, inn]) { paste(cv, s, x, y1 + (240 - s.h), 1); x += s.w + 8; }
+  x += 20;
+  for (const v of V) { paste(cv, me(v.id, 's'), x, y1 + 48, 1); x += 136; }
+  paste(cv, me(V[0].id, 'e'), x, y1 + 48, 1); x += 136; paste(cv, me(V[0].id, 'w'), x, y1 + 48, 1);
+  // linha 2 (3x vizinho mais proximo): jogador atual, mercador, novo S/E/W (var 1), novo S (var 2, 3)
+  let x2 = 10; const y2 = 280;
+  for (const s of [pS, merc]) { paste(cv, s, x2, y2 + 600 - s.h * 3 + 0, 3); x2 += s.w * 3 + 10; }
+  for (const [id, vw] of [[V[0].id, 's'], [V[0].id, 'e'], [V[0].id, 'w'], [V[1].id, 's'], [V[2].id, 's']]) { paste(cv, me(id, vw), x2, y2 + 24, 3); x2 += 128 * 3 + 6; }
+  // linha 3: recortes 8x [rosto S var1, rosto S var3, rosto S var4, rosto E var1, ponta do cabelo, maos, barra]
+  const y3 = y2 + 640; const crops = [[V[0].id, 's', [46, 12, 36, 40]], [V[2].id, 's', [46, 12, 36, 40]], [V[3].id, 's', [46, 12, 36, 40]], [V[4].id, 's', [46, 12, 36, 40]], [V[0].id, 'e', [50, 12, 36, 40]], [V[0].id, 's', [14, 92, 40, 36]]];
+  let x3 = 10; for (const [id, vw, cr] of crops) { paste(cv, me(id, vw), x3, y3, 8, cr); x3 += cr[2] * 8 + 10; if (x3 > 2400) break; }
+  const y4 = y3 + 330; x3 = 10;
+  for (const [id, vw, cr] of [[V[0].id, 's', [34, 70, 64, 36]], [V[0].id, 's', [30, 98, 68, 40]], [V[0].id, 's', [46, 160, 36, 28]], [V[0].id, 'e', [40, 96, 40, 40]]]) { paste(cv, me(id, vw), x3, y4, 6, cr); x3 += cr[2] * 6 + 10; }
+  // linha 5: quatro variantes extremas a 3x lado a lado com o mercador aprovado (estilo)
+  save(cv, 'painel_1x_3x.png');
+}
 console.log('ok');
